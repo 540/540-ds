@@ -201,6 +201,27 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01DiL6WJiq1NNcSpNFAA3abo",
       "description": "Record src/foundations on the new capability and show the spec"
+    },
+    {
+      "at": "2026-12-01T13:00:29.586Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01S1DD8Wea9QLB5SSTx5RjbY",
+      "description": "Queue the Foundations capability description, checked against the code"
+    },
+    {
+      "at": "2026-12-01T13:00:39.017Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -i \"s",
+      "tool": "toolu_01KMmvg8iDQcMuktsoWVKQT2",
+      "description": "Rerun the tests, then run the incremental analysis to check the new spec"
+    },
+    {
+      "at": "2026-12-01T13:00:45.331Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '\"verdict[^,]*' tmp/sync2.json",
+      "tool": "toolu_01LisP9WNWEzMVe4h7kqrduY",
+      "description": "Look for the sync verdict and the new spec in its output"
     }
   ],
   "messages": [],
@@ -235,5 +256,5 @@
     "model": null
   },
   "startedAt": "2026-12-01T12:57:23.536Z",
-  "updatedAt": "2026-12-01T13:00:18.671Z"
+  "updatedAt": "2026-12-01T13:00:47.247Z"
 }
