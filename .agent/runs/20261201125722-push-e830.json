@@ -47,6 +47,65 @@
       "text": "#10 approved and green: merging; #22/#23 await review"
     }
   ],
+  "steps": [
+    {
+      "at": "2026-12-01T12:58:36.518Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "tool": "toolu_01T3L8Nj6HW81TJnGDhJJnSC",
+      "description": "Start background sync, check time and repo root"
+    },
+    {
+      "at": "2026-12-01T12:58:36.518Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for n in 10 22 23; do echo \"== $n\"; gh…",
+      "tool": "toolu_01SjXtc73iwDSEcyXL4uSh71",
+      "description": "Inspect the three open pull requests and their checks"
+    },
+    {
+      "at": "2026-12-01T12:58:39.637Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "failed": true,
+      "tool": "toolu_01YNUeswL9q4qeTaaDqK6GSJ",
+      "description": "Notify and merge the approved pull request #10"
+    },
+    {
+      "at": "2026-12-01T12:58:45.887Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git fetch -q origin; for b in feat/mcp…",
+      "tool": "toolu_01S82K6ygzDrh1L6jLcidHDj",
+      "description": "Count how far each PR branch is behind main and read #10's reviews"
+    },
+    {
+      "at": "2026-12-01T12:58:52.147Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh pr update-branch 22 2>&1",
+      "tool": "toolu_012piRB5gsTD57K2neZ7odrM",
+      "description": "Bring #22 up to date with main and peek at the sync result"
+    },
+    {
+      "at": "2026-12-01T12:58:55.280Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_018juLYnjB7gpvKvDS79jsxA",
+      "description": "List capabilities with stale prose and undocumented exports"
+    },
+    {
+      "at": "2026-12-01T12:58:58.402Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01Hbo5oeZLRwXkEY3PQeMQZA",
+      "description": "Show undocumented items other than constants, and #22's spec header"
+    },
+    {
+      "at": "2026-12-01T12:59:04.657Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; for f in specs/*.spec.md; do …",
+      "tool": "toolu_01Ad6tu1TrnkJ7dCVqqtkpQt",
+      "description": "Show what each capability spec covers and its opening prose"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
@@ -79,29 +138,5 @@
     "model": null
   },
   "startedAt": "2026-12-01T12:57:23.536Z",
-  "updatedAt": "2026-12-01T12:58:43.505Z",
-  "steps": [
-    {
-      "at": "2026-12-01T12:58:36.518Z",
-      "verb": "Ran",
-      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
-      "tool": "toolu_01T3L8Nj6HW81TJnGDhJJnSC",
-      "description": "Start background sync, check time and repo root"
-    },
-    {
-      "at": "2026-12-01T12:58:36.518Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; for n in 10 22 23; do echo \"== $n\"; gh…",
-      "tool": "toolu_01SjXtc73iwDSEcyXL4uSh71",
-      "description": "Inspect the three open pull requests and their checks"
-    },
-    {
-      "at": "2026-12-01T12:58:39.637Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_01YNUeswL9q4qeTaaDqK6GSJ",
-      "description": "Notify and merge the approved pull request #10",
-      "failed": true
-    }
-  ]
+  "updatedAt": "2026-12-01T12:59:05.483Z"
 }
