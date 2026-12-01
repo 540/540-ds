@@ -45,6 +45,10 @@
     {
       "at": "2026-12-01T12:58:42.762Z",
       "text": "#10 approved and green: merging; #22/#23 await review"
+    },
+    {
+      "at": "2026-12-01T13:00:54.732Z",
+      "text": "Proposing Foundations pages spec, stacked on #22"
     }
   ],
   "steps": [
@@ -222,6 +226,13 @@
       "detail": "cd …/work/540-ds/540-ds; grep -o '\"verdict[^,]*' tmp/sync2.json",
       "tool": "toolu_01LisP9WNWEzMVe4h7kqrduY",
       "description": "Look for the sync verdict and the new spec in its output"
+    },
+    {
+      "at": "2026-12-01T13:00:54.732Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01Wc3txbvnQYASGxrCt6dTit",
+      "description": "Propose the Foundations capability spec and its test as a stacked PR"
     }
   ],
   "messages": [],
@@ -256,5 +267,5 @@
     "model": null
   },
   "startedAt": "2026-12-01T12:57:23.536Z",
-  "updatedAt": "2026-12-01T13:00:47.247Z"
+  "updatedAt": "2026-12-01T13:00:55.661Z"
 }
