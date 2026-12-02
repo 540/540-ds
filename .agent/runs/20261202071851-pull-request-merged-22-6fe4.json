@@ -1,0 +1,30 @@
+{
+  "id": "20261202071851-pull-request-merged-22-6fe4",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 22,
+    "title": "docs(specs): component prop vocabularies capability",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/pull/22",
+    "ref": "main",
+    "sha": "7a29e56cf05090e909f8ea77ce846f3299c8ce2f",
+    "body": "## Why\n\nspecs undocumented reports 109 of 151 exported values documented by no capability; most of them are the option arrays (BUTTON_VARIANTS, TEXT_TONES…) and <NAME>_DEFAULTS objects in each component's types.ts, which the components fall back to and the MCP metadata reads, yet no spec states them.\n\n## What changed\n\nNew capability SPEC-684 'Component prop vocabularies', covering the 52 component types.ts files that declare exports (the 9 holding only types cannot be covered). Its prose was checked against the code: option arrays are non-empty and duplicate-free; at most one <NAME>_DEFAULTS per types.ts; TEXT_DEFAULTS and BUTTON_DEFAULTS values; components render the same with or without their defaults; six empty defaults objects (Dialog, BlockTitle, Cycle, Sheet, Steps, Timeline) that their components do not read; nine components with no defaults. New test src/components/defaults.test.tsx covers each statement; vite.config.ts adds src/components/**/*.test.tsx to the ssr project so it runs with npm run test:ssr (677 tests pass; tsc clean). Remaining undocumented exports (foundations pages, Carousel/Dialog/Footer/Section, StepsContext, Logo/SocialIcon paths, TalkTemplate, buildPieces) are left for later capabilities.\n\n## How it was verified\n\nNot verified by the analysis: no `predictable fix-check` in this session reported a defect gone for this change. Review it as an unverified change.\n\n<!-- predictable-code:auto-merge off method=squash -->\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T07:18:51.660Z",
+  "updatedAt": "2026-12-02T07:18:51.660Z"
+}
