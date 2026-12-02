@@ -53,17 +53,17 @@
       "at": "2026-12-02T07:31:54.886Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; (…/predictable-plugin/bin/predictable …",
+      "failed": true,
       "tool": "toolu_01CZEDAK33NamwKp8wgsGFzD",
-      "description": "Start sync in background, check time, and inspect open PRs",
-      "failed": true
+      "description": "Start sync in background, check time, and inspect open PRs"
     },
     {
       "at": "2026-12-02T07:32:04.279Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; gh api repos/540/540-ds/pulls/10/revie…",
+      "failed": true,
       "tool": "toolu_013kvQRCChU6YGXg3Lddw56P",
-      "description": "Check review commit for #10 and try the guarded merge",
-      "failed": true
+      "description": "Check review commit for #10 and try the guarded merge"
     },
     {
       "at": "2026-12-02T07:32:13.636Z",
@@ -78,6 +78,20 @@
       "detail": "cd …/work/540-ds/540-ds; gh pr update-branch 25; gh pr update-b…",
       "tool": "toolu_018ERLei8nwf4U7sEAcanGcd",
       "description": "Bring PRs #25 and #26 up to date with main"
+    },
+    {
+      "at": "2026-12-02T07:32:26.135Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01YBYeSnWJbdNwWw7EYRcYnB",
+      "description": "Look at sync progress and list undocumented capabilities/functions"
+    },
+    {
+      "at": "2026-12-02T07:33:28.841Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01VhvTCv9ooKwxiRwR6U3Zfj",
+      "description": "List capability specs to pick homes for undocumented exports"
     }
   ],
   "messages": [],
@@ -112,5 +126,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:30:52.935Z",
-  "updatedAt": "2026-12-02T07:32:20.619Z"
+  "updatedAt": "2026-12-02T07:33:30.053Z"
 }
