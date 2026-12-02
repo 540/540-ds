@@ -137,6 +137,34 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01SBBggAzMz62NVW2QAZsx2s",
       "description": "Notify, take PR #24 into the tree, and read the vitest projects config"
+    },
+    {
+      "at": "2026-12-02T07:23:02.149Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; head -20 src/components/defaults.test.…",
+      "tool": "toolu_01NYTiGqAQkWoDLXRGGR1U7m",
+      "description": "Look at existing vocab test style and how chart types use tones"
+    },
+    {
+      "at": "2026-12-02T07:23:05.305Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat > src/components/chartTones.test.t…",
+      "tool": "toolu_01PKAUgBC8xu45dHngH9yVg6",
+      "description": "Write and run a test for the chart tone vocabulary"
+    },
+    {
+      "at": "2026-12-02T07:23:11.550Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01DFQQwkrR9JU6CqMANjWUdN",
+      "description": "Record tones.ts on the prop vocabularies capability and grab its current prose"
+    },
+    {
+      "at": "2026-12-02T07:23:17.806Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01FMxsACwrgNSsQWKPMjPpXi",
+      "description": "Queue the new prop vocabularies description that adds the chart tones"
     }
   ],
   "messages": [],
@@ -171,5 +199,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:21:08.807Z",
-  "updatedAt": "2026-12-02T07:22:59.762Z"
+  "updatedAt": "2026-12-02T07:23:18.509Z"
 }
