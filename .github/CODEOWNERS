@@ -1,3 +1,16 @@
-# Workflows deploy the MCP and Storybook and publish the npm package: a change here needs the
-# review of an owner. The ruleset of main requires the review of a code owner.
+# Only the infrastructure needs a technical review: the MCP, the workflows, the deploy, the build and the
+# Claude Code guardrails. Components, tokens, foundations, docs, templates, rules and images have no owner:
+# the required checks of the ruleset of main protect them. The ruleset requires the review of a code owner.
+/mcp/ @LeWricka @gorkma @mikelros @pabloalbizu
 /.github/ @LeWricka @gorkma @mikelros @pabloalbizu
+/firebase/ @LeWricka @gorkma @mikelros @pabloalbizu
+/firebase.json @LeWricka @gorkma @mikelros @pabloalbizu
+/.firebaserc @LeWricka @gorkma @mikelros @pabloalbizu
+/scripts/ @LeWricka @gorkma @mikelros @pabloalbizu
+/package.json @LeWricka @gorkma @mikelros @pabloalbizu
+/package-lock.json @LeWricka @gorkma @mikelros @pabloalbizu
+/vite*.config.ts @LeWricka @gorkma @mikelros @pabloalbizu
+/tsconfig*.json @LeWricka @gorkma @mikelros @pabloalbizu
+/.storybook/main.ts @LeWricka @gorkma @mikelros @pabloalbizu
+/.claude/ @LeWricka @gorkma @mikelros @pabloalbizu
+/CLAUDE.md @LeWricka @gorkma @mikelros @pabloalbizu
