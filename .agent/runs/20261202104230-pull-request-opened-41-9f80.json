@@ -1,0 +1,30 @@
+{
+  "id": "20261202104230-pull-request-opened-41-9f80",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 41,
+    "title": "Carril de diseño: revisión técnica solo en infraestructura y skill con guardarraíles",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/41",
+    "ref": "feat/40-carril-diseno",
+    "sha": "0f9a5336419c664ddf207f06a8b771bab4617590",
+    "body": "Closes #40\n\nPide revisión técnica solo cuando se toca infraestructura y da a la diseñadora un carril guiado para cambiar componentes con seguridad. El ruleset `protect-main` no cambia: sigue exigiendo la aprobación del code owner y los checks «PR checks» y «MCP checks».\n\n## 1. CODEOWNERS solo para infraestructura\n\n`.github/CODEOWNERS` cubre `/mcp/`, `/.github/`, `/firebase/`, `/firebase.json`, `/.firebaserc`, `/scripts/`, `/package.json`, `/package-lock.json`, `/vite*.config.ts`, `/tsconfig*.json`, `/.storybook/main.ts`, `/.claude/` y `/CLAUDE.md`. Componentes, tokens, foundations, docs, plantillas, normas e imágenes quedan sin owner.\n\nHe comprobado los patrones contra los ficheros versionados con `git check-ignore --no-index`, que usa la misma sintaxis de patrones. `/vite*.config.ts` pilla `vite.config.ts` y `vite.lib.config.ts`, `/tsconfig*.json` pilla los cinco tsconfig, de `.storybook/` solo entra `main.ts` y no entra nada de `src/` ni de `public/`. `codeowners/errors` de GitHub no da errores en esta rama.\n\n**Owners provisionales**: los mismos que tenía `/.github/` (@LeWricka @gorkma @mikelros @pabloalbizu), porque el equipo de code owners aún no está decidido.\n\n## 2. Skill `cambio-ds`\n\n`.claude/skills/cambio-ds/SKILL.md`, en español. La diseñadora pide el cambio en lenguaje natural y la skill:\n\n- crea la rama desde `origin/main`;\n- lee `README.md`, las normas, la ficha del componente y `CLAUDE.md`;\n- hace el cambio, con sus historias y sus `_docs`;\n- pasa `tsc`, `lint`, `test:ssr`, las pruebas de Storybook, `build-mcp-metadata --strict` y `test:mcp`, y arregla lo que falle sin hacerle preguntas técnicas;\n- le enseña la historia en Storybook (el enlace, y una captura si hay navegador);\n- abre la PR en lenguaje de diseño.\n\nAdemás:\n\n- **Dependencias**: antes de instalar un paquete comprueba que la licencia es compatible con Apache-2.0, mira el tamaño y que pase `test:ssr`. Después añade el aviso a `THIRD_PARTY_NOTICES.txt` y una sección «Dependencia nueva» a la PR. Para iconos propone primero copiar solo los SVG, como `SocialIcon/paths.ts`.\n- **Infraestructura**: si el cambio toca una ruta del CODEOWNERS, para, se lo explica sin jerga y redacta una issue para el equipo técnico.\n- El «NO USAR» la separa de `prueba-540-ds` (probar la rama con un agente limpio) y de `540-ds` (montar piezas).\n\n## 3. Hook `PreToolUse`\n\n`.claude/hooks/guardrails.mjs`, registrado con matcher `Bash` en `.claude/settings.json` (fichero nuevo). Trocea el comando por `&&`, `;`, `|`, `$(…)` y `bash -c`, sin leer el contenido de los heredocs. Si encuentra algo prohibido, devuelve `permissionDecision: \"deny\"` con un mensaje en español que dice por qué y qué hacer: abrir una PR o pedírselo a un técnico. Bloquea:\n\n- `npm publish`, y también `pnpm publish`, `yarn publish` y `npx npm publish`.\n- `firebase deploy`, `npx firebase-tools … deploy` y `npm run mcp:deploy`, que por dentro es un `firebase deploy`.\n- `git tag` cuando crea o borra etiquetas (listarlas sí se puede) y el push de etiquetas: `--tags`, `--follow-tags`, `refs/tags/…` o el nombre de una etiqueta local.\n- El push a main: `git push origin main`, `HEAD:main`, `+main`, `--force`/`-f` contra main, `--all`/`--mirror`, y `git push`/`git push origin` a secas estando en main. La rama actual se lee de git, también con `git -C`.\n\nNo bloquea `npm install`, `git push -u origin feat/x`, `git pull origin main` ni nada de lectura. Con `DS_INFRA=1` no bloquea nada: los técnicos la ponen en el `\"env\"` de su `.claude/settings.local.json`. Está documentado en el README y en el CLAUDE.md.\n\nTests: `node --test '.claude/hooks/*.test.mjs'`, 77 casos. Cubren lo que debe bloquearse y lo que no, con y sin `DS_INFRA`, y además lanzan el script de verdad por stdin. Van con `node --test` porque ningún proyecto de vitest incluye `.claude/` y no quería tocar `vite.config.ts`.\n\nEl hook ya bloqueó un falso positivo mientras preparaba esta PR: un heredoc con el texto «npm publish». Está corregido y tiene su test.\n\n## 4. Documentación\n\n- `README.md`: sección «Cómo pedir un cambio de diseño» para la diseñadora, con la skill, lo que puede tocar libremente, qué pasa si toca infraestructura y qué hace el hook.\n- `CLAUDE.md`: remite a `cambio-ds` para los cambios de diseño y explica `DS_INFRA=1`.\n\n## Verificación\n\nTodo en verde en local:\n\n- `npx tsc -p tsconfig.app.json --noEmit`\n- `npm run lint`\n- `npm run test:ssr` (699 tests)\n- `npx vitest run --project=storybook` (224 tests)\n- `npm run build-mcp-metadata -- --strict`\n- `npm run test:mcp` (36 tests)\n- tests del hook (77)\n\n## Pendiente\n\n- [ ] **Decidir el equipo de code owners** (p. ej. `@540/ds-tech`) y poner su nombre en `.github/CODEOWNERS` en lugar de la lista provisional.\n- [ ] Los tests del hook no corren en CI. Añadirlos a `pr.yml` toca `.github/` y no estaba en la issue.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T10:42:30.581Z",
+  "updatedAt": "2026-12-02T10:42:30.581Z"
+}
