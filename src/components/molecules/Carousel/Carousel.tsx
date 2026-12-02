@@ -44,10 +44,15 @@ export function Carousel({
     if (!track) return;
     const measure = () => {
       const slots = Array.from(track.children) as HTMLElement[];
+      const measurable = track.clientWidth > 0;
       const max = Math.max(0, track.scrollWidth - track.clientWidth);
       const origin = slots[0]?.offsetLeft ?? 0;
       const stops: number[] = [];
-      slots.forEach((slot) => {
+      slots.forEach((slot, i) => {
+        if (!measurable) {
+          stops.push(i);
+          return;
+        }
         const stop = Math.min(slot.offsetLeft - origin, max);
         if (!stops.length || stop - stops[stops.length - 1] >= 1) stops.push(stop);
       });
