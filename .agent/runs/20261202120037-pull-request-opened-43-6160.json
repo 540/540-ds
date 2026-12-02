@@ -1,0 +1,30 @@
+{
+  "id": "20261202120037-pull-request-opened-43-6160",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 43,
+    "title": "Deck: el tema guardado se lee en el render",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/43",
+    "ref": "fix/28-deck-theme-render",
+    "sha": "7f47503b384fe27e82728f000692561410b89204",
+    "body": "Closes #28 · Parte de #35\n\n## Qué cambia\n- `Deck` arranca siempre con `defaultTheme`; el tema guardado en `localStorage` se aplica en un `useLayoutEffect` tras montar. El HTML estático y el primer render del cliente coinciden, y el render ya no toca `localStorage`.\n- Si alguien eligió **claro** y recarga, la charla se ve en claro, el `ThemeToggle` lo refleja y el primer clic cambia el tema de verdad.\n- Sin `storageKey` o sin almacenamiento disponible se queda en `defaultTheme`, sin errores.\n- No se añade script en el `<head>` del renderizador.\n\n## Pruebas\n- `Deck.test.tsx` (nuevo): SSR sin acceso a `localStorage`, hidratación sin desajustes con el tema guardado, sin `storageKey` y con almacenamiento roto.\n- Story `Tema guardado` con `play`: abre en claro y el primer clic pasa a oscuro y lo guarda.\n- Ficha `Deck.md` actualizada.\n\nFuera de alcance: barra y teclado de Deck (#29, #30).\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T12:00:37.149Z",
+  "updatedAt": "2026-12-02T12:00:37.149Z"
+}
