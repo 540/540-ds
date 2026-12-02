@@ -256,6 +256,27 @@
       "verb": "Wrote",
       "detail": "…/src/components/pageBlocks.dom.test.tsx",
       "tool": "toolu_01QfWoY3hdqymzV13ayZfpUQ"
+    },
+    {
+      "at": "2026-12-02T09:39:21.171Z",
+      "verb": "Ran",
+      "detail": "grep -n \"aria-current\\",
+      "tool": "toolu_01BTEqwTJjx2HQo1RoQAh3LK",
+      "description": "Check how Bullets marks the current page and run the DOM tests"
+    },
+    {
+      "at": "2026-12-02T09:39:30.542Z",
+      "verb": "Ran",
+      "detail": "f=src/components/pageBlocks.dom.test.tsx && python3 - <<'E'",
+      "tool": "toolu_01EJSX8nFKN13H7LfdGRL7Ts",
+      "description": "Assert no page change for a single-item carousel, rerun the tests and typecheck"
+    },
+    {
+      "at": "2026-12-02T09:39:43.053Z",
+      "verb": "Ran",
+      "detail": "date -u; npm run -s test:ssr 2>&1",
+      "tool": "toolu_0146nohMMXExL1w87Lo7FXHg",
+      "description": "Run the server-render suite, re-sync the analysis and recheck undocumented code"
     }
   ],
   "messages": [],
@@ -290,5 +311,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T09:35:22.150Z",
-  "updatedAt": "2026-12-02T09:39:18.773Z"
+  "updatedAt": "2026-12-02T09:39:43.781Z"
 }
