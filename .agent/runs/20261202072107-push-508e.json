@@ -47,6 +47,10 @@
     {
       "at": "2026-12-02T07:21:59.619Z",
       "text": "Checking open PRs #10, #23, #24, then specs"
+    },
+    {
+      "at": "2026-12-02T07:22:59.029Z",
+      "text": "Covering CHART_TONES on prop vocabularies spec, stacked on #24"
     }
   ],
   "steps": [
@@ -119,6 +123,20 @@
       "detail": "cd …/work/540-ds/540-ds; grep -n \"render.setup\\",
       "tool": "toolu_01YHwRacwUQqtmWx3JRvKwLr",
       "description": "See how buildPieces is used, the piece-rendering prose, and CHART_TONES users"
+    },
+    {
+      "at": "2026-12-02T07:22:52.758Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat src/components/atoms/SocialIcon/ty…",
+      "tool": "toolu_01Aee2wrJoJBXZ6M985AqVF8",
+      "description": "Check SocialIcon vocabulary, chart tone mentions in the spec, and tests touching CHART_TONES"
+    },
+    {
+      "at": "2026-12-02T07:22:59.029Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01SBBggAzMz62NVW2QAZsx2s",
+      "description": "Notify, take PR #24 into the tree, and read the vitest projects config"
     }
   ],
   "messages": [],
@@ -153,5 +171,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:21:08.807Z",
-  "updatedAt": "2026-12-02T07:22:44.123Z"
+  "updatedAt": "2026-12-02T07:22:59.762Z"
 }
