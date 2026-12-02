@@ -1,0 +1,28 @@
+import { renderToString } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { TalkTemplate } from '../templates/TalkTemplate';
+
+describe('TalkTemplate', () => {
+  it('renders a Deck in dark unless another theme is given', () => {
+    expect(renderToString(<TalkTemplate />)).toMatch(/data-theme="dark" data-deck=""/);
+    expect(renderToString(<TalkTemplate defaultTheme="light" />)).toMatch(/data-theme="light" data-deck=""/);
+  });
+
+  it('indexes its five numbered blocks, in order', () => {
+    const html = renderToString(<TalkTemplate />);
+    const ids = ['contar', 'comparar', 'procesos', 'datos', 'pantallas'];
+    for (const id of ids) {
+      expect(html).toContain(`href="#${id}"`);
+      expect(html).toContain(`id="${id}"`);
+    }
+    const positions = ids.map((id) => html.indexOf(`id="${id}"`));
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  it('closes with the footer tagline, networks and copyright', () => {
+    const html = renderToString(<TalkTemplate />);
+    expect(html).toContain('Una línea que resume de qué iba la charla.');
+    for (const label of ['LinkedIn de 540', 'X de 540', 'Instagram de 540']) expect(html).toContain(`aria-label="${label}"`);
+    expect(html).toContain('© 2026 540');
+  });
+});
