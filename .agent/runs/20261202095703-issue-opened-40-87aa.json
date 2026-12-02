@@ -1,0 +1,30 @@
+{
+  "id": "20261202095703-issue-opened-40-87aa",
+  "event": {
+    "kind": "issue-opened",
+    "number": 40,
+    "title": "Carril de diseño: revisión técnica solo en infraestructura y skill con guardarraíles",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/issues/40",
+    "ref": "main",
+    "sha": null,
+    "body": "**Problema.** La diseñadora sube cambios al sistema de diseño sin saber qué es crítico. Hoy CODEOWNERS solo cubre `/.github/`, así que una PR que toque el MCP, el build o el despliegue se mergea con cualquier aprobación. Y pedir revisión técnica por tocar componentes no sirve: casi todas sus PR tocan `.tsx` (27 de sus 29 commits).\n\n**Qué hacer.** Revisión técnica solo en la infraestructura y un carril guiado para que ella cambie componentes con seguridad. Cuatro piezas:\n\n1. **CODEOWNERS solo para infraestructura.** Revisión técnica en `mcp/`, `.github/`, `firebase/`, `firebase.json`, `.firebaserc`, `scripts/`, `package*.json`, `vite*.config.ts`, `tsconfig*.json`, `.storybook/main.ts`, además de `.claude/` y `CLAUDE.md` para que nadie desmonte los guardarraíles. Componentes, tokens, docs, plantillas, normas e imágenes quedan libres. El ruleset `protect-main` ya exige la aprobación del code owner.\n2. **Skill de implementación** (`.claude/skills/cambio-ds/`). Crea la rama, hace el cambio según las convenciones del `README.md` y las normas, pasa todos los checks (`tsc`, `lint`, `test:ssr`, tests de Storybook, `build-mcp-metadata --strict`, `test:mcp`), le enseña el resultado en Storybook y abre la PR explicada en lenguaje de diseño. Si el cambio necesita infraestructura, para y redacta una issue para el equipo técnico.\n3. **Guardarraíles en Claude Code.** Hook `PreToolUse` versionado que bloquea lo irreversible o lo que sale fuera: `npm publish`, `firebase deploy`, `git tag` y push directo a main. Sí deja instalar paquetes: al cambiar `package.json`, la PR pide revisión técnica por CODEOWNERS. Antes de abrirla, la skill comprueba la licencia, el tamaño y si el paquete funciona sin navegador, actualiza `THIRD_PARTY_NOTICES.txt` y explica en la PR por qué hace falta (para iconos, propone antes copiar solo los SVG necesarios, como en `SocialIcon/paths.ts`). Los técnicos desactivan el hook con `DS_INFRA=1` en su `settings.local.json`.\n4. **El CI de siempre.** PR checks y MCP checks ya son obligatorios; no hay que añadir nada.\n\n**Criterios de aceptación.**\n- Una PR que solo toca componentes, tokens, docs o imágenes no pide revisión de code owner.\n- Una PR que toca cualquier ruta de infraestructura (incluidas `.claude/` y `CLAUDE.md`) pide la aprobación del equipo técnico.\n- Con la skill, la diseñadora puede pedir en lenguaje natural un cambio en un componente y acabar con una PR verde, explicada y con captura o enlace a la story.\n- El hook bloquea `npm publish`, `firebase deploy`, `git tag` y el push a main con un mensaje en español que dice qué hacer; con `DS_INFRA=1` no bloquea nada.\n- Al añadir una dependencia, la PR incluye la comprobación de licencia, tamaño y SSR y actualiza `THIRD_PARTY_NOTICES.txt`.\n\n**Por decidir.** El equipo de GitHub que hace de code owner (p. ej. `@540/ds-tech`) y quién va en él.\n\n**Fuera de alcance.** Detectar cambios de API en los componentes y aprobar PR automáticamente con un clasificador.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Issue opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T09:57:03.178Z",
+  "updatedAt": "2026-12-02T09:57:03.178Z"
+}
