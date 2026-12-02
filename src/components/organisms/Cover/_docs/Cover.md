@@ -2,7 +2,7 @@ La portada de una charla: **el titular en statement, la pregunta, la entrada, la
 
 ## Anatomía
 
-1. **Título** en `statement`, una línea por elemento de `title` (cada una en un `span` de bloque, para partir donde se decide y no donde cabe).
+1. **Título** un escalón por encima de `statement`: fluido, el 5,9 % del ancho, entre 24 y 88 px (`--text-statement-cover-*`), una línea por elemento de `title` (cada una en un `span` de bloque, para partir donde se decide y no donde cabe).
 2. **Pregunta** en `body-m` secundario, a media retícula, con las líneas equilibradas.
 3. **Entrada** en `body-m` secundario, a media retícula, sin palabra suelta al final.
 4. **Ficha** del evento («Open space 2026») en `body-s`.
@@ -33,6 +33,10 @@ Ninguno. La barra se queda fija mientras la portada está en pantalla; al avanza
 ### El titular en dos líneas, a mano
 
 «Dejar de entregar pantallas / y entregar el sistema»: la partición es del titular, no del ancho. Por eso `title` es una lista de líneas.
+
+### El titular, más grande que el resto de frases
+
+La portada abre la charla y su titular manda sobre todo lo que viene después: va un 15 % por encima del `statement` de las demás paradas (88 px frente a 76 px en pantalla grande), con el mismo peso, interlineado y tracking.
 
 ### La portada no se recorre por pasos
 

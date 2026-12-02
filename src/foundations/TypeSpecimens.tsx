@@ -31,7 +31,7 @@ function Specimen({ style }: { style: (typeof textStyles)[number] }) {
         <span>Tracking {style.letterSpacing}</span>
       </div>
       <p className={styles.specimenSample} style={css}>
-        {style.key === 'statement' ? '540°' : SAMPLE}
+        {style.key.startsWith('statement') ? '540°' : SAMPLE}
       </p>
       <p className={styles.specimenNote}>
         {style.usage}
@@ -41,7 +41,7 @@ function Specimen({ style }: { style: (typeof textStyles)[number] }) {
   );
 }
 
-/** The thirteen text styles rendered with their live tokens. */
+/** The thirteen text styles and the cover title, rendered with their live tokens. */
 export function TypeSpecimens() {
   return (
     <div className={styles.block}>

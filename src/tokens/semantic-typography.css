@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SEMANTIC TYPOGRAPHY TOKENS — the thirteen text styles.
+   SEMANTIC TYPOGRAPHY TOKENS — the thirteen text styles and the cover title.
    Mobile first: base values are the small scale; at >= 1024px the five large
    styles grow to their desktop size. Body, micro and UI sizes never change
    ("a 16 se lee igual en un móvil que en un monitor").
@@ -16,6 +16,12 @@
   --text-statement-weight: var(--540-font-weight-extrabold);
   --text-statement-line-height: var(--540-line-height-tight);
   --text-statement-letter-spacing: var(--540-letter-spacing-tight);
+
+  /* Statement / Cover — the title of a talk's cover, a step above the statement */
+  --text-statement-cover-size: var(--540-font-size-statement-cover);
+  --text-statement-cover-weight: var(--540-font-weight-extrabold);
+  --text-statement-cover-line-height: var(--540-line-height-tight);
+  --text-statement-cover-letter-spacing: var(--540-letter-spacing-tight);
 
   /* Title L — section subtitle */
   --text-title-l-size: var(--540-font-size-28);

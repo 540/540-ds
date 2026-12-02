@@ -37,7 +37,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = { tags: ['dev'] };
 
 export const Completa: Story = {
-  parameters: { docs: { description: { story: 'Titular en dos líneas, pregunta, ficha, logotipo del cliente y foto a sangre pegada abajo. Cambia el **Viewport** para ver el statement fluido.' } } },
+  parameters: { docs: { description: { story: 'Titular en dos líneas, pregunta, ficha, logotipo del cliente y foto a sangre pegada abajo. Cambia el **Viewport** para ver el titular fluido, un escalón por encima del statement (hasta 88 px).' } } },
 };
 
 export const SoloTitular: Story = {

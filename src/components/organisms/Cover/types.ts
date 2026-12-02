@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 export type CoverProps = {
   /** The stop's anchor. */
   id?: string;
-  /** The title lines, one per line, in statement. */
+  /** The title lines, one per line, a step above statement (up to 88 px). */
   title: string[];
   /** The question under the title, at half the grid, balanced. */
   question?: ReactNode;

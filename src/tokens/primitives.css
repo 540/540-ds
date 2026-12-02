@@ -65,6 +65,7 @@
   --540-font-size-48: 48px;
   --540-font-size-64: 64px;
   --540-font-size-statement: clamp(20px, 5.1vw, 76px); /* the talks' fluid statement size */
+  --540-font-size-statement-cover: clamp(24px, 5.9vw, 88px); /* the cover title, a step above the statement */
 
   --540-font-weight-light: 350; /* Light at 350: thinner breaks at small sizes */
   --540-font-weight-regular: 400;

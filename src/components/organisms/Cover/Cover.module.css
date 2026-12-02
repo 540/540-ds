@@ -18,6 +18,13 @@
   gap: var(--space-2xl);
 }
 
+.text .title {
+  font-size: var(--text-statement-cover-size);
+  font-weight: var(--text-statement-cover-weight);
+  line-height: var(--text-statement-cover-line-height);
+  letter-spacing: var(--text-statement-cover-letter-spacing);
+}
+
 .line {
   display: block;
 }

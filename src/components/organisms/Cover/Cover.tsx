@@ -6,7 +6,7 @@ import { COVER_DEFAULTS } from './types';
 import type { CoverProps } from './types';
 
 /**
- * Cover is the first stop of a talk: the title in statement, one line per line, the question,
+ * Cover is the first stop of a talk: the title a step above statement, one line per line, the question,
  * the lead, the event card, the client logo and the full-bleed photo glued to the bottom.
  */
 export function Cover({ id = COVER_DEFAULTS.id, title, question, lead, event, client, photo, className }: CoverProps) {
@@ -14,7 +14,7 @@ export function Cover({ id = COVER_DEFAULTS.id, title, question, lead, event, cl
     <Slide id={id} className={[styles.cover, className ?? ''].filter(Boolean).join(' ')}>
       <div className={styles.block}>
         <header className={styles.text}>
-          <Text as="h1" variant="statement" align="center">
+          <Text as="h1" variant="statement" align="center" className={styles.title}>
             {title.map((line) => (
               <span key={line} className={styles.line}>
                 {line}
