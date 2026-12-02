@@ -1,7 +1,7 @@
 {"withoutAreas":
- [{"specId": "SPEC-684",
-   "name": "Component prop vocabularies",
-   "key": "specs/component-prop-vocabularies.spec.md"}],
+ [{"specId": "SPEC-685",
+   "name": "Foundations documentation pages",
+   "key": "specs/foundations-documentation-pages.spec.md"}],
  "version": 1,
  "undescribed": [],
  "newlyUndescribed": [],
