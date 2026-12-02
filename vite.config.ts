@@ -18,7 +18,7 @@ export default defineConfig({
       test: {
         name: 'ssr',
         environment: 'node',
-        include: ['src/ssr.test.tsx'],
+        include: ['src/ssr.test.tsx', 'src/components/**/*.test.tsx'],
         setupFiles: ['src/ssr.setup.ts'],
       },
     }, {
@@ -42,9 +42,16 @@ export default defineConfig({
       test: {
         name: 'islands',
         environment: 'node',
-        include: ['src/islands.test.tsx'],
+        include: ['src/islands.test.tsx', 'src/runtime/**/*.test.tsx'],
         setupFiles: ['src/ssr.setup.ts'],
         server: { deps: { inline: [/storybook/, /lucide-react/] } },
+      },
+    }, {
+      extends: true,
+      test: {
+        name: 'tokens',
+        environment: 'node',
+        include: ['src/tokens/**/*.test.ts'],
       },
     }, {
       extends: true,
