@@ -35,6 +35,8 @@ Con `sides` las flechas son el único mando, y dos juegos para la misma tira sob
 
 El de la tira: en qué página está. Lo gobiernan los mandos, el dedo (en táctil) y el trackpad. Con `autoplay` avanza sola cada n milisegundos y se para al pasar el ratón o al entrar con el teclado.
 
+**Una página es cada vista distinta de la tira, no cada pieza.** Con seis piezas y dos por vista hay cinco páginas: al final la tira ya no se mueve, y las últimas piezas comparten la misma vista. En móvil, con una por vista, hay una página por pieza. Las páginas se recalculan al cambiar el ancho, y puntos, flechas y avance automático van sobre ellas: del final se vuelve al principio sin pasos muertos.
+
 ## Decisiones de diseño
 
 ### Las flechas son opcionales y van apagadas de serie
