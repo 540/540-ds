@@ -82,6 +82,48 @@
       "detail": "sleep 60; tail -c 1500 tmp/sync.json; P='…/predictable-runtime-…",
       "tool": "toolu_01RUEDUjSMwGKbDKC8ZGLPVs",
       "description": "Check sync progress and the undocumented command's options"
+    },
+    {
+      "at": "2026-12-02T09:54:54.401Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs u…",
+      "tool": "toolu_01XxsR7nwVR71wQnphqVXRHe",
+      "description": "Show stale capabilities, sync summary and owed requirement tests"
+    },
+    {
+      "at": "2026-12-02T09:54:57.513Z",
+      "verb": "Ran",
+      "detail": "head -c 600 tmp/sync.json; echo; grep -o '\"descriptionDrift\": \\…",
+      "tool": "toolu_01WZTaAL59ZgmLdNu5QxvULt",
+      "description": "Summarise the sync result: drift, verdict counts, defect count"
+    },
+    {
+      "at": "2026-12-02T09:55:03.740Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'E'",
+      "tool": "toolu_01J8q5fYQY6hPdkXPj6sYtDx",
+      "description": "Parse the final sync result object"
+    },
+    {
+      "at": "2026-12-02T09:55:06.866Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'E'",
+      "tool": "toolu_015psWTxoEWXp1wo7mcT3oWq",
+      "description": "Show sync result and requirement verdicts"
+    },
+    {
+      "at": "2026-12-02T09:55:06.867Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'E'",
+      "tool": "toolu_016si4zwmoFWdnToFW7HV8ek",
+      "description": "Count requirement verdicts by origin and list non-analysis violations"
+    },
+    {
+      "at": "2026-12-02T09:55:13.123Z",
+      "verb": "Ran",
+      "detail": "date -u; git show --stat HEAD",
+      "tool": "toolu_01R62qtJTCMPzD8rQemeLuvf",
+      "description": "Check time and what the pushed commit changed"
     }
   ],
   "messages": [],
@@ -110,5 +152,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T09:52:29.646Z",
-  "updatedAt": "2026-12-02T09:53:52.840Z"
+  "updatedAt": "2026-12-02T09:55:13.816Z"
 }
