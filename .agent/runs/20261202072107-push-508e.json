@@ -91,6 +91,34 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01QPAswWY6h2wbEhKqmZHa5P",
       "description": "Check sync status and list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-02T07:22:24.620Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_014SNza12gppSTEaM4H5UjEH",
+      "description": "List spec files and their titles, plus PR #24's foundations spec"
+    },
+    {
+      "at": "2026-12-02T07:22:27.747Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for f in specs/*.spec.md; do echo \"== …",
+      "tool": "toolu_01PNnnBmjKYwSr1rTxJULtCP",
+      "description": "Show what each capability spec covers and the prop-vocabularies prose"
+    },
+    {
+      "at": "2026-12-02T07:22:34.026Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat src/render.setup.ts src/charts/ton…",
+      "tool": "toolu_01BePGibfrQdMAD3FiTaVCDd",
+      "description": "Read the small undocumented modules and who uses render.setup"
+    },
+    {
+      "at": "2026-12-02T07:22:43.388Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"render.setup\\",
+      "tool": "toolu_01YHwRacwUQqtmWx3JRvKwLr",
+      "description": "See how buildPieces is used, the piece-rendering prose, and CHART_TONES users"
     }
   ],
   "messages": [],
@@ -125,5 +153,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:21:08.807Z",
-  "updatedAt": "2026-12-02T07:22:22.292Z"
+  "updatedAt": "2026-12-02T07:22:44.123Z"
 }
