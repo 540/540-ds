@@ -130,6 +130,34 @@
       "detail": "cd …/work/540-ds/540-ds; git diff --cached --stat; …/predictabl…",
       "tool": "toolu_013yT9ihmX8yWyrQW7U6DrUt",
       "description": "Show staged changes and how agent work is staged"
+    },
+    {
+      "at": "2026-12-02T07:26:42.741Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short; git diff HEAD orig…",
+      "tool": "toolu_01MuAezvuf4VPsMLC5hQ5qf4",
+      "description": "Check where main's design-tokens spec change went"
+    },
+    {
+      "at": "2026-12-02T07:26:52.024Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat .git/MERGE_HEAD; git checkout orig…",
+      "tool": "toolu_012Npq5DMuXe25Sp1WmXCiaV",
+      "description": "Restore main's spec change and record the push again"
+    },
+    {
+      "at": "2026-12-02T07:26:55.127Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git log -1 --format='%P'; git rev-pars…",
+      "tool": "toolu_01H1rxAenBwmgCwZ8Jxsowyf",
+      "description": "Confirm the commit has main as parent and merges cleanly"
+    },
+    {
+      "at": "2026-12-02T07:27:04.427Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git merge -s ours --no-edit -m \"Merge …",
+      "tool": "toolu_017YenPxchYvUiogU2gpqmiV",
+      "description": "Record main as merged parent and check the branch now merges cleanly"
     }
   ],
   "messages": [],
@@ -144,5 +172,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:23:48.349Z",
-  "updatedAt": "2026-12-02T07:26:40.269Z"
+  "updatedAt": "2026-12-02T07:27:05.127Z"
 }
