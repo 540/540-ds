@@ -35,7 +35,7 @@
 # The stamp below is how the Control Center knows whether this repository is running a
 # current copy. It is compared as a NUMBER, never as a diff, so your own edits to this
 # file — a bigger `runner:`, a different `heap_mb` — are yours and are left alone.
-# predictable-workflow-version: 102
+# predictable-workflow-version: 104
 name: Predictable Code
 # EACH RUN NAMES ITS TARGET (v94, #2917), so the Control Center finds the run a dispatch started
 # among several started together — a crew's agents dispatch side by side (`RUN_TITLE_PREFIX`).
@@ -2747,7 +2747,9 @@ jobs:
                   GIT_CONFIG_VALUE_0="$PC_SESSION_GH_HEADER"
               fi
               unset PC_SESSION_GH_TOKEN PC_SESSION_GH_HEADER
-              predictable agent run "${PC_ORG_ARGS[@]}" \
+              # `${A[@]+"${A[@]}"}`, never `"${A[@]}"`: an EMPTY array is unbound under `set -u` in
+              # the bash 3.2 a macOS runner ships, and every repository session on one died here (v104).
+              predictable agent run ${PC_ORG_ARGS[@]+"${PC_ORG_ARGS[@]}"} \
                 --request "$AGENT_REQUEST" \
                 --pinned \
                 --permission-mode bypassPermissions \
@@ -4950,6 +4952,18 @@ jobs:
                 echo "### Continuing in a new run"
                 echo
                 echo "The fix for \`${PC_TARGET}\` is not verified yet and this run's time is up. Its work so far is on \`${BRANCH}\` (no pull request is opened for it), and the next run of this fix continues from there."
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            # NOT A DEFECT (v103, #3360): the agent showed the finding cannot happen and reported it
+            # to Predictable — the DRIVER decided it, from the report's acceptance and an analysis of
+            # code left as it was. Nothing is proposed, rightly, and the run SUCCEEDS: the Control
+            # Center that dispatched it records the judgment and files a report the fix carried.
+            if [ "$FIX_OUTCOME" = "false-positive" ]; then
+              {
+                echo "### Not a defect — reported to Predictable"
+                echo
+                echo "The agent showed \`${PC_TARGET}\` is not a defect and reported it to Predictable, so the code was left as it was and nothing is proposed."
               } >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
