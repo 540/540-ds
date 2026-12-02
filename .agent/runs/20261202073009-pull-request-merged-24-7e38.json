@@ -1,0 +1,30 @@
+{
+  "id": "20261202073009-pull-request-merged-24-7e38",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 24,
+    "title": "docs(specs): Foundations documentation pages capability",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/pull/24",
+    "ref": "main",
+    "sha": "f8b95289add0f70237ba8f8f03c7c0f17882d08a",
+    "body": "## Why\n\npredictable specs undocumented reports 109 of 151 exported functions documented by no capability. The prop vocabularies (*_DEFAULTS, *_VARIANTS…) are covered by #22, but the seven Foundations page components in src/foundations (ColorPrimitives, SemanticColors, TypeSpecimens, MeasureTable, RadiusSamples, Breakpoints, ImageLibrary) and their helpers toHex/useTokenValue/useResolvedValue had no spec and no test, so nothing states or checks what the Storybook Foundations pages show.\n\n## What changed\n\nAdds capability SPEC-685 'Foundations documentation pages' (specs/foundations-documentation-pages.spec.md), covering src/foundations. Its description was checked line by line against the code: toHex's rgb()/rgba() to hex conversion, the live-value hooks returning '' until mounted (so the pages render on the server), and what each page renders from the token manifest and the image catalog. Adds src/tokens/foundations.test.ts (runs in the existing 'tokens' vitest project, so vite.config.ts is untouched) that server-renders every page and checks toHex. Stacked on #22 because that PR's spec takes id SPEC-684; this one is SPEC-685. Verified: npx vitest run --project=tokens (15 passed), npx tsc -p tsconfig.app.json --noEmit (clean), predictable sync. No code changed; the analysis's null-dereference finding on useResolvedValue (document.body) is left for a person to decide.\n\n## How it was verified\n\nNot verified by the analysis: no `predictable fix-check` in this session reported a defect gone for this change. Review it as an unverified change.\n\nThis pull request is stacked on #22 (`predictable/agent/20261127201417-push-25a5/prop-vocabularies-spec`): it carries that pull request's commits, so merge #22 first; once it is merged, only this change remains here.\n\n<!-- predictable-code:auto-merge off method=squash -->\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T07:30:09.353Z",
+  "updatedAt": "2026-12-02T07:30:09.353Z"
+}
