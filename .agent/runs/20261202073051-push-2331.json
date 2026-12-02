@@ -175,6 +175,27 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01JqJ83V4Bh3zZu7pq49hq91",
       "description": "Draft a new capability spec documenting Schema and the step context"
+    },
+    {
+      "at": "2026-12-02T07:34:43.962Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01V6P7DS4o9qrgBJbkyNdbAK",
+      "description": "Create an empty capability spec skeleton for Schema and step context"
+    },
+    {
+      "at": "2026-12-02T07:34:53.357Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01Fo1VJjr6N8RSkUrBBignFT",
+      "description": "Attach Schema and step context files to the new spec and describe it"
+    },
+    {
+      "at": "2026-12-02T07:35:02.738Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01AQnt6tvhtvn3wsvQs3QWXi",
+      "description": "Run the incremental sync and recheck undocumented exports"
     }
   ],
   "messages": [],
@@ -209,5 +230,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:30:52.935Z",
-  "updatedAt": "2026-12-02T07:34:41.609Z"
+  "updatedAt": "2026-12-02T07:35:03.439Z"
 }
