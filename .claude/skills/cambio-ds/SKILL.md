@@ -32,23 +32,40 @@ o página se usa, variantes, tamaños y estados («decide tú» vale) y si es á
 Antes de tocar nada, comprueba que el cambio cabe en las normas (paso 3). Si no cabe, díselo con la norma concreta y
 propón la pieza del sistema que lo resuelve, como manda el `CLAUDE.md`.
 
-## 2 · La rama
+## 2 · La rama, siempre al día
+
+Ella no hace `pull` ni sabe que existe: tenerlo todo al día es cosa tuya. Al abrir la sesión, el hook
+`.claude/hooks/sync.mjs` ya ha descargado lo nuevo de GitHub, ha actualizado `main` si estaba limpia e instalado las
+librerías si cambiaron. Si dejó un aviso en el contexto («Repository sync»), hazle caso antes que a nada.
 
 ```bash
+git fetch origin
 git status --short && git branch --show-current
+gh pr view --json state,url 2>/dev/null
 ```
 
-- Si ya está en una rama que no es `main` y es la de este cambio, sigue en ella.
-- Si está en `main` (u otra rama que no tiene que ver), crea una nueva desde `main` al día, con un nombre legible
-  que diga el cambio:
+- **Rama terminada** (su PR está mergeada o cerrada, o la rama ya no existe en GitHub): no metas nada nuevo en ella.
+  Crea una rama nueva desde `origin/main` (abajo). Si tiene cambios sin guardar, pregúntale qué son antes de moverlos.
+- **Rama a medias de este mismo cambio**: sigue en ella, pero antes trae lo nuevo de `main`:
 
   ```bash
-  git fetch origin main
+  git merge origin/main
+  ```
+
+  Si hay conflictos, resuélvelos tú. Pregúntale solo si el conflicto es de diseño (otra persona cambió lo mismo de
+  otra manera), con las dos versiones explicadas en sus términos.
+- **En `main` o en una rama que no tiene que ver**: crea una nueva desde `origin/main`, con un nombre legible que
+  diga el cambio:
+
+  ```bash
   git checkout -b diseno/<cambio-en-pocas-palabras> origin/main
   ```
 
   Por ejemplo `diseno/titulo-cover-mas-grande` o `diseno/componente-badge`.
 - Si hay cambios sin guardar que no son de este pedido, pregúntale qué son antes de mover nada. No los borres.
+- Si después de cambiar de rama o de traer `main` ha cambiado `package-lock.json`, ejecuta `npm install`.
+
+A ella no le cuentes nada de esto salvo que haya una decisión de diseño que tomar.
 
 ## 3 · Leer antes de tocar
 
@@ -161,8 +178,16 @@ No sigas sin su visto bueno.
    git commit -m "feat(Cover): larger title"
    ```
 
-2. Súbelo a su rama: `git push -u origin <rama>`. Nunca a `main`.
-3. Abre la PR con `gh pr create --base main --title "…" --body "…"`. El título dice el cambio en español y la
+2. Trae lo último de `main` antes de subir, para que la PR no llegue con conflictos:
+
+   ```bash
+   git fetch origin && git merge origin/main
+   ```
+
+   Si entró algo, resuelve los conflictos como en el paso 2, ejecuta `npm install` si cambió `package-lock.json` y
+   vuelve a pasar las comprobaciones del paso 5.
+3. Súbelo a su rama: `git push -u origin <rama>`. Nunca a `main`.
+4. Abre la PR con `gh pr create --base main --title "…" --body "…"`. El título dice el cambio en español y la
    descripción va en **lenguaje de diseño**:
 
    ```markdown
@@ -182,7 +207,7 @@ No sigas sin su visto bueno.
 
    Añade **Dependencia nueva** si la hay (paso 4). Si el cambio rompe piezas existentes (se quita una opción, cambia
    un nombre), dilo en **Qué cambia**.
-4. Dale el enlace de la PR. Las comprobaciones de GitHub se lanzan solas; si fallan, arréglalas tú.
+5. Dale el enlace de la PR. Las comprobaciones de GitHub se lanzan solas; si fallan, arréglalas tú.
 
 ## Qué no hacer
 
