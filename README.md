@@ -100,6 +100,18 @@ Lo mismo vale para un tamaño de espacio o de letra: primitivo, semántico y man
 
 Están en `src/docs/normas-charlas.md` y se leen en Storybook en **Introducción / Normas para charlas**. Son obligatorias para cualquier presentación hecha con el sistema, la monte una persona o un agente: estructura, fotos de bloque, texto, márgenes, dónde puede ir el amarillo, efectos y la lista final de comprobación. El `CLAUDE.md` del proyecto obliga a leerlas antes de montar una charla con Claude.
 
+## Cómo pedir un cambio de diseño
+
+Abre Claude Code en la carpeta del proyecto y pide el cambio con tus palabras: «cambia el Card para que…», «quiero un componente nuevo de…», «sube el tamaño del título del Cover». La skill `cambio-ds` se encarga del resto: crea una rama, hace el cambio con sus historias y su ficha, pasa todas las comprobaciones, te enseña el resultado en Storybook para que lo valides y abre la PR explicada en lenguaje de diseño. Si algo técnico falla, lo arregla Claude; tú solo decides cómo se tiene que ver.
+
+**Puedes tocar libremente** componentes, tokens, fundamentos, fichas, plantillas, normas e imágenes. Esas PR no necesitan la revisión de un técnico: las comprobaciones automáticas ya protegen el sistema.
+
+**Infraestructura** es lo que publica, despliega o construye el sistema: `mcp/`, `.github/`, `firebase/`, `scripts/`, `package.json`, las configuraciones de Vite, TypeScript y Storybook, `.claude/` y `CLAUDE.md` (la lista está en `.github/CODEOWNERS`). Si tu cambio la necesita, Claude para, te lo explica y redacta una issue para el equipo técnico. Si hace falta instalar una librería, la PR pedirá además la revisión de un técnico; es normal.
+
+No hace falta hacer `pull`: al abrir Claude Code, el proyecto se actualiza solo con lo último de GitHub y, si alguien añadió una librería, la instala (`.claude/hooks/sync.mjs`). Si la rama en la que estabas ya se mergeó o se quedó atrás, Claude lo arregla al pedirle el siguiente cambio.
+
+Claude Code no puede publicar en npm, desplegar, crear versiones ni subir a `main`: un hook (`.claude/hooks/guardrails.mjs`) lo bloquea y te dice qué hacer. Todo entra por una PR. Los técnicos apagan los dos hooks con `"env": { "DS_INFRA": "1" }` en su `.claude/settings.local.json`. Sus pruebas se pasan con `node --test '.claude/hooks/*.test.mjs'`.
+
 ## Cómo pedir un componente nuevo
 
 Abre Claude Code en la carpeta del proyecto y pídeselo con estos datos:
