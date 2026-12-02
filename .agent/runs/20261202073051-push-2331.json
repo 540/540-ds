@@ -92,6 +92,41 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01VhvTCv9ooKwxiRwR6U3Zfj",
       "description": "List capability specs to pick homes for undocumented exports"
+    },
+    {
+      "at": "2026-12-02T07:33:31.957Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for f in specs/*.spec.md; do echo \"== …",
+      "tool": "toolu_017uDAkop8E4xiNfXtDM1gU4",
+      "description": "Read capability spec headers and their coverage"
+    },
+    {
+      "at": "2026-12-02T07:33:35.106Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for f in specs/*.spec.md; do echo \"== …",
+      "tool": "toolu_01WUbyRDkTniMMrhtEpFR2em",
+      "description": "Show the front matter of each capability spec"
+    },
+    {
+      "at": "2026-12-02T07:33:38.253Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; gh pr diff 25",
+      "tool": "toolu_013SvxTZAaS5JQyE89Wos6d3",
+      "description": "Check #25 coverage and inspect buildPieces and its users"
+    },
+    {
+      "at": "2026-12-02T07:33:41.382Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh pr diff 25",
+      "tool": "toolu_0141nRXVxnDJiWfHtbo89tjy",
+      "description": "Check whether #25 already covers the chart tones file"
+    },
+    {
+      "at": "2026-12-02T07:33:50.770Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; wc -l src/components/molecules/{Sectio…",
+      "tool": "toolu_01WHRoSSZY44SvagG3XXoPmx",
+      "description": "Read the small undocumented exports to group them"
     }
   ],
   "messages": [],
@@ -126,5 +161,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:30:52.935Z",
-  "updatedAt": "2026-12-02T07:33:30.053Z"
+  "updatedAt": "2026-12-02T07:33:51.473Z"
 }
