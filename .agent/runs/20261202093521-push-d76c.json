@@ -97,6 +97,34 @@
       "detail": "grep -n -A40 '^<<<<<<<' specs/component-prop-vocabularies.spec.…",
       "tool": "toolu_01KVapnSzdFWs9jntDvMn1vw",
       "description": "Show the conflicting hunks in the spec file"
+    },
+    {
+      "at": "2026-12-02T09:37:03.725Z",
+      "verb": "Ran",
+      "detail": "f=specs/component-prop-vocabularies.spec.md; grep -c '^<<<<<<<'…",
+      "tool": "toolu_01QnTMP6bKTHcA6pmUxLNCTf",
+      "description": "Resolve the conflict keeping #25's chart-tone prose and main's Areas line"
+    },
+    {
+      "at": "2026-12-02T09:37:06.865Z",
+      "verb": "Ran",
+      "detail": "sed -n 11,80p specs/component-prop-vocabularies.spec.md",
+      "tool": "toolu_01PqeVLRKx8Z48BSJWm3MhjC",
+      "description": "Check the rest of the merged spec (requirements) for consistency"
+    },
+    {
+      "at": "2026-12-02T09:37:10.006Z",
+      "verb": "Ran",
+      "detail": "git add specs/component-prop-vocabularies.spec.md && npx tsc -p…",
+      "tool": "toolu_01Dnw3XBMKrNkU2MMqMzSH36",
+      "description": "Typecheck and run the spec tests on the merged #25 branch"
+    },
+    {
+      "at": "2026-12-02T09:37:22.520Z",
+      "verb": "Ran",
+      "detail": "git commit -q --no-edit -m \"Merge main into chart-tones-vocabul…",
+      "tool": "toolu_01SivvVqK26pR14sa1WRxLLJ",
+      "description": "Commit the resolved merge and push it to #25's branch"
     }
   ],
   "messages": [],
@@ -131,5 +159,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T09:35:22.150Z",
-  "updatedAt": "2026-12-02T09:37:01.303Z"
+  "updatedAt": "2026-12-02T09:37:23.406Z"
 }
