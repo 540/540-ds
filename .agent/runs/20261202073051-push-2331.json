@@ -46,6 +46,10 @@
     {
       "at": "2026-12-02T07:31:54.886Z",
       "text": "Checking open PRs #10, #25, #26, then specs upkeep"
+    },
+    {
+      "at": "2026-12-02T07:35:18.347Z",
+      "text": "Proposing the Schema drawings and step context spec"
     }
   ],
   "steps": [
@@ -196,6 +200,20 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01AQnt6tvhtvn3wsvQs3QWXi",
       "description": "Run the incremental sync and recheck undocumented exports"
+    },
+    {
+      "at": "2026-12-02T07:35:12.108Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -I -c \"",
+      "tool": "toolu_01GvvQWMAEGQJBLCP5C943Fq",
+      "description": "Summarise which specs the sync reports violated"
+    },
+    {
+      "at": "2026-12-02T07:35:18.347Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_017s7SxBAdqem9hjTRf7YY4N",
+      "description": "Propose the new capability spec and its tests as a pull request"
     }
   ],
   "messages": [],
@@ -230,5 +248,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:30:52.935Z",
-  "updatedAt": "2026-12-02T07:35:03.439Z"
+  "updatedAt": "2026-12-02T07:35:19.006Z"
 }
