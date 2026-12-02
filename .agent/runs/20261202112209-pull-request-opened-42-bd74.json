@@ -1,0 +1,30 @@
+{
+  "id": "20261202112209-pull-request-opened-42-bd74",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 42,
+    "title": "Título del Cover más grande",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/42",
+    "ref": "diseno/titulo-cover-mas-grande",
+    "sha": "b5d19aefa71130821a9ce3348205a536dd0cff4f",
+    "body": "## Qué cambia\nEl título de la portada (Cover) crece un 15 %: en pantalla grande pasa de 76 px a 88 px, y en móvil de 20 px a 24 px. Sigue siendo fluido (el 5,9 % del ancho de la pantalla) y mantiene el mismo peso, interlineado y tracking.\n\nLas frases grandes del resto de paradas (`statement`) no cambian: el tamaño nuevo es solo de la portada.\n\nEn **Fundamentos → Tipografía** aparece un estilo nuevo, «Statement / Portada», con sus valores. La ficha del Cover explica el nuevo tamaño y por qué el titular de la portada va por encima del resto.\n\n## Por qué\nSe pidió subir un poco el título del Cover para que la portada mande sobre el resto de la charla.\n\n## Dónde verlo\nStorybook → Organismos → Cover → Completa (cambia el Viewport para verlo en distintos anchos) y Fundamentos → Tipografía.\n\n## Comprobaciones\nTodas en verde: tipos, lint, render en servidor, pruebas de Storybook, tokens y MCP.",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T11:22:09.946Z",
+  "updatedAt": "2026-12-02T11:22:09.946Z"
+}
