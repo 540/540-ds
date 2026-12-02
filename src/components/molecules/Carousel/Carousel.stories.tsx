@@ -168,6 +168,10 @@ export const AutoplayDaLaVuelta: Story = {
   args: { items: SEIS, controls: 'dots', autoplay: 400 },
   globals: { viewport: { value: 'desktop' } },
   play: async ({ canvasElement, step }) => {
+    const carousel = canvasElement.querySelector<HTMLElement>('[aria-roledescription="carrusel"]')!;
+    await userEvent.unhover(carousel);
+    carousel.style.pointerEvents = 'none';
+    (document.activeElement as HTMLElement | null)?.blur();
     await step('recorre las 5 páginas y vuelve a la primera sin pararse al final', async () => {
       await waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(5));
       await waitFor(() => expect(currentDot(canvasElement)).toBe(5), { timeout: 4000 });
