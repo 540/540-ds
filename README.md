@@ -108,7 +108,9 @@ Abre Claude Code en la carpeta del proyecto y pide el cambio con tus palabras: �
 
 **Infraestructura** es lo que publica, despliega o construye el sistema: `mcp/`, `.github/`, `firebase/`, `scripts/`, `package.json`, las configuraciones de Vite, TypeScript y Storybook, `.claude/` y `CLAUDE.md` (la lista está en `.github/CODEOWNERS`). Si tu cambio la necesita, Claude para, te lo explica y redacta una issue para el equipo técnico. Si hace falta instalar una librería, la PR pedirá además la revisión de un técnico; es normal.
 
-Claude Code no puede publicar en npm, desplegar, crear versiones ni subir a `main`: un hook (`.claude/hooks/guardrails.mjs`) lo bloquea y te dice qué hacer. Todo entra por una PR. Los técnicos lo desactivan con `"env": { "DS_INFRA": "1" }` en su `.claude/settings.local.json`. Las pruebas del hook se pasan con `node --test '.claude/hooks/*.test.mjs'`.
+No hace falta hacer `pull`: al abrir Claude Code, el proyecto se actualiza solo con lo último de GitHub y, si alguien añadió una librería, la instala (`.claude/hooks/sync.mjs`). Si la rama en la que estabas ya se mergeó o se quedó atrás, Claude lo arregla al pedirle el siguiente cambio.
+
+Claude Code no puede publicar en npm, desplegar, crear versiones ni subir a `main`: un hook (`.claude/hooks/guardrails.mjs`) lo bloquea y te dice qué hacer. Todo entra por una PR. Los técnicos apagan los dos hooks con `"env": { "DS_INFRA": "1" }` en su `.claude/settings.local.json`. Sus pruebas se pasan con `node --test '.claude/hooks/*.test.mjs'`.
 
 ## Cómo pedir un componente nuevo
 

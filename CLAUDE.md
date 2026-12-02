@@ -8,7 +8,7 @@ Read `src/docs/normas-charlas.md` in full and follow it as hard rules. In short:
 
 ## Design changes
 
-For a design change to the system (a component, a token, a doc), follow the `cambio-ds` skill (`.claude/skills/cambio-ds/SKILL.md`). The `PreToolUse` hook in `.claude/hooks/guardrails.mjs` blocks `npm publish`, `firebase deploy`, `git tag` and pushes to `main`; technical people turn it off with `"env": { "DS_INFRA": "1" }` in their `.claude/settings.local.json`.
+For a design change to the system (a component, a token, a doc), follow the `cambio-ds` skill (`.claude/skills/cambio-ds/SKILL.md`). The `PreToolUse` hook in `.claude/hooks/guardrails.mjs` blocks `npm publish`, `firebase deploy`, `git tag` and pushes to `main`, and the `SessionStart` hook in `.claude/hooks/sync.mjs` fetches origin, fast-forwards a clean `main` and runs `npm install` when the lockfile changed; technical people turn both off with `"env": { "DS_INFRA": "1" }` in their `.claude/settings.local.json`.
 
 ## Conventions
 
