@@ -10,6 +10,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 /**
  * Count is a figure that counts up from zero when it comes into view (or its Step lights up),
  * in 1.4 s, with the Spanish number format. It goes back to zero when it leaves, so it replays.
+ * With prefers-reduced-motion it shows the final figure, without counting.
  */
 export function Count({ value, decimals = COUNT_DEFAULTS.decimals, prefix = COUNT_DEFAULTS.prefix, suffix = COUNT_DEFAULTS.suffix, className, ...rest }: CountProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -20,6 +21,10 @@ export function Count({ value, decimals = COUNT_DEFAULTS.decimals, prefix = COUN
   useEffect(() => {
     if (!on) {
       setShown(0);
+      return;
+    }
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      setShown(value);
       return;
     }
     let frame = 0;
