@@ -1,0 +1,30 @@
+{
+  "id": "20261202095114-pull-request-merged-36-bbd3",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 36,
+    "title": "docs(specs): descriptions for 2 spec(s), written by a model",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/pull/36",
+    "ref": "main",
+    "sha": "ade61e41fb80a5488c7dd3e05b4dfe7cb6ab25d9",
+    "body": "This pull request carries descriptions a model wrote for **2 spec file(s)**, across 1 commit(s) of one documentation run. Each sentence is in the diff.\n\nWhat the last run did:\n\n### Descriptions written by a model\n\n2 spec(s) in this run had no description or no area (2 of them only an area: their descriptions are left as they were), so a model (`` claude-sonnet-5 ``) wrote 2 of them, using this repository's own key, in its own Actions. **A model wrote every sentence below — review them as you would text nobody on your team wrote.** A person's own description is never replaced, and only the spec files listed here are in this change.\n\n- `` specs/schema-drawings-and-step-context.spec.md `` — `` areas: Organisms (moved to the top of the description) ``\n- `` specs/foundations-documentation-pages.spec.md `` — `` areas: Foundations ``\n\nWhat the model calls cost: US$0.06.\n\n<!-- predictable-code:auto-merge on method=squash -->\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T09:51:14.127Z",
+  "updatedAt": "2026-12-02T09:51:14.127Z"
+}
