@@ -154,6 +154,27 @@
       "detail": "cd …/work/540-ds/540-ds; npx vitest run --project=ssr src/compo…",
       "tool": "toolu_01KCB9CbsnMLVCk1JnzecsEP",
       "description": "Run the new Schema and step-context tests"
+    },
+    {
+      "at": "2026-12-02T07:34:18.954Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01JMHPmyowqzzbT4P6iq959A",
+      "description": "Read how to draft a new spec and typecheck the test"
+    },
+    {
+      "at": "2026-12-02T07:34:28.332Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -i -E 's#<Schema (viewBox=\"[^\"]*\" …",
+      "tool": "toolu_01CMuHHbbesjcorkzHu5n1wQ",
+      "description": "Give Schema children in the test, then typecheck and rerun it"
+    },
+    {
+      "at": "2026-12-02T07:34:40.820Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01JqJ83V4Bh3zZu7pq49hq91",
+      "description": "Draft a new capability spec documenting Schema and the step context"
     }
   ],
   "messages": [],
@@ -188,5 +209,5 @@
     "model": null
   },
   "startedAt": "2026-12-02T07:30:52.935Z",
-  "updatedAt": "2026-12-02T07:34:16.594Z"
+  "updatedAt": "2026-12-02T07:34:41.609Z"
 }
