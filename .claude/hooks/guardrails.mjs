@@ -69,9 +69,27 @@ function tokenize(command) {
   return words;
 }
 
+function dropHeredocBodies(command) {
+  const lines = command.split('\n');
+  const kept = [];
+  let pending = [];
+  for (const line of lines) {
+    if (pending.length > 0) {
+      const { delimiter, tabs } = pending[0];
+      if ((tabs ? line.replace(/^\t+/, '') : line) === delimiter) pending.shift();
+      continue;
+    }
+    kept.push(line);
+    for (const match of line.matchAll(/<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) {
+      pending.push({ tabs: match[1] === '-', delimiter: match[3] });
+    }
+  }
+  return kept.join('\n');
+}
+
 function splitSegments(command) {
   const segments = [[]];
-  for (const word of tokenize(command)) {
+  for (const word of tokenize(dropHeredocBodies(command))) {
     if (typeof word === 'string') segments[segments.length - 1].push(word);
     else segments.push([]);
   }

@@ -47,6 +47,8 @@ describe('blocks what leaves the machine or skips a PR', () => {
     ['bash -c "git push origin main"', 'main'],
     ['GIT_TRACE=1 git push origin main', 'main'],
     ['echo $(git tag v2.0.0)', 'etiquetas'],
+    ["cat > notes.md <<'EOF'\nnpm publish\nEOF\ngit push origin main", 'main'],
+    ['node <<EOF && npm publish\nconsole.log(1)\nEOF', 'npm'],
   ];
   for (const [command, word] of blocked) {
     it(command, () => {
@@ -94,6 +96,8 @@ describe('lets everyday work through', () => {
     'npx -y firebase-tools@15.36.0 emulators:start --only functions,hosting',
     'echo "npm publish is blocked"',
     'grep -rn "git push origin main" README.md',
+    "cat > pr.md <<'EOF'\n- `npm publish` y `firebase deploy` quedan bloqueados\ngit push origin main\nEOF\ngh pr create --body-file pr.md",
+    'cat <<-EOF\n\tgit tag v1.0.0\n\tEOF',
   ];
   for (const command of allowed) {
     it(command, () => assert.equal(reasonFor(command), null));
