@@ -60,19 +60,6 @@
       "text": "PR #25 conflicts with main; merging main and resolving the spec conflict"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-02T07:23:48.349Z",
-  "updatedAt": "2026-12-02T07:24:54.576Z",
   "steps": [
     {
       "at": "2026-12-02T07:24:50.723Z",
@@ -87,6 +74,40 @@
       "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
       "tool": "toolu_01TXK9iGn2QeJ6AKYshJ7TdD",
       "description": "Notify, then show merge status and the conflict"
+    },
+    {
+      "at": "2026-12-02T07:24:57.063Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git checkout --ours specs/component-pr…",
+      "tool": "toolu_01TkTVVfdpgTJ3kQLgrbdFbM",
+      "description": "Keep the branch's spec version and compare it to main's"
+    },
+    {
+      "at": "2026-12-02T07:25:00.313Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git add specs/component-prop-vocabular…",
+      "tool": "toolu_01K4NrmvVKpt8xh9xgky1Q4L",
+      "description": "Stage the resolution, typecheck, and run the PR's tests"
+    },
+    {
+      "at": "2026-12-02T07:25:16.099Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sleep 60; tail -c 1500 tmp/sync.log",
+      "tool": "toolu_0168hV5fdSeYarK151pPunq7",
+      "description": "Check the background analysis result"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-02T07:23:48.349Z",
+  "updatedAt": "2026-12-02T07:25:16.709Z"
 }
