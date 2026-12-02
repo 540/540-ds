@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { CaseItem } from '../CaseItem';
 import { SectionHeader } from '../SectionHeader';
 import { Carousel } from './Carousel';
@@ -68,4 +69,109 @@ export const ConCabecera: Story = {
   name: 'Con cabecera',
   parameters: { docs: { description: { story: 'La tira cuelga de un título y los mandos suben a su fila. Con cabecera no hay puntos solos: al lado de un título compiten con él.' } } },
   args: { controls: 'row', header: <SectionHeader title="Título de la tira" description="Una entradilla corta." /> },
+};
+
+const SEIS = [
+  ...CASOS,
+  <CaseItem key="5" src={ventana} title="Quinto caso" description="Otra pieza más en la tira." href="#caso-5" />,
+  <CaseItem key="6" src={fachada} title="Sexto caso" description="Y la última, para que sobren." href="#caso-6" />,
+];
+
+const testOnly = { tags: ['!autodocs'], args: { items: SEIS, controls: 'row' } } satisfies Story;
+
+const trackOf = (canvasElement: HTMLElement) => canvasElement.querySelector<HTMLElement>('[aria-roledescription="diapositiva"]')!.parentElement!;
+const dotsOf = (canvasElement: HTMLElement) => within(canvasElement).queryAllByRole('button', { name: /^Página \d+ de \d+$/ });
+const currentDot = (canvasElement: HTMLElement) => dotsOf(canvasElement).findIndex((dot) => dot.getAttribute('aria-current') === 'true') + 1;
+const end = (track: HTMLElement) => track.scrollWidth - track.clientWidth;
+const reaches = (track: HTMLElement, left: number) => waitFor(() => expect(Math.abs(track.scrollLeft - left)).toBeLessThan(1), { timeout: 3000 });
+
+export const PaginasConVariasPorVista: Story = {
+  ...testOnly,
+  name: 'Páginas con varias por vista',
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const track = trackOf(canvasElement);
+    const next = canvas.getByRole('button', { name: 'Siguiente' });
+    const prev = canvas.getByRole('button', { name: 'Anterior' });
+
+    await step('6 tarjetas de 2 en 2: 5 puntos', () => waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(5)));
+
+    await step('cada punto lleva a una vista distinta y queda marcado', async () => {
+      const slots = [...track.children] as HTMLElement[];
+      const expected = [0, 1, 2, 3, 4].map((i) => Math.min(slots[i].offsetLeft - slots[0].offsetLeft, end(track)));
+      expect(new Set(expected.map(Math.round)).size).toBe(5);
+      for (let page = 5; page >= 1; page--) {
+        await userEvent.click(dotsOf(canvasElement)[page - 1]);
+        await reaches(track, expected[page - 1]);
+        expect(currentDot(canvasElement)).toBe(page);
+      }
+    });
+
+    await step('la flecha da la vuelta del final al principio sin pasos muertos', async () => {
+      await userEvent.click(prev);
+      await reaches(track, end(track));
+      expect(currentDot(canvasElement)).toBe(5);
+      await userEvent.click(next);
+      await reaches(track, 0);
+      expect(currentDot(canvasElement)).toBe(1);
+    });
+
+    await step('al desplazar a mano, el punto sigue a la vista', async () => {
+      const second = (track.children[1] as HTMLElement).offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+      track.scrollTo({ left: second, behavior: 'instant' });
+      await reaches(track, second);
+      await waitFor(() => expect(currentDot(canvasElement)).toBe(2));
+      track.scrollTo({ left: end(track), behavior: 'instant' });
+      await reaches(track, end(track));
+      await waitFor(() => expect(currentDot(canvasElement)).toBe(5));
+    });
+  },
+};
+
+export const PaginasEnMovil: Story = {
+  ...testOnly,
+  name: 'Páginas en móvil',
+  globals: { viewport: { value: 'mobile' } },
+  play: async ({ canvasElement, step }) => {
+    await step('1 por vista: un punto por tarjeta', () => waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(6)));
+  },
+};
+
+export const PaginasAlCambiarElAncho: Story = {
+  ...testOnly,
+  name: 'Páginas al cambiar el ancho',
+  args: { items: SEIS, controls: 'row', itemWidth: '320px' },
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvasElement, step }) => {
+    const carousel = canvasElement.querySelector<HTMLElement>('[aria-roledescription="carrusel"]')!;
+    const wide = await waitFor(() => {
+      const n = dotsOf(canvasElement).length;
+      expect(n).toBeGreaterThan(1);
+      return n;
+    });
+    await step('con la tira estrecha caben menos y hay más puntos', async () => {
+      carousel.style.width = '400px';
+      await waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(6));
+      expect(wide).toBeLessThan(6);
+    });
+    await step('al volver al ancho, vuelven los de antes', async () => {
+      carousel.style.width = '';
+      await waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(wide));
+    });
+  },
+};
+
+export const AutoplayDaLaVuelta: Story = {
+  ...testOnly,
+  name: 'Autoplay da la vuelta',
+  args: { items: SEIS, controls: 'dots', autoplay: 400 },
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvasElement, step }) => {
+    await step('recorre las 5 páginas y vuelve a la primera sin pararse al final', async () => {
+      await waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(5));
+      await waitFor(() => expect(currentDot(canvasElement)).toBe(5), { timeout: 4000 });
+      await waitFor(() => expect(currentDot(canvasElement)).toBe(1), { timeout: 1500 });
+    });
+  },
 };
