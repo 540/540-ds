@@ -1,0 +1,30 @@
+{
+  "id": "20261202084020-issue-opened-28-f510",
+  "event": {
+    "kind": "issue-opened",
+    "number": 28,
+    "title": "Deck: el tema guardado se lee en el render",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/issues/28",
+    "ref": "main",
+    "sha": null,
+    "body": "**Problema.** `Deck.tsx:48` inicializa el estado con `useState(() => readTheme(storageKey, defaultTheme))`, que lee `localStorage` durante el render. En el servidor no hay `localStorage` y sale el tema por defecto (`dark`); en el cliente sale el guardado. Preact, al hidratar, no corrige atributos (solo engancha eventos), así que si alguien eligió **claro** y recarga:\n- la página se queda en oscuro aunque el estado dice claro;\n- el `ThemeToggle` queda desincronizado;\n- el primer clic en el tema «no hace nada» (pasa el estado a oscuro, que ya es lo que se ve).\n\nRompe además la regla del repo: no tocar `localStorage` mientras se renderiza.\n\n**Qué hacer.** El estado inicial es siempre `defaultTheme`; el tema guardado se aplica después de montar (en un efecto). Valorar si el renderizador (`scripts/render`) debe poner además un script mínimo en el `<head>` que fije `data-theme` antes de pintar, para evitar el destello oscuro→claro.\n\n**Criterios de aceptación.**\n- Ningún acceso a `localStorage` durante el render de Deck.\n- Con `540:tema = claro` guardado, al cargar la charla estática se ve en claro y el `ThemeToggle` lo refleja.\n- Tras recargar con el tema no por defecto, el primer clic en el tema cambia el tema visiblemente.\n- Sin `storageKey` o sin almacenamiento disponible, se usa `defaultTheme` sin errores.\n- `npm run test:ssr` sigue en verde.\n\n**Fuera de alcance.** El resto de Deck (barra, teclado, bucles de rAF).\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Issue opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-02T08:40:20.429Z",
+  "updatedAt": "2026-12-02T08:40:20.429Z"
+}
