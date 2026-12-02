@@ -63,3 +63,35 @@ describe('token manifest', () => {
     expect(names.filter((name) => !declared.has(name))).toEqual([]);
   });
 });
+
+describe('type scales', () => {
+  const typography = readFileSync(path.join(import.meta.dirname, 'semantic-typography.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const desktopOpen = '@media (min-width: 1024px) {';
+  const desktopStart = typography.indexOf(desktopOpen);
+  const desktopEnd = typography.indexOf('}\n}', desktopStart) + 3;
+  const desktop = typography.slice(desktopStart + desktopOpen.length, desktopEnd - 1);
+  const base = typography.slice(0, desktopStart) + typography.slice(desktopEnd);
+
+  /** Custom properties declared by the rules of `css` whose selector list contains `selector`. */
+  function declaredBy(css: string, selector: string): Set<string> {
+    const names = new Set<string>();
+    for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (!selectors.split(',').map((s) => s.trim()).includes(selector)) continue;
+      for (const [, name] of body.matchAll(/(--[a-z0-9-]+)\s*:/gi)) names.add(name);
+    }
+    return names;
+  }
+
+  it('restores on [data-scale=web] every token the projection scale changes', () => {
+    const projection = declaredBy(base, "[data-scale='projection']");
+    const web = declaredBy(base, "[data-scale='web']");
+    expect(projection.size).toBeGreaterThan(0);
+    expect([...projection].filter((name) => !web.has(name))).toEqual([]);
+  });
+
+  it('gives [data-scale=web] the same tokens as :root, also from 1024 px', () => {
+    expect(declaredBy(desktop, ':root').size).toBeGreaterThan(0);
+    expect(declaredBy(base, "[data-scale='web']")).toEqual(declaredBy(base, ':root'));
+    expect(declaredBy(desktop, "[data-scale='web']")).toEqual(declaredBy(desktop, ':root'));
+  });
+});
