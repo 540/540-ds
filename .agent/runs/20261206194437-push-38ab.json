@@ -35,19 +35,6 @@
       "text": "Push on main: checking spec coverage of the code folders (no defect fixes, per Maintainer role)"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-06T19:44:38.199Z",
-  "updatedAt": "2026-12-06T19:45:39.730Z",
   "steps": [
     {
       "at": "2026-12-06T19:45:32.638Z",
@@ -69,6 +56,53 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'; cat specs/…",
       "tool": "toolu_01HrbQe4eFk19Fo7VEunwAjE",
       "description": "Read areas index and capability spec headers"
+    },
+    {
+      "at": "2026-12-06T19:45:45.380Z",
+      "verb": "Ran",
+      "detail": "ls -R specs/scripts specs/mcp",
+      "tool": "toolu_01DpWgYrCCnadZUNpcCT2Wvn",
+      "description": "List per-file specs for scripts/mcp and the render/runtime script files"
+    },
+    {
+      "at": "2026-12-06T19:45:48.563Z",
+      "verb": "Ran",
+      "detail": "cat scripts/render/rules.mjs scripts/render/parse.mjs; cat scri…",
+      "tool": "toolu_01AxNeFKbUj3aFjByk4aNhQf",
+      "description": "Read the render rules, parse and index modules"
+    },
+    {
+      "at": "2026-12-06T19:45:51.742Z",
+      "verb": "Ran",
+      "detail": "grep -n \"project\\",
+      "tool": "toolu_01CzokotB8EYU15Q3gTNwjMa",
+      "description": "Find the vitest projects and any tests already importing the parser"
+    },
+    {
+      "at": "2026-12-06T19:45:54.899Z",
+      "verb": "Ran",
+      "detail": "sed -n 14,66p vite.config.ts; node -v; ls node_modules",
+      "tool": "toolu_0196wrDJn9njogKrA9rEGe8J",
+      "description": "Read the vitest project configuration and check dependencies"
+    },
+    {
+      "at": "2026-12-06T19:46:10.789Z",
+      "verb": "Wrote",
+      "detail": "…/src/components/tagParser.test.tsx",
+      "tool": "toolu_0156wownAzogkqjwuj4noaaT"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-06T19:44:38.199Z",
+  "updatedAt": "2026-12-06T19:46:11.372Z"
 }
