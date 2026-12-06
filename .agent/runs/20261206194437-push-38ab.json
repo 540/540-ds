@@ -90,6 +90,20 @@
       "verb": "Wrote",
       "detail": "…/src/components/tagParser.test.tsx",
       "tool": "toolu_0156wownAzogkqjwuj4noaaT"
+    },
+    {
+      "at": "2026-12-06T19:46:13.948Z",
+      "verb": "Ran",
+      "detail": "npx vitest run --project=ssr src/components/tagParser.test.tsx …",
+      "tool": "toolu_012HUckiEgJ2Ue5Ei9ZsHJ3g",
+      "description": "Run the new parser tests and type-check"
+    },
+    {
+      "at": "2026-12-06T19:46:32.932Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs d…",
+      "tool": "toolu_016jXnWSgCiVubQfFqptBjgn",
+      "description": "Queue the extended Piece rendering description covering the tag parser"
     }
   ],
   "messages": [],
@@ -104,5 +118,5 @@
     "model": null
   },
   "startedAt": "2026-12-06T19:44:38.199Z",
-  "updatedAt": "2026-12-06T19:46:11.372Z"
+  "updatedAt": "2026-12-06T19:46:33.521Z"
 }
