@@ -104,6 +104,41 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs d…",
       "tool": "toolu_016jXnWSgCiVubQfFqptBjgn",
       "description": "Queue the extended Piece rendering description covering the tag parser"
+    },
+    {
+      "at": "2026-12-06T19:46:45.567Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs d…",
+      "tool": "toolu_01JonGvKEwfg76KLKYx4qrG6",
+      "description": "Queue the corrected Piece rendering description"
+    },
+    {
+      "at": "2026-12-06T19:46:48.726Z",
+      "verb": "Ran",
+      "detail": "cat tmp/sync.json",
+      "tool": "toolu_013swN1H7DxiiSxcreaqqXc8",
+      "description": "Check whether the background sync finished"
+    },
+    {
+      "at": "2026-12-06T19:46:51.893Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P sync --…",
+      "tool": "toolu_01SGfF1yoFQUz7z1pYx7rbm8",
+      "description": "Run the incremental sync with the new parser test"
+    },
+    {
+      "at": "2026-12-06T19:46:58.219Z",
+      "verb": "Ran",
+      "detail": "head -c 600 tmp/sync2.json; echo; grep -o '\"verdict[^,]*' tmp/s…",
+      "tool": "toolu_0184jqGiLiAvHrtB2iLgNqqQ",
+      "description": "Inspect the sync output summary and working tree"
+    },
+    {
+      "at": "2026-12-06T19:47:01.379Z",
+      "verb": "Ran",
+      "detail": "git diff --stat; tail -3 tmp/sync2.json",
+      "tool": "toolu_01VWRiPbVmdY6xLu7L76vhPx",
+      "description": "Show the spec change and the sync's final lines"
     }
   ],
   "messages": [],
@@ -118,5 +153,5 @@
     "model": null
   },
   "startedAt": "2026-12-06T19:44:38.199Z",
-  "updatedAt": "2026-12-06T19:46:33.521Z"
+  "updatedAt": "2026-12-06T19:47:02.002Z"
 }
