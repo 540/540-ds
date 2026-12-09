@@ -1,0 +1,30 @@
+{
+  "id": "20261209131909-pull-request-merged-45-451e",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 45,
+    "title": "Grid: `layout=\"five\"` pinta cinco columnas en móvil",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/45",
+    "ref": "main",
+    "sha": "14cf741ecd8a06c4519fc965e3ecbbc2bc20ce24",
+    "body": "Closes #32 · Parte de #35\n\n## Qué cambia\n- `layout=\"five\"`: una celda por fila por debajo de 600 px, dos por fila (media fila) entre 600 y 1023 px y cinco columnas iguales desde 1024 px. En escritorio no cambia nada.\n- `fiveCentered` ya seguía los spans de doce por debajo de 1024 px; queda documentado.\n- Tabla de tramos de `Grid.md` con `twelve`, `five` y `fiveCentered`; JSDoc de `layout` actualizado.\n\n## Pruebas\n- Story `Cinco, en móvil` con `play`: todas las celdas alineadas a la izquierda (una por fila).\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-09T13:19:09.276Z",
+  "updatedAt": "2026-12-09T13:19:09.276Z"
+}
