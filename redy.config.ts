@@ -30,6 +30,9 @@ export default defineConfig({
     { key: 'typecheck', command: 'npx', args: ['tsc', '-p', 'tsconfig.app.json', '--noEmit'] },
     { key: 'lint', command: 'npm', args: ['run', 'lint'] },
     { key: 'ssr', command: 'npm', args: ['run', 'test:ssr'] },
+    { key: 'storybook', command: 'npx', args: ['vitest', 'run', '--project=storybook'] },
+    { key: 'mcp-metadata', command: 'npm', args: ['run', 'build-mcp-metadata', '--', '--strict'] },
+    { key: 'mcp', command: 'npm', args: ['run', 'test:mcp'] },
   ],
   update: { checks: ['typecheck', 'lint'] },
   claude: {

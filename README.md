@@ -54,7 +54,7 @@ Cada PR pasa en CI (`.github/workflows/pr.yml`) tipos, lint, `test:ssr` y las pr
    npm run studio
    ```
 
-   Se abre en `http://localhost:6010`. Lo configuran `redy.config.ts` y `redy.preview.tsx`; los datos del estudio (componentes pendientes, flujos) van en `.redy/`. Necesita Node 26, `gh` autenticado y Claude Code para los cambios con Claude y para «Crear PR».
+   Se abre en `http://localhost:6010`. Lo configuran `redy.config.ts` y `redy.preview.tsx`; los datos del estudio (componentes pendientes, flujos) van en `.redy/`, que se versiona: así los borradores de diseño se comparten con el resto del equipo. Necesita Node 26, `gh` autenticado y Claude Code para los cambios con Claude y para «Crear PR».
 
 Como no está en `package.json`, cada `npm install` o `npm ci` lo quita: vuelve a instalarlo con el paso 2.
 
