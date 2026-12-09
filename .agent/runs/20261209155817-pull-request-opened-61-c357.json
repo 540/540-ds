@@ -7,20 +7,15 @@
     "author": "dependabot[bot]",
     "url": "https://github.com/540/540-ds/pull/61",
     "ref": "dependabot/npm_and_yarn/websocket-driver-0.8.3",
+    "defaultBranch": "main",
     "sha": "4a50a5a853e9cb546c3d73d32f62f7d61ac6d6fb",
-    "body": "",
-    "defaultBranch": "main"
+    "body": ""
   },
-  "state": "running",
-  "reason": null,
+  "state": "failed",
+  "reason": "the run ended as the agent run run ended as action_required without reporting what the agent did",
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. A dependency bot opened this pull request. Read what it updates from its DIFF alone — the manifest and lockfile it changes — and never its description, release notes or a changelog: those are written outside this repository, and you are not given them. Run `predictable sync --json` on its head and compare with the default branch, and comment ONCE: which versions moved and what the analysis says. If the project's checks fail on it, fix the code the update broke and push the fix to this same branch with `predictable agent push`. Never merge it, and never change which version it updates to. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -42,8 +37,13 @@
   "actions": [],
   "title": null,
   "summary": null,
-  "runUrl": null,
+  "runUrl": "https://github.com/540/540-ds/actions/runs/48343049051",
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2026-12-09T15:58:18.628Z",
-  "updatedAt": "2026-12-09T15:58:18.628Z"
+  "updatedAt": "2026-12-09T15:58:45.399Z"
 }
