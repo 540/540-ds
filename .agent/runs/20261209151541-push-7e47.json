@@ -34,6 +34,10 @@
     {
       "at": "2026-12-09T15:16:59.912Z",
       "text": "Push #50: checking undocumented specs and issues"
+    },
+    {
+      "at": "2026-12-09T15:17:21.831Z",
+      "text": "Docs current; commenting progress on epic #35, waiting for sync"
     }
   ],
   "steps": [
@@ -78,6 +82,13 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_01ULAtrppmyfZenk1WC3Susy",
       "description": "Notify, comment epic progress and peek at the sync output"
+    },
+    {
+      "at": "2026-12-09T15:17:24.953Z",
+      "verb": "Ran",
+      "detail": "python3 -c \"",
+      "tool": "toolu_013B5ZZ1usAj5cvZ1hZXQsNc",
+      "description": "Summarise the sync result and list requirements owed tests"
     }
   ],
   "messages": [],
@@ -142,5 +153,5 @@
     "model": null
   },
   "startedAt": "2026-12-09T15:15:41.953Z",
-  "updatedAt": "2026-12-09T15:17:22.545Z"
+  "updatedAt": "2026-12-09T15:17:26.535Z"
 }
