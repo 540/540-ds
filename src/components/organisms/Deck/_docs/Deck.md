@@ -45,7 +45,7 @@ Nunca pinta más de **20 rayas**. Si la charla tiene más paradas, las reparte p
 
 ## El tema
 
-Oscuro por defecto: las charlas se proyectan en oscuro. Se guarda en `localStorage` con la clave `540:tema` (`claro` / `oscuro`), como en las charlas. No lee la preferencia del sistema. Se aplica con `data-theme` en la raíz del Deck, así que dentro de Storybook el selector **Tema** de la barra no afecta al Deck: lo manda su propio conmutador.
+Oscuro por defecto: las charlas se proyectan en oscuro. Se guarda en `localStorage` con la clave `540:tema` (`claro` / `oscuro`), como en las charlas. El HTML estático sale siempre con `defaultTheme` y el tema guardado se aplica al montar, antes de pintar si los scripts ya han corrido; así el render no toca `localStorage` y el conmutador nunca se desincroniza. No lee la preferencia del sistema. Se aplica con `data-theme` en la raíz del Deck, así que dentro de Storybook el selector **Tema** de la barra no afecta al Deck: lo manda su propio conmutador.
 
 ## Decisiones de diseño
 
