@@ -1,0 +1,30 @@
+{
+  "id": "20261209113401-pull-request-opened-59-2d74",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 59,
+    "title": "fix(logo-carousel): el test de autoplay no depende del cursor real",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/59",
+    "ref": "fix/56-logocarousel-flaky",
+    "sha": "23dbaf94576ef8fc3ba019ce18690e247882a50d",
+    "body": "Closes #56\n\n## Por qué\n\n`LogoCarousel › Centro En Escritorio` falló en `main` (run 48260940331). El test tardó 3067 ms, justo el tiempo de espera de 3000 ms del paso «tras un paso, sigue el del medio». Con un paso cada 800 ms, en 3 s no avanzó ni una vez, así que el carrusel estaba **pausado**. No era un runner lento.\n\n`LogoCarousel` se pausa con `mouseenter` y `focus`. El test intentaba despausarlo con `userEvent.unhover`, pero eso solo mueve el puntero virtual de user-event hasta `body`. Si ese puntero nunca estuvo sobre el carrusel, no dispara ningún evento, y no puede deshacer una pausa causada por el cursor real de Chromium o por un `focus`. Además, `pointer-events: none` se ponía *después* del `unhover`, lo que dejaba un hueco para que entrara el cursor real. En escritorio el carrusel es más ancho y por eso es más probable que el cursor quede encima.\n\n## Qué cambia\n\nSolo `LogoCarousel.stories.tsx`, en el play `centerHolds`. Primero `pointer-events: none`, para que el cursor real ya no pueda entrar. Después, una salida explícita (`fireEvent.mouseOut` hacia `body`) y `blur()`. El componente no cambia.\n\n## Cómo se ha comprobado\n\n- Reproducido el fallo: con un `mouseover` simulado tras el `unhover`, los tres tamaños fallan con la misma aserción y unos 3025 ms, igual que en CI.\n- Con el arreglo, forzando la pausa con `mouseover` y `focus` justo antes, pasa.\n- `npx vitest run --project=storybook`: 225/225. `LogoCarousel` en limpio: 3 de 3 en verde.\n- `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint`, `npm run test:ssr`, `npm run build-mcp-metadata -- --strict` y `npm run test:mcp`: sin errores.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-09T11:34:01.531Z",
+  "updatedAt": "2026-12-09T11:34:01.531Z"
+}
