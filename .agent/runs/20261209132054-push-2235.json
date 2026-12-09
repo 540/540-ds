@@ -96,9 +96,16 @@
       "at": "2026-12-09T13:23:06.883Z",
       "verb": "Ran",
       "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs u…",
+      "failed": true,
       "tool": "toolu_01KtUfe4nKUfnmeNrcXWwZtn",
-      "description": "List capabilities with stale prose and undocumented exports; summarise sync result",
-      "failed": true
+      "description": "List capabilities with stale prose and undocumented exports; summarise sync result"
+    },
+    {
+      "at": "2026-12-09T13:23:09.977Z",
+      "verb": "Ran",
+      "detail": "head -c 600 tmp/sync.json; echo; grep -o '\"violated[^,]*' tmp/s…",
+      "tool": "toolu_019oS7nSVUFPx3FpUdfsp8Cs",
+      "description": "Check spec verdict counts and requirements still owed a test"
     }
   ],
   "messages": [],
@@ -181,5 +188,5 @@
     "model": null
   },
   "startedAt": "2026-12-09T13:20:56.030Z",
-  "updatedAt": "2026-12-09T13:23:07.483Z"
+  "updatedAt": "2026-12-09T13:23:10.701Z"
 }
