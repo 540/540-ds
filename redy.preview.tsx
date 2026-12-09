@@ -13,3 +13,7 @@ export function setupI18n(resources: Resource): void {
 
 // The same decorators as Storybook: they set data-theme and data-scale on <html> from the story globals.
 export const decorators = renderAnnotations.decorators;
+
+// The theme and scale switchers, shown in Redy's top bar like Storybook's toolbar.
+export const globalTypes = renderAnnotations.globalTypes;
+export const initialGlobals = renderAnnotations.initialGlobals;
