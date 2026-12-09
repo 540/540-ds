@@ -29,7 +29,7 @@
   /* Text */
   --color-text-primary: var(--540-neutral-950);
   --color-text-secondary: var(--540-neutral-600);
-  --color-text-tertiary: var(--540-neutral-450);
+  --color-text-tertiary: var(--540-neutral-600);
   --color-text-disabled: var(--540-neutral-300);
   --color-text-inverse: var(--540-neutral-white);
   --color-text-inverse-secondary: var(--540-neutral-200);
