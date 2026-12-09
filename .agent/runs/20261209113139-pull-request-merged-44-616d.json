@@ -1,0 +1,30 @@
+{
+  "id": "20261209113139-pull-request-merged-44-616d",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 44,
+    "title": "Sheet: la hoja no baja a la escala web",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/44",
+    "ref": "main",
+    "sha": "2e420bb13980036017be265c9c4ce55dfb0c6ac4",
+    "body": "Closes #31 · Parte de #35\n\n## Qué cambia\n- `[data-scale='web']` comparte las reglas de `:root` en `semantic-typography.css` (base y ≥ 1024 px). Dentro de una charla, la `Sheet` vuelve a la escala web: título M 32 px, cuerpo M 16 y cuerpo S 14 en escritorio. Fuera de la hoja la parada sigue en proyección.\n- Solo tokens, sin valores a mano.\n- Documentado en *Fundamentos › Tipografía* y en el comentario de los tokens.\n\n## Pruebas\n- `tokens.test.ts`: `[data-scale='web']` restaura todo lo que cambia la proyección y declara los mismos tokens que `:root`, también desde 1024 px.\n\n## Pendiente antes de fusionar\n- [ ] Validación visual de diseño: hojas de `TalkTemplate` y stories de `Sheet`, en claro y en oscuro.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-09T11:31:39.713Z",
+  "updatedAt": "2026-12-09T11:31:39.713Z"
+}
