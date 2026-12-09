@@ -84,6 +84,62 @@
       "detail": "for n in 50 51; do b=$(gh pr view $n --json headRefName -q .hea…",
       "tool": "toolu_01FFGGK6qDvs9YZMF9QAfQ2F",
       "description": "Check how far my PRs are behind main; see what the push changed"
+    },
+    {
+      "at": "2026-12-09T08:30:54.506Z",
+      "verb": "Ran",
+      "detail": "gh pr update-branch 50 2>&1",
+      "tool": "toolu_017MJ44jQ51SjAzAyher4K2N",
+      "description": "Bring PRs 50 and 51 up to date with main; show the Deck change"
+    },
+    {
+      "at": "2026-12-09T08:31:00.734Z",
+      "verb": "Ran",
+      "detail": "grep -ril \"deck\" specs/*.spec.md",
+      "tool": "toolu_019tfnVrSZ9CXFAKWWh8fvVm",
+      "description": "Find spec statements about Deck theme and check sync progress"
+    },
+    {
+      "at": "2026-12-09T08:31:03.839Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; python3 -c…",
+      "tool": "toolu_014pbyxMcPsjxB7UQifBm1q1",
+      "description": "Summarise sync result and list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-09T08:31:06.945Z",
+      "verb": "Ran",
+      "detail": "head -c 1500 tmp/sync.json; echo; grep -o '\"descriptionDrift\": …",
+      "tool": "toolu_0163bWKFNY3RLwP6guVGdFxj",
+      "description": "Inspect sync output head and drift fields"
+    },
+    {
+      "at": "2026-12-09T08:31:10.052Z",
+      "verb": "Ran",
+      "detail": "grep -l 'organisms/Deck/Deck.tsx' specs/*.spec.md; ls specs",
+      "tool": "toolu_014x5nr3RUZJKEmvhk87gkuC",
+      "description": "Find the spec covering Deck.tsx and owed requirement tests"
+    },
+    {
+      "at": "2026-12-09T08:31:10.052Z",
+      "verb": "Ran",
+      "detail": "ls specs/src/components/organisms/Deck/ 2>/dev/null; find specs…",
+      "tool": "toolu_01TihmW2ZKFkkEos69eJYtt7",
+      "description": "Look for a per-file spec of Deck"
+    },
+    {
+      "at": "2026-12-09T08:31:14.811Z",
+      "verb": "Ran",
+      "detail": "cat specs/src/components/organisms/Deck/Deck.tsx.spec.md",
+      "tool": "toolu_01Ah3zyY4WqtuSA3ULi3ee5m",
+      "description": "Read Deck's per-file spec to compare with the new theme code"
+    },
+    {
+      "at": "2026-12-09T08:31:14.811Z",
+      "verb": "Ran",
+      "detail": "gh issue list --state open --limit 50 --json number,title,label…",
+      "tool": "toolu_01Afc4PN3T8TLSztEQ7s6VpV",
+      "description": "List open issues"
     }
   ],
   "messages": [],
@@ -166,5 +222,5 @@
     "model": null
   },
   "startedAt": "2026-12-09T08:29:35.747Z",
-  "updatedAt": "2026-12-09T08:30:49.683Z"
+  "updatedAt": "2026-12-09T08:31:17.230Z"
 }
