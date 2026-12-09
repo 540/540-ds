@@ -56,6 +56,51 @@
       "text": "Push #45 on main: checking PRs, specs and docs"
     }
   ],
+  "steps": [
+    {
+      "at": "2026-12-09T13:21:46.344Z",
+      "verb": "Ran",
+      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
+      "tool": "toolu_01X3QFsVrcCoNopuZe4buDzu",
+      "description": "Start background sync, check time, notify and look for MAINTAINING.md"
+    },
+    {
+      "at": "2026-12-09T13:21:46.344Z",
+      "verb": "Ran",
+      "detail": "for n in 50 51; do gh pr view $n --json state,isDraft,headRefOi…",
+      "tool": "toolu_01RTi7YQMR6jtC5NaSscMfXh",
+      "description": "Inspect my open PRs' state, reviews and checks; show latest push"
+    },
+    {
+      "at": "2026-12-09T13:21:55.652Z",
+      "verb": "Ran",
+      "detail": "for b in predictable/agent/20261206194437-push-38ab/spec-tag-pa…",
+      "tool": "toolu_01H4oX6iRQiGv5jXf47LWzER",
+      "description": "Check whether my PRs are behind main; see Grid type change and which specs mention Grid"
+    },
+    {
+      "at": "2026-12-09T13:21:58.742Z",
+      "verb": "Ran",
+      "detail": "gh pr update-branch 50; gh pr update-branch 51; grep -n -i \"fiv…",
+      "tool": "toolu_01ALgWT8jgdY2Q22f7nY9XGQ",
+      "description": "Bring my two PRs up to date with main; find Grid statements in specs"
+    },
+    {
+      "at": "2026-12-09T13:22:04.923Z",
+      "verb": "Ran",
+      "detail": "sleep 60; tail -c 1500 tmp/sync.json",
+      "tool": "toolu_01HMtCtx2sP7oyRKrmB7HtbY",
+      "description": "Wait for the background analysis and show its result tail"
+    },
+    {
+      "at": "2026-12-09T13:23:06.883Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs u…",
+      "tool": "toolu_01KtUfe4nKUfnmeNrcXWwZtn",
+      "description": "List capabilities with stale prose and undocumented exports; summarise sync result",
+      "failed": true
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
@@ -136,21 +181,5 @@
     "model": null
   },
   "startedAt": "2026-12-09T13:20:56.030Z",
-  "updatedAt": "2026-12-09T13:21:47.016Z",
-  "steps": [
-    {
-      "at": "2026-12-09T13:21:46.344Z",
-      "verb": "Ran",
-      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
-      "tool": "toolu_01X3QFsVrcCoNopuZe4buDzu",
-      "description": "Start background sync, check time, notify and look for MAINTAINING.md"
-    },
-    {
-      "at": "2026-12-09T13:21:46.344Z",
-      "verb": "Ran",
-      "detail": "for n in 50 51; do gh pr view $n --json state,isDraft,headRefOi…",
-      "tool": "toolu_01RTi7YQMR6jtC5NaSscMfXh",
-      "description": "Inspect my open PRs' state, reviews and checks; show latest push"
-    }
-  ]
+  "updatedAt": "2026-12-09T13:23:07.483Z"
 }
