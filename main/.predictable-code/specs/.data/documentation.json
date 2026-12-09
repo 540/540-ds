@@ -1,10 +1,4 @@
-{"withoutAreas":
- [{"specId": "SPEC-826",
-   "name": "Page building blocks",
-   "key": "specs/page-building-blocks.spec.md"},
-  {"specId": "SPEC-965",
-   "name": "Talk template",
-   "key": "specs/talk-template.spec.md"}],
+{"withoutAreas": [],
  "version": 1,
  "undescribed": [],
  "newlyUndescribed": [],
