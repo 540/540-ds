@@ -35,6 +35,29 @@ Otros comandos útiles:
 
 Cada PR pasa en CI (`.github/workflows/pr.yml`) tipos, lint, `test:ssr` y las pruebas de Storybook. La accesibilidad falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`): una historia con una violación rompe el CI. Las que aún fallan llevan `parameters: { a11y: { test: 'todo' } }` y un comentario `// TODO a11y: <regla>`; esa es la lista de toleradas (`grep -rn "TODO a11y" src`) y solo puede encoger: al arreglar un componente se quita su excepción, y no se añaden nuevas.
 
+## Editarlo con Redy Studio (solo equipo de 540)
+
+[Redy Studio](https://github.com/540/redy-studio) pinta los componentes reales del sistema desde sus historias y deja a diseño cambiar tokens y componentes y llevarlos a una PR, sin abrir el código. Es privado: no es una dependencia del sistema y se instala aparte, sin guardarlo en `package.json`.
+
+1. Crea un token de GitHub con `read:packages` y acceso a la organización `540`, y guárdalo en tu `~/.npmrc` (no en el del repo):
+
+   ```ini
+   //npm.pkg.github.com/:_authToken=<tu token>
+   ```
+
+   El `.npmrc` del repo ya dice que el scope `@540` vive en GitHub Packages.
+
+2. Instálalo y arráncalo:
+
+   ```bash
+   npm install --no-save @540/redy-studio
+   npm run studio
+   ```
+
+   Se abre en `http://localhost:6010`. Lo configuran `redy.config.ts` y `redy.preview.tsx`; los datos del estudio (componentes pendientes, flujos) van en `.redy/`. Necesita Node 26, `gh` autenticado y Claude Code para los cambios con Claude y para «Crear PR».
+
+Como no está en `package.json`, cada `npm install` o `npm ci` lo quita: vuelve a instalarlo con el paso 2.
+
 ## Cómo está organizado
 
 ```
