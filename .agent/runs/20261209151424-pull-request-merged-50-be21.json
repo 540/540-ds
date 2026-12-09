@@ -1,0 +1,30 @@
+{
+  "id": "20261209151424-pull-request-merged-50-be21",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 50,
+    "title": "docs(specs): tag document parser in Piece rendering",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/pull/50",
+    "ref": "main",
+    "sha": "947e7719ad627fb2baca7a287bf7026ba15d3fa1",
+    "body": "## Why\n\nThe Piece rendering capability spec (SPEC-544) covers scripts/render/parse.mjs, rules.mjs, core.mjs and index.mjs, but its description stated only buildPieces. The parser every talk is read through — entity decoding, the parsed tree with positions, the TagErrors for malformed documents, and whitespace tidying — had no stated behaviour and no test.\n\n## What changed\n\nExtends the description of SPEC-544 with what scripts/render/parse.mjs does (decode, parse, tidy), with each statement checked against the code. Adds src/components/tagParser.test.tsx (ssr vitest project, 6 tests, passing) covering entity decoding and unknown entities, tree shape, lowercased tag names, attribute forms, comments, void/self-closed tags, every TagError message for a malformed document, and tidy's whitespace rules. No code changed.\n\n## How it was verified\n\nNot verified by the analysis: no `predictable fix-check` in this session reported a defect gone for this change. Review it as an unverified change.\n\n<!-- predictable-code:auto-merge off method=squash -->\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-09T15:14:24.733Z",
+  "updatedAt": "2026-12-09T15:14:24.733Z"
+}
