@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Bullets } from '../../atoms/Bullets';
 import { ThemeToggle } from '../../atoms/ThemeToggle';
 import { Menu } from '../../molecules/Menu';
@@ -45,10 +45,15 @@ export function Deck({
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState<DeckTheme>(() => readTheme(storageKey, defaultTheme));
+  const [theme, setTheme] = useState<DeckTheme>(defaultTheme);
   const [barHidden, setBarHidden] = useState(false);
   const [indexVisible, setIndexVisible] = useState(false);
   const { stops, current, goTo } = useDeckNavigation(mainRef, footerRef);
+
+  useLayoutEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    setTheme(readTheme(storageKey, defaultTheme));
+  }, [storageKey, defaultTheme]);
 
   const toggleTheme = (dark: boolean) => {
     const next: DeckTheme = dark ? 'dark' : 'light';

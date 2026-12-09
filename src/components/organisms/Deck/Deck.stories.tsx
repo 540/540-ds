@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { Text } from '../../atoms/Text';
 import { Card } from '../../molecules/Card';
 import { SectionHeader } from '../../molecules/SectionHeader';
@@ -138,4 +139,30 @@ export const EnClaro: Story = {
   name: 'En claro',
   parameters: { docs: { description: { story: 'La misma charla con el tema claro de inicio. El conmutador de la barra la cambia; en una charla real se recuerda en `localStorage`.' } } },
   render: () => <DemoDeck defaultTheme="light" />,
+};
+
+const SAVED_KEY = '540:tema:prueba';
+
+export const TemaGuardado: Story = {
+  name: 'Tema guardado',
+  tags: ['dev', '!autodocs'],
+  beforeEach: () => {
+    localStorage.setItem(SAVED_KEY, 'claro');
+    return () => localStorage.removeItem(SAVED_KEY);
+  },
+  render: () => <DemoDeck storageKey={SAVED_KEY} />,
+  play: async ({ canvasElement, step }) => {
+    const deck = canvasElement.querySelector<HTMLElement>('[data-deck]');
+    const toggles = () => [...canvasElement.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+    await step('se abre en claro y el conmutador lo refleja', async () => {
+      await waitFor(() => expect(deck?.dataset.theme).toBe('light'));
+      for (const toggle of toggles()) await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    });
+    await step('el primer clic pasa a oscuro y lo guarda', async () => {
+      const visible = toggles().find((t) => t.offsetParent !== null) ?? toggles()[0];
+      await userEvent.click(visible);
+      await waitFor(() => expect(deck?.dataset.theme).toBe('dark'));
+      await expect(localStorage.getItem(SAVED_KEY)).toBe('oscuro');
+    });
+  },
 };
