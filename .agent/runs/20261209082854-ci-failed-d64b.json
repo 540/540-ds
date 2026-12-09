@@ -50,20 +50,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-09T08:28:55.490Z",
-  "updatedAt": "2026-12-09T08:30:30.980Z",
+  "notices": [
+    {
+      "at": "2026-12-09T08:30:30.138Z",
+      "text": "PR checks failed on LogoCarousel timing test, unrelated to 097a547; rerunning failed job"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-09T08:30:07.987Z",
@@ -99,6 +91,26 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01ESQ35cuArnT1x4wjz8y17m",
       "description": "Notify, rerun the failed CI job once, and search for an existing flaky-test issue"
+    },
+    {
+      "at": "2026-12-09T08:30:33.255Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh issue view 35 --json body -q .body",
+      "tool": "toolu_013BH6wEWsGPkcGknVXXRHSF",
+      "description": "Check whether issue 35 names the flaky carousel test"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-09T08:28:55.490Z",
+  "updatedAt": "2026-12-09T08:30:35.297Z"
 }
