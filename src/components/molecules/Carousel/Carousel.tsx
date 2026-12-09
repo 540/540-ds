@@ -53,8 +53,9 @@ export function Carousel({
           stops.push(i);
           return;
         }
-        const stop = Math.min(slot.offsetLeft - origin, max);
-        if (!stops.length || stop - stops[stops.length - 1] >= 1) stops.push(stop);
+        const offset = slot.offsetLeft - origin;
+        const stop = max - offset < 2 ? max : offset;
+        if (!stops.length || stop - stops[stops.length - 1] >= 2) stops.push(stop);
       });
       if (!stops.length) stops.push(0);
       stopsRef.current = stops;
@@ -136,7 +137,7 @@ export function Carousel({
       <div className={styles.window}>
         <div ref={trackRef} className={styles.track} style={itemWidth ? ({ '--carousel-item': itemWidth } as React.CSSProperties) : undefined}>
           {items.map((item, i) => (
-            <div key={i} className={styles.slot} aria-roledescription="diapositiva" aria-label={`${itemLabel} ${i + 1} de ${count}`}>
+            <div key={i} className={styles.slot} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${count}`}>
               {item}
             </div>
           ))}

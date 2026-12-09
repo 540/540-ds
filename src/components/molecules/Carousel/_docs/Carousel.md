@@ -53,7 +53,7 @@ Sin puntos, sin flechas y sin cabecera la tira se queda sin mando y solo avanza 
 
 ## Accesibilidad
 
-- **Rol** `region` con `aria-roledescription="carrusel"` y el nombre que se le pase. Cada hueco es una «diapositiva» con su número.
+- **Rol** `region` con `aria-roledescription="carrusel"` y el nombre que se le pase. Cada hueco es una «diapositiva» con su número («2 de 6»), sin la palabra de `itemLabel`: esa es de los puntos, que cuentan páginas y no piezas.
 - Teclado: Tab a los mandos, Enter y Espacio. Los puntos miden 12 y se separan 12: sus centros quedan a 24, la distancia mínima entre dianas pequeñas.
 - El avance automático se para con el ratón y el foco encima, y no arranca con `prefers-reduced-motion`.
 - El desplazamiento suave se apaga con `prefers-reduced-motion`.
