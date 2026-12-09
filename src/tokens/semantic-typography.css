@@ -5,9 +5,12 @@
    ("a 16 se lee igual en un móvil que en un monitor").
    Source: the talks' base-540.css:
    titles and body use line-height "normal"; the statement size is fluid.
+   The web scale is declared on :root and again on [data-scale='web'], so an element
+   with that attribute gets it back inside a projection ancestor (see below).
    ========================================================================== */
 
-:root {
+:root,
+[data-scale='web'] {
   --font-family-base: var(--540-font-family-sans);
   --font-family-mono: var(--540-font-family-mono);
 
@@ -93,7 +96,8 @@
 /* Desktop scale. 1024 is one of the two raw breakpoints allowed by the system
    (see breakpoints.ts): a @media condition cannot read a CSS variable. */
 @media (min-width: 1024px) {
-  :root {
+  :root,
+  [data-scale='web'] {
     --text-title-l-size: var(--540-font-size-36);
     --text-title-m-size: var(--540-font-size-32);
     --text-title-s-size: var(--540-font-size-26);
@@ -116,3 +120,8 @@
   --text-body-s-line-height: var(--540-line-height-reading);
   --text-body-s-light-line-height: var(--540-line-height-reading);
 }
+
+/* Web scale inside a projection ancestor: [data-scale='web'] shares the :root rules above
+   (base and >= 1024px), so the element redeclares the web values and its subtree reads
+   them instead of the projection ones it would inherit. Used by Sheet: inside the sheet
+   title-m is 32 px, body-m 16 px and body-s 14 px on desktop, so a diagram with its notes fits. */
