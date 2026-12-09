@@ -31,6 +31,8 @@ jobs:
         run: npm run lint
       - name: Server rendering of every story
         run: npm run test:ssr
+      - name: Islands hydrate on Preact
+        run: npm run test:islands
       - name: Install Chromium for the Storybook tests
         run: npx playwright install --with-deps chromium
       - name: Storybook tests (interactions and a11y)
