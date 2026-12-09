@@ -54,6 +54,10 @@
     {
       "at": "2026-12-09T11:35:39.169Z",
       "text": "Push #44 on main: checking open PRs and specs drift"
+    },
+    {
+      "at": "2026-12-09T11:36:07.245Z",
+      "text": "Updated #50, #51 with main; checking spec drift"
     }
   ],
   "steps": [
@@ -98,6 +102,13 @@
       "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
       "tool": "toolu_018wByBJ3dRQQHT379pHQnYS",
       "description": "Show full undocumented report and find specs covering tokens"
+    },
+    {
+      "at": "2026-12-09T11:36:07.245Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat specs/design-tokens.spec.md",
+      "tool": "toolu_017NMssEdmXoEuxR5GUsY8Aa",
+      "description": "Read the design tokens spec"
     }
   ],
   "messages": [],
@@ -186,5 +197,5 @@
     "model": null
   },
   "startedAt": "2026-12-09T11:34:09.615Z",
-  "updatedAt": "2026-12-09T11:36:04.758Z"
+  "updatedAt": "2026-12-09T11:36:07.946Z"
 }
