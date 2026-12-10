@@ -1,0 +1,30 @@
+{
+  "id": "20261210094052-pull-request-opened-64-4aa4",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 64,
+    "title": "Guardrails: sustituciones en heredocs sin comillas y paréntesis entre comillas",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/64",
+    "ref": "fix/63-guardrails-heredocs",
+    "sha": "413bc9038cd0d2988ca2cc6f2e6f5379605ef6bb",
+    "body": "Arregla #63. Va contra `feat/40-carril-diseno` (#41), que es donde vive el hook.\n\n`checkCommand` de `.claude/hooks/guardrails.mjs` dejaba pasar dos comandos que bash sí ejecuta:\n\n```sh\ncat <<EOF\n$(npm publish)\nEOF\n```\n\n```sh\necho \"$(echo \")\"; npm publish)\"\n```\n\n## Cambios\n\n- **Heredocs sin comillas**: `dropHeredocBodies` guarda si el delimitador iba entre comillas y devuelve el cuerpo de los que no. Ese cuerpo pasa por `substitutions()`, donde las comillas cuentan como texto, igual que en bash. `<<\\EOF` también cuenta como delimitador entre comillas: antes el hook no lo reconocía y bloqueaba su cuerpo sin motivo.\n- **`closingParen`**: lleva el estado de las comillas simples y dobles, y salta los `$(…)` anidados y las comillas invertidas. Un `)` entre comillas ya no cierra la sustitución.\n\n## Pruebas\n\n- 11 casos bloqueados nuevos en `guardrails.test.mjs`: los dos de la issue, `<<-`, dos heredocs en la misma línea, un heredoc sin delimitador de cierre, `$(…)` anidados y comillas invertidas.\n- 8 casos permitidos nuevos: `<<'EOF'`, `<<\"EOF\"` y `<<\\EOF` con una sustitución dentro, un heredoc que solo tiene el texto «npm publish», `\\$(…)` escapado y sustituciones inofensivas.\n- `node --test '.claude/hooks/*.test.mjs'`: 130/130 en verde. Con el hook anterior fallan 10 de los casos nuevos.\n\nLa issue no se cerrará sola al mergear esta PR, porque no va contra `main`. Se cerrará cuando el cambio llegue a `main` con #41.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-10T09:40:52.817Z",
+  "updatedAt": "2026-12-10T09:40:52.817Z"
+}
