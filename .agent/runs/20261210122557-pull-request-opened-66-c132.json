@@ -1,0 +1,30 @@
+{
+  "id": "20261210122557-pull-request-opened-66-c132",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 66,
+    "title": "fix(Deck): mostrar la barra superior al entrar el foco de teclado (#30)",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/66",
+    "ref": "CoSmOsHeaven/deck-tab-entra-en-la-barra-superior-oculta",
+    "sha": "66c114d344e89d73f14123ea0164723d380e7954",
+    "body": "Closes #30\n\n## Qué pasaba\nFuera de la portada, cualquier tecla (también Tab) ocultaba la barra superior. La barra oculta sigue siendo enfocable, así que quien navegaba con teclado acababa en un menú invisible (WCAG 2.4.7 y 2.4.11).\n\n## Qué cambia\n- Al entrar el foco de teclado en la barra (`focusin` + `:focus-visible`), la barra se muestra y sigue visible mientras el foco esté dentro.\n- Tab y Mayús ya no ocultan la barra.\n- Con el foco de teclado dentro, el scroll y las teclas de navegación tampoco la ocultan.\n- Al salir el foco, se oculta con el mismo retardo de 1 s que tras quitar el puntero.\n- Las flechas, Espacio y el scroll siguen ocultándola como hoy cuando el foco está fuera.\n- No se usa `inert` (dejaría el menú inaccesible con teclado) y los bucles de `requestAnimationFrame` no se tocan.\n\n## Decisiones\n- Solo cuenta el foco **de teclado** (`:focus-visible`): tras pulsar un enlace del menú con el ratón, la barra se sigue ocultando al hacer scroll.\n- Con el foco de teclado en la barra, las flechas cambian de parada pero la barra no se oculta: prima que el foco no quede tapado.\n\n## Pruebas\n- Historia nueva «Barra con teclado» con test `play` que cubre los tres criterios. Falla sin el arreglo y pasa con él.\n- `tsc`, `vitest --project=storybook` (232), `test:ssr` (736), `build-mcp-metadata --strict` y `test:mcp` en verde.\n- Docs actualizadas en `_docs/Deck.md`.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-10T12:25:57.636Z",
+  "updatedAt": "2026-12-10T12:25:57.636Z"
+}
