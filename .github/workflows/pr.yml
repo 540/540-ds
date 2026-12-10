@@ -29,6 +29,8 @@ jobs:
         run: npx tsc -p tsconfig.app.json --noEmit
       - name: Lint
         run: npm run lint
+      - name: Claude Code hooks
+        run: node --test '.claude/hooks/*.test.mjs'
       - name: Server rendering of every story
         run: npm run test:ssr
       - name: Install Chromium for the Storybook tests
