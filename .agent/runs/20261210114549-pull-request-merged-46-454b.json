@@ -1,0 +1,30 @@
+{
+  "id": "20261210114549-pull-request-merged-46-454b",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 46,
+    "title": "Count: anima aunque el usuario pida menos movimiento",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/46",
+    "ref": "main",
+    "sha": "09bade71b2584322d85793788df0e00b9b4b95ba",
+    "body": "Closes #33 · Parte de #35\n\n## Qué cambia\n- Con `prefers-reduced-motion: reduce`, `Count` pinta el valor final directamente, sin `requestAnimationFrame`. Sin reduced-motion cuenta en 1,4 s y vuelve a cero al salir, como antes.\n- El arreglo va en `Count`, no en `useReveal` (lo usan también Bars y Share).\n\n## Pruebas\n- Story `Con movimiento reducido` con `play`: emula reduced-motion y comprueba que la cifra no pasa por valores intermedios.\n\nFuera de alcance: el 0 del HTML estático y acotar `decimals`.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-10T11:45:49.581Z",
+  "updatedAt": "2026-12-10T11:45:49.581Z"
+}
