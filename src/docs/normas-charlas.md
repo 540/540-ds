@@ -215,7 +215,8 @@ Guardarraíles del movimiento:
 ## 9. Navegación y paradas
 
 - Las paradas las cuenta el `Deck` por los `data-stop` que ponen `Slide`, `Statements`, `Timeline` y `Spotlight`. No se añade `data-stop` a mano ni se quita.
-- Las teclas (flechas, espacio, inicio, fin) las gestiona el `Deck`; `Steps` las coge antes mientras está a la vista. No se añaden atajos.
+- Las teclas (flechas, espacio, inicio, fin) y la rueda del ratón las gestiona el `Deck`; `Steps` las coge antes mientras está a la vista. No se añaden atajos.
+- La rueda va por paradas (`wheel="stops"`, lo de siempre). `wheel="free"` solo si quien presenta pide expresamente scroll libre.
 - La foto de un `BlockTitle` no es parada: va con su título.
 - `homeHref` del `Deck` apunta a la portada. El logo de la barra siempre vuelve al principio.
 - Un `Dialog` no se usa en una charla. Un formulario (`Form`, `Field`) solo en el pie o en una parada final de contacto, nunca en medio.

@@ -1,4 +1,4 @@
-Un bloque que **se recorre por pasos con el teclado**: la misma flecha que salta de parada en parada enciende primero el paso siguiente mientras el bloque está a la vista y, al agotarse los pasos, pasa a la siguiente parada. Es la mecánica de `[data-pasos]` de las charlas.
+Un bloque que **se recorre por pasos con el teclado o la rueda**: la misma flecha que salta de parada en parada enciende primero el paso siguiente mientras el bloque está a la vista y, al agotarse los pasos, pasa a la siguiente parada. Es la mecánica de `[data-pasos]` de las charlas.
 
 ## Anatomía
 
@@ -22,6 +22,8 @@ Lo que aún no toca no se ve, y entra con opacidad y un desplazamiento de 12 px.
 
 Al llegar la parada se enciende el paso 0 y lo demás espera a la flecha. Con el bloque a la vista (entre el 25 % y el 75 % de la ventana), → ↓ Av Pág o Espacio encienden el siguiente paso; ← ↑ Re Pág o Mayús + Espacio vuelven al anterior. El teclado se escucha en fase de captura, así que va **antes** que el paso de diapositivas de Deck. Cuando el paso actual es el último, la flecha vuelve a ser de Deck.
 
+La rueda hace lo mismo que la flecha si el Deck que lo contiene tiene `wheel="stops"` (lo de siempre): cada gesto enciende un paso y, acabados, pasa de parada. Con `wheel="free"`, la rueda hace scroll y los pasos solo avanzan con el teclado. Steps no tiene opción propia: la hereda del Deck. Fuera de un Deck, la rueda no enciende pasos.
+
 ## Estados
 
 El bloque expone `data-current` con el paso actual, para que lo que haya dentro (tarjetas que se atenúan, un anillo) pueda reaccionar por CSS o con el hook `useSteps()`.
@@ -30,7 +32,7 @@ El bloque expone `data-current` con el paso actual, para que lo que haya dentro 
 
 ### Un solo teclado
 
-No hay otro mando: los pasos se recorren con las mismas teclas que la charla, y el bloque las cede cuando se acaba. Quien presenta no tiene que pensar en qué está pulsando.
+No hay otro mando: los pasos se recorren con las mismas teclas (y la misma rueda) que la charla, y el bloque las cede cuando se acaba. Quien presenta no tiene que pensar en qué está pulsando.
 
 ### Lo oculto no se lee
 

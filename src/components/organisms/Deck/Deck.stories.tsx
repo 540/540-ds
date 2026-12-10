@@ -5,7 +5,7 @@ import { Card } from '../../molecules/Card';
 import { SectionHeader } from '../../molecules/SectionHeader';
 import { Slide } from '../Slide';
 import { Deck } from './Deck';
-import { DECK_DEFAULTS, DECK_THEMES } from './types';
+import { DECK_DEFAULTS, DECK_THEMES, DECK_WHEEL_MODES } from './types';
 import doc from './_docs/Deck.md?raw';
 
 const ITEMS = [
@@ -113,6 +113,12 @@ const meta = {
     indexLabel: { control: 'text', table: { defaultValue: { summary: DECK_DEFAULTS.indexLabel } } },
     homeHref: { control: 'text', table: { defaultValue: { summary: DECK_DEFAULTS.homeHref } } },
     homeLabel: { control: 'text', table: { defaultValue: { summary: DECK_DEFAULTS.homeLabel } } },
+    wheel: {
+      control: 'inline-radio',
+      options: [...DECK_WHEEL_MODES],
+      description: 'Qué hace la rueda del ratón (y el trackpad). `stops`: un gesto avanza como una flecha, por paradas, páginas y pasos. `free`: scroll libre; solo el teclado mueve paradas y pasos.',
+      table: { type: { summary: DECK_WHEEL_MODES.join(' | ') }, defaultValue: { summary: DECK_DEFAULTS.wheel } },
+    },
     className: { control: false, table: { disable: true } },
   },
 } satisfies Meta<typeof Deck>;
@@ -120,7 +126,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = { tags: ['dev'], render: (args) => <DemoDeck defaultTheme={args.defaultTheme} blobs={args.blobs} /> };
+export const Playground: Story = { tags: ['dev'], render: (args) => <DemoDeck defaultTheme={args.defaultTheme} blobs={args.blobs} wheel={args.wheel} /> };
 
 export const CharlaDeDemostracion: Story = {
   name: 'Charla de demostración',
@@ -139,6 +145,162 @@ export const EnClaro: Story = {
   name: 'En claro',
   parameters: { docs: { description: { story: 'La misma charla con el tema claro de inicio. El conmutador de la barra la cambia; en una charla real se recuerda en `localStorage`.' } } },
   render: () => <DemoDeck defaultTheme="light" />,
+};
+
+/** A wheel event on el, as the browser sends it; returns it so the test can see if the deck took it. */
+function wheelOn(el: Element, deltaY: number, init: WheelEventInit = {}) {
+  const e = new WheelEvent('wheel', { deltaY, bubbles: true, cancelable: true, ...init });
+  el.dispatchEvent(e);
+  return e;
+}
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+/** Longer than a gesture's lock: the next wheel event starts a new gesture. */
+const NEXT_GESTURE = 650;
+
+/** The stop the side index marks as current (0 = the cover). */
+function currentStop(canvasElement: HTMLElement) {
+  const marks = [...canvasElement.querySelectorAll<HTMLButtonElement>(`[aria-label="${DECK_DEFAULTS.indexLabel}"] button`)];
+  return marks.findIndex((b) => b.getAttribute('aria-current') === 'true');
+}
+
+export const RuedaPorParadas: Story = {
+  name: 'Rueda por paradas',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Con `wheel="stops"` (el valor por defecto), un gesto de rueda o de trackpad hace lo mismo que una flecha: hacia abajo pasa a la siguiente parada, centrada, y hacia arriba vuelve a la anterior. Un giro rápido o la inercia del trackpad cuentan como un solo gesto. Ctrl + rueda sigue haciendo zoom y la rueda sobre algo con scroll propio (un Carousel, un bloque de código) lo mueve a él y no a la charla.',
+      },
+    },
+  },
+  render: () => <DemoDeck wheel="stops" />,
+  play: async ({ canvasElement, step }) => {
+    const main = canvasElement.querySelector<HTMLElement>('main')!;
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    await step('un gesto hacia abajo lleva a la siguiente parada', async () => {
+      const e = wheelOn(main, 100);
+      await expect(e.defaultPrevented).toBe(true);
+      await waitFor(() => expect(currentStop(canvasElement)).toBe(1), { timeout: 3000 });
+    });
+
+    await step('un giro rápido con inercia avanza una sola parada', async () => {
+      await pause(NEXT_GESTURE);
+      for (let i = 0; i < 30; i++) {
+        wheelOn(main, 60 - i * 2);
+        await pause(16);
+      }
+      await waitFor(() => expect(currentStop(canvasElement)).toBe(2), { timeout: 3000 });
+      await pause(NEXT_GESTURE);
+      await expect(currentStop(canvasElement)).toBe(2);
+    });
+
+    await step('un gesto hacia arriba vuelve a la anterior', async () => {
+      wheelOn(main, -100);
+      await waitFor(() => expect(currentStop(canvasElement)).toBe(1), { timeout: 3000 });
+    });
+
+    await step('Ctrl + rueda y el desplazamiento de lado no navegan', async () => {
+      await pause(NEXT_GESTURE);
+      const y = window.scrollY;
+      await expect(wheelOn(main, 100, { ctrlKey: true }).defaultPrevented).toBe(false);
+      await expect(wheelOn(main, 10, { deltaX: 100 }).defaultPrevented).toBe(false);
+      await pause(NEXT_GESTURE);
+      await expect(window.scrollY).toBe(y);
+      await expect(currentStop(canvasElement)).toBe(1);
+    });
+
+    await step('la rueda sobre algo con scroll propio no mueve la charla', async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'overflow-x: auto; width: 200px;';
+      box.innerHTML = '<div style="width: 800px; height: 40px"></div>';
+      main.querySelector('section')!.append(box);
+      try {
+        await expect(wheelOn(box.firstElementChild!, 100).defaultPrevented).toBe(false);
+        await pause(NEXT_GESTURE);
+        await expect(currentStop(canvasElement)).toBe(1);
+      } finally {
+        box.remove();
+      }
+    });
+
+    await step('con movimiento reducido el salto es instantáneo', async () => {
+      const original = window.matchMedia;
+      window.matchMedia = (media: string) => {
+        const query = original.call(window, media);
+        return media.includes('prefers-reduced-motion') ? ({ ...query, media, matches: true } as MediaQueryList) : query;
+      };
+      try {
+        const y = window.scrollY;
+        wheelOn(main, 100);
+        await expect(window.scrollY).toBeGreaterThan(y);
+        await waitFor(() => expect(currentStop(canvasElement)).toBe(2));
+      } finally {
+        window.matchMedia = original;
+      }
+    });
+
+    await step('en una parada más alta que la ventana, la rueda pagina dentro como el teclado', async () => {
+      const original = window.matchMedia;
+      window.matchMedia = (media: string) => {
+        const query = original.call(window, media);
+        return media.includes('prefers-reduced-motion') ? ({ ...query, media, matches: true } as MediaQueryList) : query;
+      };
+      // The story's stop 5 ("historia") made twice as tall as the window
+      const tall = document.createElement('div');
+      tall.style.height = `${window.innerHeight * 2}px`;
+      canvasElement.querySelector('#historia [data-slide-stage]')!.append(tall);
+      try {
+        const marks = canvasElement.querySelectorAll<HTMLButtonElement>(`[aria-label="${DECK_DEFAULTS.indexLabel}"] button`);
+        await pause(NEXT_GESTURE);
+        marks[5].click();
+        await waitFor(() => expect(currentStop(canvasElement)).toBe(5));
+        const top = window.scrollY;
+        wheelOn(main, 100);
+        const paged = window.scrollY;
+        await expect(paged).toBeGreaterThan(top);
+        await pause(100);
+        await expect(currentStop(canvasElement)).toBe(5);
+        marks[5].click();
+        await expect(window.scrollY).toBe(top);
+        await userEvent.keyboard('{ArrowDown}');
+        await expect(window.scrollY).toBe(paged);
+      } finally {
+        tall.remove();
+        window.matchMedia = original;
+      }
+    });
+  },
+};
+
+export const RuedaLibre: Story = {
+  name: 'Rueda libre',
+  parameters: {
+    docs: {
+      description: {
+        story: 'Con `wheel="free"`, la rueda hace scroll libre, como una página: no salta de parada ni enciende pasos. El teclado recorre la charla igual que siempre.',
+      },
+    },
+  },
+  render: () => <DemoDeck wheel="free" />,
+  play: async ({ canvasElement, step }) => {
+    const main = canvasElement.querySelector<HTMLElement>('main')!;
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    await step('la rueda no salta de parada', async () => {
+      await expect(wheelOn(main, 100).defaultPrevented).toBe(false);
+      await pause(NEXT_GESTURE);
+      await expect(currentStop(canvasElement)).toBe(0);
+    });
+
+    await step('el teclado sigue navegando', async () => {
+      await userEvent.keyboard('{ArrowDown}');
+      await waitFor(() => expect(currentStop(canvasElement)).toBe(1), { timeout: 3000 });
+    });
+  },
 };
 
 const SAVED_KEY = '540:tema:prueba';

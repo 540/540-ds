@@ -27,7 +27,7 @@ function readTheme(key: string, fallback: DeckTheme): DeckTheme {
 
 /**
  * Deck is the frame of a talk: the blobs behind, the top bar that hides while navigating,
- * the stops (Slides), the side index, keyboard navigation, the remembered theme and the footer.
+ * the stops (Slides), the side index, keyboard and wheel navigation, the remembered theme and the footer.
  */
 export function Deck({
   items,
@@ -40,6 +40,7 @@ export function Deck({
   blobs = DECK_DEFAULTS.blobs,
   homeHref = DECK_DEFAULTS.homeHref,
   homeLabel = DECK_DEFAULTS.homeLabel,
+  wheel = DECK_DEFAULTS.wheel,
   className,
 }: DeckProps) {
   const mainRef = useRef<HTMLElement>(null);
@@ -48,7 +49,7 @@ export function Deck({
   const [theme, setTheme] = useState<DeckTheme>(defaultTheme);
   const [barHidden, setBarHidden] = useState(false);
   const [indexVisible, setIndexVisible] = useState(false);
-  const { stops, current, goTo } = useDeckNavigation(mainRef, footerRef);
+  const { stops, current, goTo } = useDeckNavigation(mainRef, footerRef, wheel);
 
   useLayoutEffect(() => {
     // oxlint-disable-next-line react/set-state-in-effect
@@ -123,7 +124,7 @@ export function Deck({
   const firstStopOf = (mark: number) => (grouped ? Math.ceil((mark * stops.length) / marks) : mark);
 
   return (
-    <div className={classes} data-theme={theme} data-deck="">
+    <div className={classes} data-theme={theme} data-deck="" data-wheel={wheel}>
       {blobs ? <Blobs /> : null}
 
       <div ref={barRef} className={styles.bar} data-hidden={barHidden ? '' : undefined}>
