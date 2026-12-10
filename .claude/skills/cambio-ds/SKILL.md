@@ -125,7 +125,8 @@ normal, no tienes que hacer nada».
 
 Estas rutas son del equipo técnico (están en `.github/CODEOWNERS`): `mcp/`, `.github/`, `firebase/`,
 `firebase.json`, `.firebaserc`, `scripts/`, `package.json` y `package-lock.json` (salvo por instalar un paquete como
-arriba), `vite*.config.ts`, `tsconfig*.json`, `.storybook/main.ts`, `.claude/` y `CLAUDE.md`.
+arriba), `vite*.config.ts`, `tsconfig*.json`, `.storybook/main.ts`, `.storybook/preview.tsx`, `.oxlintrc.json`,
+los tests y los setups de la raíz de `src/` (`src/*.test.ts*`, `src/*.setup.ts`), `.claude/` y `CLAUDE.md`.
 
 Si el cambio exige tocar alguna, **para** y no la toques:
 
