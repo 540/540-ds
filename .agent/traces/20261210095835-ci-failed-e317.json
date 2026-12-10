@@ -1,0 +1,1 @@
+{"version":1,"spans":[{"id":"root","name":"agent run","parent":null,"kind":"run","start":"2026-12-10T09:58:40.202Z","end":"2026-12-10T09:58:43.506Z","tokens":null,"costUsd":null,"outcome":"error","input":null,"output":null}],"events":[],"dropped":{"spans":0,"events":0}}
