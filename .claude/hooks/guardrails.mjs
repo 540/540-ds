@@ -80,7 +80,7 @@ function dropHeredocBodies(command) {
       continue;
     }
     kept.push(line);
-    for (const match of line.matchAll(/<<(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) {
+    for (const match of line.matchAll(/(?<!<)<<(?!<)(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) {
       pending.push({ tabs: match[1] === '-', delimiter: match[3] });
     }
   }
@@ -89,7 +89,7 @@ function dropHeredocBodies(command) {
 
 function splitSegments(command) {
   const segments = [[]];
-  for (const word of tokenize(dropHeredocBodies(command))) {
+  for (const word of tokenize(command)) {
     if (typeof word === 'string') segments[segments.length - 1].push(word);
     else segments.push([]);
   }
@@ -116,6 +116,8 @@ function stripPrefix(words) {
 function baseName(word) {
   return word.split('/').pop();
 }
+
+const TAG_LIST_OPTIONS = /^(-l|--list|-n\d*|--points-at|--contains|--no-contains|--merged|--no-merged)(=|$)/;
 
 const GIT_OPTIONS_WITH_VALUE = new Set(['-C', '-c', '--git-dir', '--work-tree', '--namespace', '--exec-path']);
 
@@ -157,7 +159,7 @@ function destinationOf(refspec, currentBranch) {
 function checkGit(args, context) {
   const { cwd, subcommand, rest } = parseGit(args);
   if (subcommand === 'tag') {
-    const listing = rest.length === 0 || rest.some((arg) => arg === '-l' || arg === '--list' || arg.startsWith('-n'));
+    const listing = rest.every((arg) => arg.startsWith('-')) || rest.some((arg) => TAG_LIST_OPTIONS.test(arg));
     return listing ? null : 'tag';
   }
   if (subcommand !== 'push') return null;
@@ -206,9 +208,52 @@ function isFirebaseDeploy(args) {
   return args.some((arg) => arg === 'deploy' || /^[a-z]+(:[a-z]+)*:deploy$/.test(arg));
 }
 
+function closingParen(command, start) {
+  let depth = 1;
+  for (let i = start; i < command.length; i++) {
+    if (command[i] === '\\') i++;
+    else if (command[i] === '(') depth++;
+    else if (command[i] === ')' && --depth === 0) return i;
+  }
+  return command.length;
+}
+
+function substitutions(command) {
+  const found = [];
+  let single = false;
+  let double = false;
+  for (let i = 0; i < command.length; i++) {
+    const ch = command[i];
+    if (single) {
+      if (ch === "'") single = false;
+    } else if (ch === '\\') {
+      i++;
+    } else if (ch === "'" && !double) {
+      single = true;
+    } else if (ch === '"') {
+      double = !double;
+    } else if (ch === '$' && command[i + 1] === '(') {
+      const end = closingParen(command, i + 2);
+      found.push(command.slice(i + 2, end));
+      i = end;
+    } else if (ch === '`') {
+      let end = i + 1;
+      while (end < command.length && command[end] !== '`') end += command[end] === '\\' ? 2 : 1;
+      found.push(command.slice(i + 1, end));
+      i = end;
+    }
+  }
+  return found;
+}
+
 export function checkCommand(command, context) {
-  for (const segment of splitSegments(command)) {
+  const script = dropHeredocBodies(command);
+  for (const segment of splitSegments(script)) {
     const reason = checkSegment(segment, context);
+    if (reason) return reason;
+  }
+  for (const inner of substitutions(script)) {
+    const reason = checkCommand(inner, context);
     if (reason) return reason;
   }
   return null;
