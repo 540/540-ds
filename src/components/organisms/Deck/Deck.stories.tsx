@@ -175,6 +175,7 @@ export const BarraConTeclado: Story = {
     const bar = canvasElement.querySelector<HTMLElement>('[data-deck] > div:has(nav)');
     const hidden = () => bar?.hasAttribute('data-hidden');
     const focusInBar = () => Boolean(bar?.contains(document.activeElement));
+    if (bar) bar.style.pointerEvents = 'none';
     await step('las flechas ocultan la barra al navegar', async () => {
       await waitFor(() => expect(canvasElement.querySelector(`[aria-label="${DECK_DEFAULTS.indexLabel}"]`)).not.toBeNull());
       await expect(hidden()).toBe(false);
@@ -193,7 +194,6 @@ export const BarraConTeclado: Story = {
       await expect(hidden()).toBe(false);
     });
     await step('al salir el foco, se oculta de nuevo', async () => {
-      if (bar) bar.style.pointerEvents = 'none';
       (document.activeElement as HTMLElement | null)?.blur();
       await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000 });
     });
