@@ -1,0 +1,53 @@
+{
+  "id": "20261210120056-issue-opened-65-58d4",
+  "event": {
+    "kind": "issue-opened",
+    "number": 65,
+    "title": "Deck y Steps: la rueda del ratón navega igual que las flechas",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/issues/65",
+    "ref": "main",
+    "sha": null,
+    "body": "**Problema.** Hay quien recorre la charla con la rueda del ratón en vez de con las flechas, y con la rueda la charla no se comporta igual:\n- La rueda hace scroll libre: la página se queda a medias entre dos paradas, sin centrar el contenido como hace `goTo()`.\n- Los `Steps` no avanzan paso a paso: solo escuchan `keydown` (`Steps.tsx:43-80`), así que con la rueda el bloque pasa de largo y los pasos se quedan sin encender (más allá del paso 0 que enciende el `IntersectionObserver`).\n- La navegación de Deck (`useDeckNavigation.ts:178-209`) solo atiende al teclado; `next()`/`prev()` no se llaman desde ningún otro gesto.\n\n**Propuesta.** Que un gesto de rueda equivalga a una flecha: hacia abajo llama a `next()`, hacia arriba a `prev()`, con la misma lógica que el teclado (páginas dentro de una parada alta, pasos de `Steps` antes de cambiar de parada, footer al final).\n- Un listener `wheel` (no pasivo, para poder hacer `preventDefault`) en Deck, y el mismo trato en Steps en fase de captura, igual que hoy con las teclas. Mejor aún: una sola utilidad que traduzca rueda y teclado a «adelante/atrás» y la usen ambos.\n- Un gesto = un paso. Agrupar los eventos de un mismo gesto (umbral de `deltaY` acumulado + bloqueo mientras dura la animación de `scrollTo` o unos ~500 ms) para que un giro de rueda no salte varias paradas.\n- Mismas exclusiones que el teclado: no con un `dialog` abierto, no con `ctrlKey` (zoom), no si el evento ocurre dentro de algo con scroll propio (un `Carousel`, un bloque de código, un `textarea`), y no con desplazamiento horizontal dominante (`|deltaX| > |deltaY|`).\n\n**Decisión pendiente: trackpad.** El trackpad también emite `wheel`, con muchos eventos pequeños e inercia. Opciones:\n1. Tratarlo igual que la rueda (un gesto = un paso). Coherente, pero hay a quien le molesta perder el scroll libre.\n2. Distinguir rueda de trackpad (p. ej. `deltaMode`, tamaño y cadencia de `deltaY`) y solo «paginar» la rueda. Heurística frágil entre navegadores y sistemas.\n3. Hacerlo configurable en Deck (prop tipo `wheel=\"step\" | \"free\"`), con `step` por defecto.\n\n**Criterios de aceptación.**\n- Un giro de rueda hacia abajo lleva a la siguiente parada, centrada igual que con Flecha abajo; hacia arriba, a la anterior.\n- En una parada más alta que la ventana, la rueda pagina dentro de ella como lo hace el teclado.\n- Con un `Steps` en pantalla, la rueda enciende el siguiente paso; al acabarse los pasos, pasa a la siguiente parada (y al revés hacia arriba).\n- Un giro rápido o un gesto con inercia avanza una sola parada, no varias.\n- Ctrl+rueda sigue haciendo zoom; la rueda dentro de un `Carousel` o de un elemento con scroll propio no navega la charla.\n- Con `prefers-reduced-motion`, el salto es instantáneo, como con el teclado.\n- Test de interacción (`play`) en Deck y en Steps que simule eventos `wheel` y compruebe la parada / el paso actual.\n- Funciona igual en el camino HTML (`pieces/islands`) que en el React.\n\n**Fuera de alcance.** Gestos táctiles (swipe) en móvil.\n",
+    "defaultBranch": "main"
+  },
+  "state": "running",
+  "reason": null,
+  "instructions": {
+    "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. A new issue was opened: triage it. Label it with the labels the repository already has; if it reports a problem without the steps to see it, ask for them in ONE comment; if it duplicates an open issue, comment with the link and close it with `predictable agent close --duplicate-of <n>`; if it asks for a capability the product does not have, suggest the `spec` label in your comment. Never edit the issue, and change no code. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
+    "person": ""
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "labels": [
+    "bug",
+    "dependencies",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "javascript",
+    "merging",
+    "question",
+    "wontfix"
+  ],
+  "openPullRequests": [],
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "mayClose": {
+    "issues": true,
+    "ownPullRequests": false
+  },
+  "startedAt": "2026-12-10T12:00:57.059Z",
+  "updatedAt": "2026-12-10T12:00:57.059Z"
+}
