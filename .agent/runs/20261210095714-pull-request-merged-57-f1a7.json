@@ -1,0 +1,30 @@
+{
+  "id": "20261210095714-pull-request-merged-57-f1a7",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 57,
+    "title": "feat(redy): editar el sistema de diseño desde Redy Studio",
+    "author": "SrAlvarado",
+    "url": "https://github.com/540/540-ds/pull/57",
+    "ref": "main",
+    "sha": "6888089f0620b9af9abf01c23522b389c5bfa0fb",
+    "body": "## Por qué\n\nPara que diseño pueda editar el sistema desde [Redy Studio](https://github.com/540/redy-studio). Redy pinta los componentes reales a partir de sus historias, deja cambiar los tokens y los componentes y lleva los cambios a una PR en borrador. Ese cambio pasa por los mismos tipos, lint y `test:ssr` que el resto.\n\n## Qué cambia\n\n- `redy.config.ts`: clasifica `components/{atoms,molecules,organisms}` y `templates`, edita los tokens de `src/tokens/semantic-color.css`, pasa `tsc`, `lint` y `test:ssr` como comprobaciones y le da a Claude las reglas de `CLAUDE.md`. Sin productos: el DS no tiene pantallas.\n- `redy.preview.tsx`: carga `global.css` y arranca i18next en castellano. El estudio cuelga sus textos de esa instancia.\n- `i18next` y `react-i18next` como devDependencies, y el script `npm run studio`.\n- `.npmrc` con el registro del scope `@540`, que vive en GitHub Packages. No lleva token y no afecta a ninguna dependencia del sistema.\n- README: sección «Editarlo con Redy Studio (solo equipo de 540)».\n\n## Lo que no cambia\n\nRedy Studio es privado y el DS sigue siendo público con licencia Apache, así que Redy **no** entra como dependencia: se instala con `npm install --no-save @540/redy-studio`. Quien no es de 540 instala y construye el sistema igual que antes. `redy.config.ts` no está en ningún `tsconfig`.\n\n## Cómo se ha probado\n\n- `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint` y `npm run test:ssr` en verde (706 tests).\n- Redy Studio (`main` de `540/redy-studio`, enlazado en local) sobre esta rama:\n  - detecta los 62 componentes (59 Active y 3 con PR abierta: #45, #46 y #47);\n  - lee los 36 tokens de color;\n  - pinta las fichas de Button y Card con sus historias;\n  - no deja errores en la consola.\n\n## Pendiente antes de mergear\n\n- [x] Publicar `@540/redy-studio` en GitHub Packages y probar la instalación del README: con la 0.1.1 (token en `~/.npmrc` y `npm install --no-save`), `npm run studio` arranca, detecta los 62 componentes y los 36 tokens y no deja errores en la consola. `git status` queda limpio.\n- [x] Probar «Crear PR» de punta a punta desde Redy sobre este repo: #58, con un cambio de token. Pasó las comprobaciones, abrió la PR en borrador y la cerré sin mergear.\n\n\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-10T09:57:14.079Z",
+  "updatedAt": "2026-12-10T09:57:14.079Z"
+}
