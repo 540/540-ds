@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { Button } from '../../atoms/Button';
 import { Text } from '../../atoms/Text';
 import { Card } from '../../molecules/Card';
 import { Grid, GridItem } from '../../molecules/Grid';
@@ -191,6 +192,80 @@ export const ConLaRuedaLibre: Story = {
     await step('la flecha sí', async () => {
       await userEvent.keyboard('{ArrowRight}');
       await waitFor(() => expect(steps.dataset.current).toBe('1'));
+    });
+  },
+};
+
+const pressed = fn();
+
+export const Teclado: Story = {
+  tags: ['dev', '!autodocs'],
+  render: () => (
+    <Slide id="pasos-teclado">
+      <Steps total={3}>
+        <Step from={0}>
+          <Stack gap="m">
+            <Button variant="outline" size="sm" onClick={pressed}>
+              Botón
+            </Button>
+            <Button variant="outline" size="sm" href="#pasos-teclado">
+              Enlace
+            </Button>
+            <select aria-label="Selector">
+              <option>Uno</option>
+              <option>Dos</option>
+            </select>
+          </Stack>
+        </Step>
+        {[1, 2, 3].map((n) => (
+          <Step key={n} from={n}>
+            <Text variant="body-m" align="center">
+              Paso {n}
+            </Text>
+          </Step>
+        ))}
+      </Steps>
+    </Slide>
+  ),
+  play: async ({ canvasElement, step }) => {
+    const steps = canvasElement.querySelector<HTMLElement>('[data-steps]')!;
+    const button = canvasElement.querySelector('button')!;
+    const link = canvasElement.querySelector<HTMLAnchorElement>('a[href]')!;
+    const select = canvasElement.querySelector('select')!;
+    const at = (n: number) => waitFor(() => expect(steps.dataset.current).toBe(String(n)));
+    pressed.mockClear();
+    await at(0);
+    await step('fuera de un control, Espacio avanza y Mayús + Espacio retrocede', async () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      await userEvent.keyboard(' ');
+      await at(1);
+      await userEvent.keyboard(' ');
+      await at(2);
+      await userEvent.keyboard('{Shift>} {/Shift}');
+      await at(1);
+    });
+    await step('en un select, ni Espacio ni las flechas avanzan', async () => {
+      select.focus();
+      await userEvent.keyboard(' ');
+      await userEvent.keyboard('{ArrowRight}');
+      await userEvent.keyboard('{ArrowDown}');
+      await expect(steps.dataset.current).toBe('1');
+    });
+    await step('en un botón, Espacio lo pulsa y no avanza', async () => {
+      button.focus();
+      await userEvent.keyboard(' ');
+      await waitFor(() => expect(pressed).toHaveBeenCalledTimes(1));
+      await expect(steps.dataset.current).toBe('1');
+    });
+    await step('en un botón, las flechas siguen avanzando', async () => {
+      button.focus();
+      await userEvent.keyboard('{ArrowRight}');
+      await at(2);
+    });
+    await step('en un enlace, Espacio avanza', async () => {
+      link.focus();
+      await userEvent.keyboard(' ');
+      await at(3);
     });
   },
 };
