@@ -176,7 +176,8 @@ export const BarraConTeclado: Story = {
     const hidden = () => bar?.hasAttribute('data-hidden');
     const focusInBar = () => Boolean(bar?.contains(document.activeElement));
     await step('las flechas ocultan la barra al navegar', async () => {
-      await waitFor(() => expect(hidden()).toBe(false));
+      await waitFor(() => expect(canvasElement.querySelector(`[aria-label="${DECK_DEFAULTS.indexLabel}"]`)).not.toBeNull());
+      await expect(hidden()).toBe(false);
       await userEvent.keyboard('{ArrowDown}');
       await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000 });
     });
