@@ -31,7 +31,7 @@ Son los `Slide` dentro de `main`, a cualquier profundidad: un envoltorio (un `di
 
 Al saltar a una parada se centra el **escenario**, no la caja de la sección. Un título de bloque con foto se alinea arriba, para que la foto asome debajo. El pie baja hasta el final del documento. Con `prefers-reduced-motion` el salto es instantáneo.
 
-El teclado no actúa mientras se escribe en un campo ni con un diálogo abierto.
+El teclado no actúa en un campo (texto, `select`, deslizador…) ni con un diálogo abierto. Con el foco en un botón, un enlace o un `summary`, Espacio pulsa ese control y la charla no avanza; las flechas, Av Pág / Re Pág, Inicio y Fin siguen navegando, así que quien presenta siempre tiene alternativa.
 
 ## La barra
 
@@ -60,7 +60,7 @@ Menu y NavMobile están las dos en el DOM y el CSS elige cuál se ve: medir en e
 ## Accesibilidad
 
 - La barra es `navigation` con nombre; el índice, un grupo de botones con nombre y `aria-current`.
-- El teclado respeta los campos de texto y los diálogos.
+- El teclado respeta los campos y los diálogos, y deja Espacio a los botones y enlaces.
 - Foco visible en todo lo pulsable; las paradas no dibujan recuadro.
 - Todo el movimiento (barra, índice, scroll) se apaga con `prefers-reduced-motion`.
 
