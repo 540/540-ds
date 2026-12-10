@@ -1,0 +1,30 @@
+{
+  "id": "20261210063926-pull-request-merged-47-0323",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 47,
+    "title": "Carousel: los puntos no cuadran con las páginas reales",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/47",
+    "ref": "main",
+    "sha": "fe449c9cb748cb0c4edbbc4b85c2a1804247ff3e",
+    "body": "Closes #34 · Parte de #35\n\n## Qué cambia\n- Las páginas de `Carousel` son las posiciones de desplazamiento distintas de la tira, medidas tras montar y de nuevo con un `ResizeObserver` al cambiar el ancho. Con 6 tarjetas y 2 por vista hay 5 páginas; en móvil, una por tarjeta.\n- Puntos, flechas, indicador y autoplay trabajan sobre esas páginas: del final se vuelve al principio sin pasos muertos.\n- El primer render sigue con un punto por pieza, así que el HTML estático y la hidratación coinciden; nada toca `window` mientras se renderiza.\n- Ficha `Carousel.md` actualizada.\n\n## Pruebas\nStories con `play`: varias por vista (puntos, flechas y desplazamiento a mano), móvil, cambio de ancho y autoplay.\n\nFuera de alcance: botón de pausa, `role=\"group\"` y textos configurables.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-10T06:39:26.922Z",
+  "updatedAt": "2026-12-10T06:39:26.922Z"
+}
