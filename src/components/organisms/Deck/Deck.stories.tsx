@@ -193,6 +193,7 @@ export const BarraConTeclado: Story = {
       await expect(hidden()).toBe(false);
     });
     await step('al salir el foco, se oculta de nuevo', async () => {
+      if (bar) bar.style.pointerEvents = 'none';
       (document.activeElement as HTMLElement | null)?.blur();
       await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000 });
     });
