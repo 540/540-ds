@@ -208,7 +208,9 @@ No sigas sin su visto bueno.
 
    Añade **Dependencia nueva** si la hay (paso 4). Si el cambio rompe piezas existentes (se quita una opción, cambia
    un nombre), dilo en **Qué cambia**.
-5. Dale el enlace de la PR. Las comprobaciones de GitHub se lanzan solas; si fallan, arréglalas tú.
+5. Dale el enlace de la PR. Las comprobaciones de GitHub se lanzan solas; si fallan, arréglalas tú. Dile que
+   alguien del equipo tiene que aprobarla para que entre y que, si se sube algo después de la aprobación, hace falta
+   aprobarla otra vez.
 
 ## Qué no hacer
 
