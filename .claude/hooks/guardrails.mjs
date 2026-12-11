@@ -69,22 +69,31 @@ function tokenize(command) {
   return words;
 }
 
+// Takes the heredoc bodies out of the script. Bash expands $(…) and backticks in the
+// body when the delimiter is unquoted, so those bodies are returned to be checked.
 function dropHeredocBodies(command) {
   const lines = command.split('\n');
   const kept = [];
-  let pending = [];
+  const expanded = [];
+  const pending = [];
+  const close = () => {
+    const { quoted, body } = pending.shift();
+    if (!quoted) expanded.push(body.join('\n'));
+  };
   for (const line of lines) {
     if (pending.length > 0) {
-      const { delimiter, tabs } = pending[0];
-      if ((tabs ? line.replace(/^\t+/, '') : line) === delimiter) pending.shift();
+      const { delimiter, tabs, body } = pending[0];
+      if ((tabs ? line.replace(/^\t+/, '') : line) === delimiter) close();
+      else body.push(line);
       continue;
     }
     kept.push(line);
-    for (const match of line.matchAll(/(?<!<)<<(?!<)(-?)\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\2/g)) {
-      pending.push({ tabs: match[1] === '-', delimiter: match[3] });
+    for (const match of line.matchAll(/(?<!<)<<(?!<)(-?)\s*(\\?)(['"]?)([A-Za-z_][A-Za-z0-9_]*)\3/g)) {
+      pending.push({ tabs: match[1] === '-', quoted: Boolean(match[2] || match[3]), delimiter: match[4], body: [] });
     }
   }
-  return kept.join('\n');
+  while (pending.length > 0) close();
+  return { script: kept.join('\n'), expanded };
 }
 
 function splitSegments(command) {
@@ -208,17 +217,42 @@ function isFirebaseDeploy(args) {
   return args.some((arg) => arg === 'deploy' || /^[a-z]+(:[a-z]+)*:deploy$/.test(arg));
 }
 
+function closingBacktick(command, start) {
+  let end = start;
+  while (end < command.length && command[end] !== '`') end += command[end] === '\\' ? 2 : 1;
+  return Math.min(end, command.length);
+}
+
+// The body of a $(…) is a script of its own: a ")" inside quotes, inside a nested
+// $(…) or inside backticks does not close it.
 function closingParen(command, start) {
   let depth = 1;
+  let quote = null;
   for (let i = start; i < command.length; i++) {
-    if (command[i] === '\\') i++;
-    else if (command[i] === '(') depth++;
-    else if (command[i] === ')' && --depth === 0) return i;
+    const ch = command[i];
+    if (quote === "'") {
+      if (ch === "'") quote = null;
+    } else if (ch === '\\') {
+      i++;
+    } else if (ch === '$' && command[i + 1] === '(') {
+      i = closingParen(command, i + 2);
+    } else if (ch === '`') {
+      i = closingBacktick(command, i + 1);
+    } else if (quote === '"') {
+      if (ch === '"') quote = null;
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+    } else if (ch === '(') {
+      depth++;
+    } else if (ch === ')' && --depth === 0) {
+      return i;
+    }
   }
   return command.length;
 }
 
-function substitutions(command) {
+// In a heredoc body quotes are plain text, so they neither hide nor delimit a substitution.
+function substitutions(command, { quotesAreText = false } = {}) {
   const found = [];
   let single = false;
   let double = false;
@@ -228,17 +262,16 @@ function substitutions(command) {
       if (ch === "'") single = false;
     } else if (ch === '\\') {
       i++;
-    } else if (ch === "'" && !double) {
+    } else if (ch === "'" && !double && !quotesAreText) {
       single = true;
-    } else if (ch === '"') {
+    } else if (ch === '"' && !quotesAreText) {
       double = !double;
     } else if (ch === '$' && command[i + 1] === '(') {
       const end = closingParen(command, i + 2);
       found.push(command.slice(i + 2, end));
       i = end;
     } else if (ch === '`') {
-      let end = i + 1;
-      while (end < command.length && command[end] !== '`') end += command[end] === '\\' ? 2 : 1;
+      const end = closingBacktick(command, i + 1);
       found.push(command.slice(i + 1, end));
       i = end;
     }
@@ -247,12 +280,13 @@ function substitutions(command) {
 }
 
 export function checkCommand(command, context) {
-  const script = dropHeredocBodies(command);
+  const { script, expanded } = dropHeredocBodies(command);
   for (const segment of splitSegments(script)) {
     const reason = checkSegment(segment, context);
     if (reason) return reason;
   }
-  for (const inner of substitutions(script)) {
+  const inners = [...substitutions(script), ...expanded.flatMap((body) => substitutions(body, { quotesAreText: true }))];
+  for (const inner of inners) {
     const reason = checkCommand(inner, context);
     if (reason) return reason;
   }

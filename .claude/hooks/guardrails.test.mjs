@@ -55,6 +55,17 @@ describe('blocks what leaves the machine or skips a PR', () => {
     ['echo "result: `git push origin main`"', 'main'],
     ['echo "$(echo "$(firebase deploy)")"', 'Firebase'],
     ['git tag -d v0.2.1', 'etiquetas'],
+    ['cat <<EOF\n$(npm publish)\nEOF', 'npm'],
+    ['cat > notes.md <<EOF\nresultado: `git push origin main`\nEOF', 'main'],
+    ['cat <<-EOF\n\t$(git tag v1.0.0)\n\tEOF', 'etiquetas'],
+    ["cat <<EOF\nit's $(firebase deploy)\nEOF", 'Firebase'],
+    ['cat <<EOF\n"$(npm publish)"\nEOF', 'npm'],
+    ["cat <<'A' <<B\n$(echo a)\nA\n$(npm publish)\nB", 'npm'],
+    ['cat <<EOF\n$(npm publish)', 'npm'],
+    ['echo "$(echo ")"; npm publish)"', 'npm'],
+    ["echo $(echo ')'; firebase deploy)", 'Firebase'],
+    ['echo "$(echo "$(echo ")")"; git tag v4.0.0)"', 'etiquetas'],
+    ['echo "$(echo `echo )`; npm publish)"', 'npm'],
   ];
   for (const [command, word] of blocked) {
     it(command, () => {
@@ -114,6 +125,14 @@ describe('lets everyday work through', () => {
     'grep -rn "git push origin main" README.md',
     "cat > pr.md <<'EOF'\n- `npm publish` y `firebase deploy` quedan bloqueados\ngit push origin main\nEOF\ngh pr create --body-file pr.md",
     'cat <<-EOF\n\tgit tag v1.0.0\n\tEOF',
+    "cat <<'EOF'\n$(npm publish)\nEOF",
+    'cat <<"EOF"\n`git push origin main`\nEOF',
+    'cat <<\\EOF\n$(npm publish)\nEOF',
+    'cat <<EOF\nnpm publish\nEOF',
+    'cat <<EOF\n\\$(npm publish) queda bloqueado\nEOF',
+    'cat <<EOF\nrama: $(git branch --show-current)\nEOF',
+    'echo "$(echo ")")"',
+    "echo \"$(echo ')') npm publish\"",
   ];
   for (const command of allowed) {
     it(command, () => assert.equal(reasonFor(command), null));
