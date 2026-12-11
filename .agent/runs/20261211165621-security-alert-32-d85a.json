@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:57:20.019Z",
       "text": "Reviewing alert #32 (throw in render markup)"
+    },
+    {
+      "at": "2026-12-11T16:58:28.445Z",
+      "text": "Alert #32: markup's TagError throw is by design and caught by its callers; latest analysis no longer reports it. No change."
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:21.784Z",
-  "updatedAt": "2026-12-11T17:04:51.162Z",
   "steps": [
     {
       "at": "2026-12-11T16:57:13.786Z",
@@ -98,9 +89,9 @@
       "at": "2026-12-11T16:57:32.424Z",
       "verb": "Ran",
       "detail": "python3 -c \"",
+      "failed": true,
       "tool": "toolu_015KCBsYrKebBVmW4xKCLCCK",
-      "description": "Extract the markup finding from the sync result",
-      "failed": true
+      "description": "Extract the markup finding from the sync result"
     },
     {
       "at": "2026-12-11T16:57:35.517Z",
@@ -207,5 +198,18 @@
       "tool": "toolu_01HDhS125sJaRyMS9YyeYF89",
       "description": "Notify the outcome and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:21.784Z",
+  "updatedAt": "2026-12-11T17:06:02.768Z"
 }
