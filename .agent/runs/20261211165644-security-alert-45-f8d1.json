@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:45.018Z",
-  "updatedAt": "2026-12-11T17:05:21.939Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:10.024Z",
+      "text": "Alert #45 is a real defect (out-of-range &#N; entity); opening an issue, not fixing"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:51.329Z",
@@ -96,5 +88,18 @@
       "tool": "toolu_01BfJj9zXat7PU8xhPopgwdE",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:45.018Z",
+  "updatedAt": "2026-12-11T17:05:24.549Z"
 }
