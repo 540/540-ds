@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:58:21.279Z",
-  "updatedAt": "2026-12-11T17:09:37.282Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:59:50.113Z",
+      "text": "Alert #25 (fromJson throw): reviewing — its TagError is always caught by resolveNodes; preparing false-positive report"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:59:32.729Z",
@@ -107,9 +99,9 @@
       "at": "2026-12-11T16:59:56.382Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_01AceJjNeekSzgR1SkFtDMJA",
-      "description": "Extract the fromJson finding from the sync output",
-      "failed": true
+      "description": "Extract the fromJson finding from the sync output"
     },
     {
       "at": "2026-12-11T16:59:59.526Z",
@@ -174,5 +166,18 @@
       "tool": "toolu_01BQihRYg26nauGvmvdNC6UZ",
       "description": "Write the session reply and tell the watcher the outcome"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:58:21.279Z",
+  "updatedAt": "2026-12-11T17:09:39.836Z"
 }
