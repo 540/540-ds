@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:58:52.066Z",
       "text": "Alert #10: fromAttr throw is a caught validation error; reporting false positive"
+    },
+    {
+      "at": "2026-12-11T16:59:35.986Z",
+      "text": "Alert #10 is a false positive (TagError caught by caller); current analysis no longer reports it, so no report or change"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:34.140Z",
-  "updatedAt": "2026-12-11T17:07:01.462Z",
   "steps": [
     {
       "at": "2026-12-11T16:58:42.441Z",
@@ -192,5 +183,18 @@
       "tool": "toolu_01N7JRJFYyUXzbz9vchRHK8Z",
       "description": "Notify the outcome and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:34.140Z",
+  "updatedAt": "2026-12-11T17:08:47.616Z"
 }
