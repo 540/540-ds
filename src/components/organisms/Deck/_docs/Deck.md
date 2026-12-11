@@ -1,4 +1,4 @@
-El marco de una charla: **las manchas detrás, la barra que se esconde al navegar, las paradas, el índice lateral, el teclado, el tema recordado y el pie como última parada.** Es el mismo recorrido que las charlas de 540 (`navegacion-540.js`), en React y sin GSAP.
+El marco de una charla: **las manchas detrás, la barra que se esconde al navegar, las paradas, el índice lateral, el teclado y la rueda, el tema recordado y el pie como última parada.** Es el mismo recorrido que las charlas de 540 (`navegacion-540.js`), en React y sin GSAP.
 
 ## Anatomía
 
@@ -33,6 +33,20 @@ Al saltar a una parada se centra el **escenario**, no la caja de la sección. Un
 
 El teclado no actúa mientras se escribe en un campo ni con un diálogo abierto.
 
+## La rueda
+
+`wheel` decide qué hace la rueda del ratón. El trackpad manda los mismos eventos y se trata igual: no se intenta distinguirlos.
+
+| `wheel` | Qué hace |
+|---|---|
+| `stops` (por defecto) | Un gesto hacia abajo es una flecha abajo; hacia arriba, una flecha arriba. Misma regla que el teclado: pagina dentro de una parada alta, enciende antes los pasos de un `Steps` y acaba en el pie |
+| `free` | Scroll libre, como una página. La charla y los `Steps` solo se mueven con el teclado |
+
+- **Un gesto, un paso.** Los eventos seguidos (menos de 200 ms entre uno y otro) son el mismo gesto y cuentan una vez en cuanto recorren 40 px. Un giro rápido o la inercia del trackpad no saltan varias paradas. Tras un paso, el siguiente gesto espera medio segundo, lo que dura el desplazamiento.
+- **Cuándo no navega:** con Ctrl (zoom) o Mayús, si el gesto es más de lado que vertical, con un diálogo abierto, o sobre algo con scroll propio que puede moverse (un `Carousel`, un bloque de código, un campo): ahí la rueda es suya.
+- Con `prefers-reduced-motion` el salto es instantáneo, como con el teclado.
+- `Steps` no tiene opción propia: hace lo que diga su Deck. El Deck avisa de cada gesto con un evento en el documento y el `Steps` a la vista lo coge si le quedan pasos; así funciona igual en React y en el HTML con islas.
+
 ## La barra
 
 Fija en la portada. Al navegar (scroll o teclado) se esconde; solo vuelve al pasar el ratón por la zona superior (120 px) y, al salir de ahí, se esconde al segundo. No se esconde con el menú abierto, ni con el foco o el ratón encima de ella.
@@ -60,7 +74,7 @@ Menu y NavMobile están las dos en el DOM y el CSS elige cuál se ve: medir en e
 ## Accesibilidad
 
 - La barra es `navigation` con nombre; el índice, un grupo de botones con nombre y `aria-current`.
-- El teclado respeta los campos de texto y los diálogos.
+- El teclado y la rueda respetan los campos de texto y los diálogos; Ctrl + rueda sigue haciendo zoom.
 - Foco visible en todo lo pulsable; las paradas no dibujan recuadro.
 - Todo el movimiento (barra, índice, scroll) se apaga con `prefers-reduced-motion`.
 
@@ -75,7 +89,8 @@ Menu y NavMobile están las dos en el DOM y el CSS elige cuál se ve: medir en e
 **Don't**
 
 - Dos Deck.
-- Scroll manual con `scrollTo` desde fuera: usa el índice o el teclado.
+- Scroll manual con `scrollTo` desde fuera: usa el índice, el teclado o la rueda.
+- `wheel="free"` en una charla que se proyecta: la rueda deja las paradas a medias.
 
 ## Equivalencias
 
