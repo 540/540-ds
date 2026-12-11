@@ -1,0 +1,30 @@
+{
+  "id": "20261211081643-pull-request-merged-55-5010",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 55,
+    "title": "fix(islands): los tests de hidratación con Preact pasan y se ejecutan en CI",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/55",
+    "ref": "main",
+    "sha": "4e815da59eb0d17a7ee6fb72446b304914d7db0a",
+    "body": "Closes #54\n\n## Por qué\n\n`npm run test:islands` fallaba en `main`: 24 de 361 tests, todos en stories con `Steps`. El servidor escribía `inert=\"\"` y el cliente `inert=\"true\"`. Además, el workflow de PR no ejecutaba `test:islands`, así que nadie lo había visto.\n\nNo era una diferencia real de hidratación. jsdom 29 no implementa la propiedad `inert`, así que Preact no puede hacer `el.inert = true` y recurre a `setAttribute('inert', true)`, que escribe el texto `\"true\"`. En un navegador sí existe la propiedad y sale `inert=\"\"`, igual que en el servidor. `Step` está bien. Cambiarlo a `inert=\"\"` lo rompería en el navegador, porque Preact asignaría `''` a la propiedad y eso cuenta como `false`.\n\n## Qué cambia\n\n- `src/islands.test.tsx`: el jsdom del test recibe una propiedad `inert` que se refleja como atributo booleano, igual que en un navegador.\n- `.github/workflows/pr.yml`: nuevo paso que ejecuta `npm run test:islands` después de `test:ssr`.\n- `src/islands.setup.ts` (solo en el proyecto `islands` de `vite.config.ts`): silencia el aviso de Storybook «We've detected a cycle in arg» y ningún otro. Salía con Carousel (`items`) y Sheet (`children`), que pasan JSX como args. Con Preact esos elementos se pueden modificar: al pintarlos, Preact les escribe punteros al padre y a los hijos, y `inferArgTypes` ve ahí un bucle. Con React, en el Storybook real, no ocurre.\n\n## Cómo se ha comprobado\n\n- `npm run test:islands`: 361/361, tres veces seguidas, sin errores sin capturar ni avisos de bucle.\n- `npx tsc -p tsconfig.app.json --noEmit` y `tsconfig.node.json`: sin errores.\n- `npm run lint`: sin errores.\n- `npm run test:ssr`: 699/699.\n- No he ejecutado `vitest --project=storybook` ni el build/test del MCP, porque no cambia ningún componente.",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-11T08:16:43.075Z",
+  "updatedAt": "2026-12-11T08:16:43.075Z"
+}
