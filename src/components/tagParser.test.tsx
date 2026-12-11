@@ -52,6 +52,18 @@ describe('tag document parser', () => {
     }
   });
 
+  it('rejects an unclosed comment with a TagError naming where it opens, and accepts a closed one', () => {
+    expect(parse('<p>a</p><!-- ok -->')).toHaveLength(1);
+    let error: unknown;
+    try {
+      parse('<p>a</p>\n  <!-- open', 'talk');
+    } catch (caught) {
+      error = caught;
+    }
+    expect(error).toBeInstanceOf(TagError);
+    expect((error as Error).message).toBe('talk 2:3: comment never closed');
+  });
+
   it('tidy collapses whitespace, trims the ends and drops spaces between block tags', () => {
     const text = (value: string) => ({ type: 'text', value });
     const el = (name: string) => ({ type: 'element', name, attrs: [], children: [], at: '1:1' });
