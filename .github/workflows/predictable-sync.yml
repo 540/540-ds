@@ -35,7 +35,7 @@
 # The stamp below is how the Control Center knows whether this repository is running a
 # current copy. It is compared as a NUMBER, never as a diff, so your own edits to this
 # file — a bigger `runner:`, a different `heap_mb` — are yours and are left alone.
-# predictable-workflow-version: 111
+# predictable-workflow-version: 113
 name: Predictable Code
 # EACH RUN NAMES ITS TARGET (v94, #2917), so the Control Center finds the run a dispatch started
 # among several started together — a crew's agents dispatch side by side (`RUN_TITLE_PREFIX`).
@@ -1550,27 +1550,6 @@ jobs:
             predictable-lean-pkgs-${{ hashFiles('**/lake-manifest.json', '**/lean-toolchain', '!.predictable-code/**', '!**/node_modules/**') }}-
             predictable-lean-pkgs-
 
-      # THE AGENT'S CONNECTORS' SECRETS (v108, #3549), in a step of their own that runs nothing else:
-      # the workflow cannot read a secret by a name it learns at run time except through
-      # `toJSON(secrets)`, so this step alone sees them all, keeps the `PC_MCP_*` ones in an
-      # owner-only file of the job's temp directory, masks each, and ends. The Run step reads only
-      # that file, and only the names the Control Center's answer names (`pc_connectors`).
-      - name: Keep the agent's connector secrets
-        if: inputs.command == 'agent'
-        env:
-          PC_CONNECTOR_SECRETS: ${{ toJSON(secrets) }}
-        run: |
-          set -euo pipefail
-          held="${RUNNER_TEMP:-/tmp}/pc-connector-held.json"
-          ( umask 077
-            printf '%s' "$PC_CONNECTOR_SECRETS" \
-              | jq -c 'with_entries(select(.key | startswith("PC_MCP_")))' > "$held" )
-          unset PC_CONNECTOR_SECRETS
-          while IFS= read -r pc_value; do
-            [ -n "$pc_value" ] && echo "::add-mask::${pc_value}"
-          done < <(jq -r '.[]' "$held")
-          echo "PC_CONNECTOR_HELD=${held}" >> "$GITHUB_ENV"
-
       - name: Run
         id: analyse
         env:
@@ -2749,51 +2728,6 @@ jobs:
               unset PC_ORG_TOKEN
               PC_ORG_ARGS=(--org-checkouts "$PC_ORG_DIR")
             fi
-            # THE AGENT'S CONNECTORS (v108, #3549). The previous step kept the `PC_MCP_*` secrets in an
-            # owner-only file (`PC_CONNECTOR_HELD`). The CONTROL CENTER decides what the session is
-            # given — never this request, which lives on a branch others can push to: from this job's
-            # OIDC token, for this run alone, it answers the connectors held to its seal, each with the
-            # tools the server lists NOW less those not allowed, and mints each OAuth connector's
-            # access token from the refresh secret handed to it (a rotated one written back). The list
-            # goes to the driver as a FILE of the job's temp directory, never argv, every value masked;
-            # the driver writes it in the engine's own form (`AgentEngine.lean`) and withholds one with
-            # a credential missing.
-            PC_CONNECTOR_ARGS=()
-            PC_CONNECTORS_FILE=""
-            pc_held="${PC_CONNECTOR_HELD:-}"
-            if [ -n "$pc_held" ] && [ -f "$pc_held" ] \
-                && jq -e '(.connectors // []) | length > 0' "$AGENT_REQUEST" >/dev/null 2>&1 \
-                && [ -n "${CONTROL_PLANE:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
-              pc_answer="${RUNNER_TEMP:-/tmp}/pc-connector-answer-$$.json"
-              PC_CONNECTORS_FILE="${RUNNER_TEMP:-/tmp}/pc-connectors-$$.json"
-              pc_oidc=$(curl -sS -m 20 \
-                -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" \
-                "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${CONTROL_PLANE}" | jq -r '.value // empty') || pc_oidc=""
-              if [ -n "$pc_oidc" ]; then
-                ( umask 077
-                  jq -c --slurpfile h "$pc_held" --arg run "${PC_TARGET}" \
-                    '{run: $run, refresh: ([.connectors[]? | select(.auth == "oauth")
-                       | {key: .id, value: ($h[0][(.secrets // {}).TOKEN // ""] // "")}] | from_entries)}' \
-                    "$AGENT_REQUEST" \
-                    | curl -sS -m 90 -X POST -H "Authorization: Bearer ${pc_oidc}" \
-                        -H 'content-type: application/json' --data-binary @- \
-                        "${CONTROL_PLANE}/api/cloud/agent-connectors" > "$pc_answer" ) || echo '{}' > "$pc_answer"
-                while IFS= read -r pc_value; do
-                  [ -n "$pc_value" ] && echo "::add-mask::${pc_value}"
-                done < <(jq -r '(.tokens // {}) | to_entries[] | .value' "$pc_answer" 2>/dev/null || true)
-                jq -r '(.failed // {}) | to_entries[] | "::warning::connector \(.key) is not given to this session: \(.value)"' "$pc_answer" 2>/dev/null || true
-                ( umask 077
-                  jq --slurpfile h "$pc_held" \
-                    '(.tokens // {}) as $t | [(.connectors // [])[] | . as $c | $c + {credentials:
-                       ((($c.secrets // {}) | to_entries | map({key: .key, value: ($h[0][.value] // "")}) | from_entries)
-                        + (if $c.auth == "oauth" then {TOKEN: ($t[$c.id] // "")} else {} end))}]' \
-                    "$pc_answer" > "$PC_CONNECTORS_FILE" ) || echo '[]' > "$PC_CONNECTORS_FILE"
-                PC_CONNECTOR_ARGS=(--connectors "$PC_CONNECTORS_FILE")
-              fi
-              unset pc_oidc
-              rm -f "$pc_answer"
-            fi
-            [ -n "$pc_held" ] && rm -f "$pc_held"
             # THE SESSION'S GITHUB TOKEN (v97, `pc_gh_token` above): `gh` reads `GH_TOKEN`, and git
             # reads the same token as its github.com credential through `GIT_CONFIG_*` — never written
             # to a configuration file — so `gh`, `git fetch` and a partial clone's lazy reads all work
@@ -2815,7 +2749,7 @@ jobs:
             (
               unset ACTIONS_ID_TOKEN_REQUEST_TOKEN ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_RUNTIME_TOKEN \
                 PC_AGENT_PUSH_TOKEN GH_TOKEN GITHUB_TOKEN PC_ORG_TOKEN PC_PUSH_TOKEN PC_PUSH_HEADER \
-                PC_GH_TOKEN PC_GH_OIDC PC_CONNECTOR_HELD
+                PC_GH_TOKEN PC_GH_OIDC
               if [ -n "$PC_SESSION_GH_TOKEN" ]; then
                 export GH_TOKEN="$PC_SESSION_GH_TOKEN" GH_REPO="${GITHUB_REPOSITORY}" GH_PROMPT_DISABLED=1 \
                   GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" \
@@ -2825,7 +2759,6 @@ jobs:
               # `${A[@]+"${A[@]}"}`, never `"${A[@]}"`: an EMPTY array is unbound under `set -u` in
               # the bash 3.2 a macOS runner ships, and every repository session on one died here (v104).
               predictable agent run ${PC_ORG_ARGS[@]+"${PC_ORG_ARGS[@]}"} \
-                ${PC_CONNECTOR_ARGS[@]+"${PC_CONNECTOR_ARGS[@]}"} \
                 --request "$AGENT_REQUEST" \
                 --pinned \
                 --permission-mode bypassPermissions \
