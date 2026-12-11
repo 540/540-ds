@@ -1,0 +1,30 @@
+{
+  "id": "20261211110221-pull-request-opened-74-033c",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 74,
+    "title": "Plantilla de charla: el zoom de la cronología pasa a su propia parada",
+    "author": "olaia540",
+    "url": "https://github.com/540/540-ds/pull/74",
+    "ref": "diseno/plantilla-escribible-con-etiquetas",
+    "sha": "80ddf976d21c64a6a010568ae17b775bdce06287",
+    "body": "## Qué cambia\n\n- La cronología de la plantilla (`recorrido`) lleva ahora solo texto en sus cuatro pasos, con el aviso en rojo. Antes llevaba dentro de dos pasos un `Flow` y una hoja de zoom.\n- El zoom pasa a su propia parada, `zoom`, justo después de la cronología: un título y, con la flecha, se abre la hoja con una tarjeta y dos preguntas, como antes.\n- Las fichas de la plantilla y de `Timeline` lo explican: en una charla escrita con etiquetas, el extra de un paso solo admite texto, y para ampliar un hito se usa la parada siguiente.\n\n## Por qué\n\nEn una prueba con `/prueba-540-ds` (una charla larga), la sesión copió la cronología de la plantilla y el render no la aceptó: con etiquetas, el extra de un paso solo admite texto. Así, todas las paradas de la plantilla se pueden escribir tal cual.\n\nLo que queda de esa prueba es del render y está en #73. Las tarjetas por pasos dentro de una rejilla las resuelve la PR #72.\n\n## Dónde verlo\n\n- Storybook: Plantillas → Charla completa, parada «Un hito con detalle». Con la flecha se abre la hoja y con otra se cierra.\n- La misma parada escrita con etiquetas (`rev-steps` › `rev-step` › `rev-sheet`) renderiza sin avisos.\n\n## Comprobaciones\n\nTodas en verde: tipos, lint, render en servidor (759), pruebas de Storybook (235) y MCP (36, metadatos con `--strict`).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-11T11:02:21.422Z",
+  "updatedAt": "2026-12-11T11:02:21.422Z"
+}
