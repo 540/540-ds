@@ -131,20 +131,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T19:39:03.237Z",
-  "updatedAt": "2026-12-11T19:40:16.015Z",
+  "notices": [
+    {
+      "at": "2026-12-11T19:40:15.240Z",
+      "text": "Not fixing the 19 defects (Maintainer role); specifying the Deck wheel navigation from #68, which no capability spec covers"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T19:39:59.581Z",
@@ -188,5 +180,18 @@
       "tool": "toolu_01Bs27JUTaVAt62G2wC2aBg8",
       "description": "Notify the plan and read the wheel module and its test names"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T19:39:03.237Z",
+  "updatedAt": "2026-12-11T19:40:19.054Z"
 }
