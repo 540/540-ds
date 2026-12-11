@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:55:43.986Z",
-  "updatedAt": "2026-12-11T17:07:17.705Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:59:06.819Z",
+      "text": "Alert #69 (BarSeries tones[j]) is a false positive: tones is mapped from series, j comes from series.map. Reporting it to Predictable."
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:56:50.032Z",
@@ -72,9 +64,9 @@
       "at": "2026-12-11T16:59:00.193Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_0117S8hxR9Be93NrRStD12oJ",
-      "description": "Extract the BarSeries findings from the sync result",
-      "failed": true
+      "description": "Extract the BarSeries findings from the sync result"
     },
     {
       "at": "2026-12-11T16:59:03.690Z",
@@ -125,5 +117,18 @@
       "tool": "toolu_01TySaK6WznYCaY81B2Fz8hA",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:55:43.986Z",
+  "updatedAt": "2026-12-11T17:07:51.375Z"
 }
