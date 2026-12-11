@@ -244,6 +244,18 @@ describe('renderTalk', () => {
     expect(message).not.toContain('needs "rows"');
   });
 
+  it('checks a JSON prop value against its type, field by field, and reports the first misfit of each attribute as a problem', async () => {
+    const message = await problems(`
+      <rev-slide id="s">
+        <rev-flow steps='[{"label":"a","highlighted":"yes"},{"highlighted":true}]'></rev-flow>
+        <rev-bars label="b" rows='[{"label":"x","value":"3"}]'></rev-bars>
+      </rev-slide>`);
+    expect(message).toContain('test has 2 problems:');
+    expect(message).toContain('test 3:19: <rev-flow> steps[0].highlighted is true or false, not "yes"');
+    expect(message).not.toContain('steps[1]');
+    expect(message).toContain('rows[0].value is a number, not "3"');
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
