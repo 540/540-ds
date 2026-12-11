@@ -1,0 +1,30 @@
+{
+  "id": "20261211070631-pull-request-opened-68-9480",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 68,
+    "title": "feat(Deck): la rueda del ratón navega la charla igual que las flechas",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/68",
+    "ref": "feat/65-wheel-navigation",
+    "sha": "927681ea6722b825eb64ead5d0d61ee42583f77a",
+    "body": "Closes #65\n\n## Por qué\n\nHay quien recorre la charla con la rueda del ratón en vez de con las flechas. Hasta ahora la rueda hacía scroll libre: la página se quedaba a medias entre dos paradas y los `Steps` no se encendían.\n\n## Qué cambia\n\n- **Deck tiene una prop nueva, `wheel: 'stops' | 'free'`**, con `'stops'` por defecto.\n  - `'stops'`: un gesto de rueda o trackpad equivale a una flecha. Pagina dentro de una parada alta, enciende antes los pasos de un `Steps` y acaba en el pie. Centra igual que el teclado y, con `prefers-reduced-motion`, salta sin animación.\n  - `'free'`: scroll libre, como antes. El teclado sigue igual.\n- **Un gesto, un paso.** Los eventos próximos en el tiempo se agrupan en un gesto, que tiene que superar un umbral de desplazamiento acumulado. Tras moverse, queda un bloqueo de unos 500 ms, así que un giro rápido o la inercia del trackpad avanzan una sola parada (`Deck/wheel.ts`).\n- **Cuándo la rueda no navega:** con Ctrl (zoom) o Mayús, con un gesto sobre todo horizontal, con un diálogo abierto o dentro de algo con scroll propio (un `Carousel`, un bloque de código, un campo de texto).\n- **Steps no tiene prop propia.** Deck emite en `document` un evento cancelable, `ds540:deck-step`, y el `Steps` que está en pantalla lo recoge. Así funciona también en el camino HTML, donde Deck y Steps son islas separadas.\n- Documentación en `Deck.md`, `Steps.md` y `normas-charlas.md`. Stories nuevas con `play` en Deck y en Steps, una por modo.\n\n## Cómo se ha comprobado\n\n- `npx tsc -p tsconfig.app.json --noEmit`, `npm run lint`, `npm run test:ssr` (745/745), `npm run build-mcp-metadata -- --strict` y `npm run test:mcp` (36/36): sin errores.\n- `npx vitest run --project=storybook`: 235/235. Incluye las stories nuevas, que simulan eventos `wheel` en los dos modos.\n- `npm run test:islands`: 28 fallos. 24 ya fallan en `main` (hidratación de Steps en Preact, #54). Los 4 nuevos son las 2 stories nuevas de Steps en los dos navegadores simulados, por la misma causa.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-11T07:06:31.185Z",
+  "updatedAt": "2026-12-11T07:06:31.185Z"
+}
