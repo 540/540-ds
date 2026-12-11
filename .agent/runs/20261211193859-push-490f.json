@@ -214,6 +214,41 @@
       "detail": "cd …/work/540-ds/540-ds; date -u; P=…/predictable-runtime-insta…",
       "tool": "toolu_01WchyNCecMmEWZY8k795d71",
       "description": "Create the Deck wheel gestures capability spec without implementing"
+    },
+    {
+      "at": "2026-12-11T19:40:43.829Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01E5359i8YjneFTjzFM69Dit",
+      "description": "Create a blank Deck wheel gestures spec skeleton"
+    },
+    {
+      "at": "2026-12-11T19:40:47.009Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git checkout package-lock.json; cat sp…",
+      "tool": "toolu_01PG8875VWfSqB69LtFgCNoo",
+      "description": "Restore the lockfile and inspect the new spec skeleton"
+    },
+    {
+      "at": "2026-12-11T19:40:47.009Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0144Ldq2Xa6wsWbnnxsaPgRv",
+      "description": "Read the specs cover command usage"
+    },
+    {
+      "at": "2026-12-11T19:40:53.289Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01PjwXtkhVcJFkWqhx1jD479",
+      "description": "Record that the spec covers the wheel delta and gesture functions"
+    },
+    {
+      "at": "2026-12-11T19:41:02.965Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01WL5AvNoXpwwzc3YdkUHbSe",
+      "description": "Queue the description of the Deck wheel gestures spec"
     }
   ],
   "messages": [],
@@ -228,5 +263,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T19:39:03.237Z",
-  "updatedAt": "2026-12-11T19:40:41.672Z"
+  "updatedAt": "2026-12-11T19:41:03.721Z"
 }
