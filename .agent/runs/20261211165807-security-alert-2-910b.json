@@ -7,20 +7,15 @@
     "author": "",
     "url": "https://github.com/540/540-ds/security/code-scanning/2",
     "ref": "main",
+    "defaultBranch": "main",
     "sha": null,
-    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime.",
-    "defaultBranch": "main"
+    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime."
   },
   "state": "running",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. GitHub raised a security alert on this repository (code scanning, a vulnerable dependency or a leaked secret); the event says which. Fix it on a branch and propose it with `predictable agent propose`, saying why before what. A leaked secret cannot be fixed in code: open an issue with `predictable agent issue` saying which secret must be rotated, never its value. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -37,13 +32,236 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-11T16:59:39.010Z",
+      "text": "Alert #2 (asImage throw) looks like a false positive: the TagError is caught by its only caller. Reporting it to Predictable."
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
   "summary": null,
   "runUrl": null,
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2026-12-11T16:58:07.935Z",
-  "updatedAt": "2026-12-11T16:58:07.935Z"
+  "updatedAt": "2026-12-11T17:09:06.301Z",
+  "steps": [
+    {
+      "at": "2026-12-11T16:59:21.426Z",
+      "verb": "Ran",
+      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
+      "tool": "toolu_01T8nyeEVuqGsVj8pGLRTisv",
+      "description": "Start background sync, check time, and read the code-scanning alert"
+    },
+    {
+      "at": "2026-12-11T16:59:21.426Z",
+      "verb": "Ran",
+      "detail": "sed -n 380,440p scripts/render/core.mjs; grep -n \"asImage\" -r s…",
+      "tool": "toolu_01Mt4S6tsrfj9MemKjis6kQ1",
+      "description": "Read the flagged asImage function and its callers"
+    },
+    {
+      "at": "2026-12-11T16:59:24.565Z",
+      "verb": "Ran",
+      "detail": "grep -n \"TagError\" scripts/render/*.mjs",
+      "tool": "toolu_01Rm2mnzuEBqUuYWhJwiRG8q",
+      "description": "Trace how TagError thrown by asImage is handled upstream"
+    },
+    {
+      "at": "2026-12-11T16:59:27.692Z",
+      "verb": "Ran",
+      "detail": "sed -n 36,80p scripts/render/core.mjs; sed -n 240,258p scripts/…",
+      "tool": "toolu_019LmYQRsoWiAxtZVXApwxAz",
+      "description": "Check the catch sites around asImage and existing specs/tests"
+    },
+    {
+      "at": "2026-12-11T16:59:32.361Z",
+      "verb": "Ran",
+      "detail": "grep -n \"fromAttr(\\",
+      "tool": "toolu_014fCNBasrbfw1kEXX4sDaGe",
+      "description": "List every call path into fromAttr/fromJson to see whether TagError is caught"
+    },
+    {
+      "at": "2026-12-11T16:59:35.898Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable agent notify \"A…",
+      "tool": "toolu_0116uAFk5VKX6LN252WYRsxJ",
+      "description": "Notify the watcher and locate the defect record for asImage"
+    },
+    {
+      "at": "2026-12-11T16:59:39.011Z",
+      "verb": "Ran",
+      "detail": "grep -rl \"asImage\" .predictable-code --include=*.json",
+      "tool": "toolu_01NgyA7jkSkoaSxwV7hVER4i",
+      "description": "Find the defect record that holds the finding's descriptor"
+    },
+    {
+      "at": "2026-12-11T16:59:42.910Z",
+      "verb": "Ran",
+      "detail": "python3 -c \"",
+      "tool": "toolu_01GL25W2kDw4P9LWQqAExKiK",
+      "description": "Read the open-defects index to get the asImage finding's key"
+    },
+    {
+      "at": "2026-12-11T16:59:42.910Z",
+      "verb": "Ran",
+      "detail": "grep -rho '[^\"]*asImage[^\"]*' .predictable-code/main/.history/d…",
+      "tool": "toolu_018pWBczi7eLmhJV1HjdCSMG",
+      "description": "Get the asImage defect key and check report command usage"
+    },
+    {
+      "at": "2026-12-11T16:59:46.808Z",
+      "verb": "Ran",
+      "detail": "grep -rl \"asImage\" .predictable-code/main/.history/",
+      "tool": "toolu_01JBUeyJG2PALi4HxeiUU6aA",
+      "description": "Find the asImage finding record and see sync progress"
+    },
+    {
+      "at": "2026-12-11T16:59:46.808Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'E'",
+      "tool": "toolu_013C7XaWJmATVdVMn79oMAsZ",
+      "description": "Extract the asImage finding from the finished sync output",
+      "failed": true
+    },
+    {
+      "at": "2026-12-11T16:59:50.127Z",
+      "verb": "Ran",
+      "detail": "head -c 300 tmp/sync.json; echo; grep -n -B3 -A8 '\"fqn\": \"scrip…",
+      "tool": "toolu_016w9s6fy67d1p6bi7gYbLSX",
+      "description": "Show the asImage entry in the sync output"
+    },
+    {
+      "at": "2026-12-11T16:59:50.127Z",
+      "verb": "Ran",
+      "detail": "grep -n 'asImage' tmp/sync.json",
+      "tool": "toolu_015UidfcBWozXoao94p4toMm",
+      "description": "Find asImage mentions in the sync output"
+    },
+    {
+      "at": "2026-12-11T16:59:53.277Z",
+      "verb": "Ran",
+      "detail": "sed -n 340,362p tmp/sync.json; grep -n '\"vc\"' tmp/sync.json",
+      "tool": "toolu_01J3wjUVTMoHeyu5sgh8rdPr",
+      "description": "Read the asImage findings block and look for its vc descriptor"
+    },
+    {
+      "at": "2026-12-11T16:59:56.400Z",
+      "verb": "Ran",
+      "detail": "grep -c '\"vc\"' tmp/sync.json; grep -n '\"fqn\": \"scripts.render' …",
+      "tool": "toolu_01M4QcD73PVuEmvzuHxspVJT",
+      "description": "Check whether the current analysis still reports the asImage throw and get its key"
+    },
+    {
+      "at": "2026-12-11T16:59:59.519Z",
+      "verb": "Ran",
+      "detail": "grep -l \"asImage\" .predictable-code/main/.history/defects/keys/…",
+      "tool": "toolu_012avakBVLfdinkqnEp6JPeq",
+      "description": "Look for the asImage defect in the defect history"
+    },
+    {
+      "at": "2026-12-11T17:00:05.750Z",
+      "verb": "Ran",
+      "detail": "date -u; D=$(mktemp -d); echo $D; cd $D && cat > package.json <…",
+      "tool": "toolu_01YJTid2V5UtjMwCqtHQySSk",
+      "description": "Write an anonymised minimal reproduction of the caught-throw pattern and run its test"
+    },
+    {
+      "at": "2026-12-11T17:00:12.568Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.L1o6ra38B2 && npm test 2>&1",
+      "tool": "toolu_01V4D9hUBfF62VPUeyQg3Etb",
+      "description": "Confirm repro test passes and file the false-positive report with Predictable"
+    },
+    {
+      "at": "2026-12-11T17:00:16.695Z",
+      "verb": "Ran",
+      "detail": "head -c 600 .predictable-code/main/.history/defects/keys/1/d0.j…",
+      "tool": "toolu_017K7gT72aZ5FC1T4dUrHh7Z",
+      "description": "Inspect stored defect keys to learn the tag format"
+    },
+    {
+      "at": "2026-12-11T17:00:16.695Z",
+      "verb": "Ran",
+      "detail": "grep -rhoE '\"[a-z0-9._-]*(no.throw",
+      "tool": "toolu_01MkCRUG14CNQKUhKtWFjW2n",
+      "description": "Search for the no-throw finding tag name used by the engine"
+    },
+    {
+      "at": "2026-12-11T17:00:20.266Z",
+      "verb": "Ran",
+      "detail": "grep -rhoE '.{150}\"no_throw_refuted\".{150}' .predictable-code 2…",
+      "tool": "toolu_01Eqd1HkMxBaoH8pMTuJ7bXD",
+      "description": "See context of the no_throw_refuted tag to form the descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:20.266Z",
+      "verb": "Ran",
+      "detail": "grep -rhoE '.{200}\"memberName\":\"asImage\".{250}' .predictable-co…",
+      "tool": "toolu_013NaUonFEMiiiJLkSNFUG4X",
+      "description": "Get the asImage no-throw finding record and its key"
+    },
+    {
+      "at": "2026-12-11T17:00:23.392Z",
+      "verb": "Ran",
+      "detail": "grep -rhoE '\"key\":\"[^\"]*asImage[^\"]*\"' .predictable-code 2>/dev…",
+      "tool": "toolu_019VRY2a9Fp2Vc8CH6v1rP71",
+      "description": "Search for any stored key naming asImage"
+    },
+    {
+      "at": "2026-12-11T17:00:26.967Z",
+      "verb": "Ran",
+      "detail": "timeout 1500 …/predictable-runtime-installed/bin/predictable re…",
+      "tool": "toolu_015Pc3A8E3vtbHTwAinXn5EK",
+      "description": "File the false-positive report with the fqn|tag descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:33.462Z",
+      "verb": "Ran",
+      "detail": "timeout 1500 …/predictable-runtime-installed/bin/predictable re…",
+      "tool": "toolu_014jiwvS5shN9fqLWER4MLcK",
+      "description": "Try filing the false-positive report without a finding descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:37.693Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.L1o6ra38B2 && sed -i 's/problems/issues/g; s/problem…",
+      "tool": "toolu_01UhJQTDsLYSmGnBK96zeUXw",
+      "description": "Rename leaked words in the reproduction, rerun its test, and retry the report"
+    },
+    {
+      "at": "2026-12-11T17:00:41.035Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.L1o6ra38B2 && sed -i 's/a network picture/an http pi…",
+      "tool": "toolu_01TUsAnY43DG2wgU7uh46SDQ",
+      "description": "Remove the last leaked word and retry the false-positive report"
+    },
+    {
+      "at": "2026-12-11T17:00:44.624Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.L1o6ra38B2 && mv lib.mjs lib.js && mv lib.test.mjs l…",
+      "tool": "toolu_018J75BFP6ZfDBx7C4gXT5V5",
+      "description": "Rename reproduction files to .js so the analyser reads them and retry"
+    },
+    {
+      "at": "2026-12-11T17:00:47.739Z",
+      "verb": "Ran",
+      "detail": "date -u; timeout 1500 …/predictable-runtime-installed/bin/predi…",
+      "tool": "toolu_01PuG1Z7TQj7jxeZu2G8WcGR",
+      "description": "Retry the report naming the language explicitly"
+    },
+    {
+      "at": "2026-12-11T17:00:55.864Z",
+      "verb": "Ran",
+      "detail": "git status --short",
+      "tool": "toolu_01Vdz8YYBaBhRsqED2EzJbAj",
+      "description": "Confirm the tree is unchanged, tell the watcher the outcome, and write the reply"
+    }
+  ]
 }
