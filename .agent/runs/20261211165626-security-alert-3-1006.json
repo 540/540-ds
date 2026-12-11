@@ -36,6 +36,10 @@
     {
       "at": "2026-12-11T16:57:55.009Z",
       "text": "Alert #3: asLibraryImage throw is the documented TagError contract, caught by resolveNode; checking it as a false positive"
+    },
+    {
+      "at": "2026-12-11T16:58:21.019Z",
+      "text": "Alert #3 not a defect: current analysis no longer reports it (TagError is asLibraryImage's contract, SPEC-005 REQ-0002); no change"
     }
   ],
   "steps": [
@@ -137,5 +141,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:56:26.988Z",
-  "updatedAt": "2026-12-11T17:05:00.166Z"
+  "updatedAt": "2026-12-11T17:05:52.328Z"
 }
