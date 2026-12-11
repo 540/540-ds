@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:59:02.210Z",
       "text": "Reviewing alert #24 (fromJson may throw)"
+    },
+    {
+      "at": "2026-12-11T17:00:55.877Z",
+      "text": "Alert #24: intentional TagError, caught by sole caller; current analysis no longer reports it — no change"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:44.888Z",
-  "updatedAt": "2026-12-11T17:07:38.259Z",
   "steps": [
     {
       "at": "2026-12-11T16:58:55.036Z",
@@ -178,5 +169,18 @@
       "tool": "toolu_01VXkuXy4y9nrx6b2V1DNkpP",
       "description": "Notify the outcome and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:44.888Z",
+  "updatedAt": "2026-12-11T17:11:48.088Z"
 }
