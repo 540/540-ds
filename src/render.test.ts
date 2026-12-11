@@ -1,4 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { describe, expect, it } from 'vitest';
@@ -324,5 +326,100 @@ ${tags}
     const files = new Set([manifest.base.css, ...Object.values(manifest.components as Record<string, { css: string[] }>).flatMap((c) => c.css)]);
     for (const file of files) expect(existsSync(path.join(runtime, file.replace(/\.css$/, '.js'))), file).toBe(true);
     expect(readFileSync(path.join(runtime, 'css/base.js'), 'utf8')).toContain('url(data:font/woff2;base64,');
+  });
+});
+
+describe('540-ds-render (the command line)', () => {
+  const cli = path.join(root, 'scripts/render/cli.mjs');
+  const run = (...args: string[]) => {
+    const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+    return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+  };
+  const tempDir = () => mkdtempSync(path.join(tmpdir(), 'render-cli-'));
+
+  it('prints the usage and exits 0 with --help', () => {
+    const { status, stdout } = run('--help');
+    expect(status).toBe(0);
+    expect(stdout).toMatch(/^usage: 540-ds-render/);
+  });
+
+  it('exits 2 with the usage on an unknown option or without exactly one talk', () => {
+    for (const args of [['--nope'], [], ['a.rev.html', 'b.rev.html']]) {
+      const { status, stderr } = run(...args);
+      expect(status, args.join(' ')).toBe(2);
+      expect(stderr, args.join(' ')).toContain('usage: 540-ds-render');
+    }
+  });
+
+  it('prints the tag contract with --contract and the version with --version', () => {
+    const contract = run('--contract');
+    expect(contract.status).toBe(0);
+    expect(contract.stdout).toBe(readFileSync(path.join(root, 'scripts/render/CONTRATO.md'), 'utf8'));
+    const version = run('--version', '--pieces', pieces);
+    expect(version.status).toBe(0);
+    expect(version.stdout.trim()).toBe(JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8')).version);
+  });
+
+  it('prints the props of the tags named in any spelling, and exits 1 naming the unknown ones', () => {
+    const { tags } = JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8'));
+    const picked = run('--tags', 'GridItem', 'grid-item', 'rev-card', '--pieces', pieces);
+    expect(picked.status).toBe(0);
+    expect(JSON.parse(picked.stdout)).toEqual({ 'rev-grid-item': tags['rev-grid-item'], 'rev-card': tags['rev-card'] });
+    expect(JSON.parse(run('--tags', '--pieces', pieces).stdout)).toEqual(tags);
+    const unknown = run('--tags', 'Card', 'Nope', 'Nada', '--pieces', pieces);
+    expect(unknown.status).toBe(1);
+    expect(unknown.stderr).toMatch(/^unknown tags: Nope, Nada\. Known: /);
+  });
+
+  it('renders the talk next to it without .rev, or where -o says, and reports what it wrote', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'charla.rev.html');
+    writeFileSync(input, '<rev-slide id="a"><rev-text>Hola</rev-text></rev-slide>');
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(0);
+    expect(readFileSync(path.join(dir, 'charla.html'), 'utf8')).toContain('<html lang="es">');
+    expect(stderr).toMatch(/charla\.html: \d+ KB, .+, \d+ components, no JS/);
+    const out = path.join(dir, 'otra.html');
+    expect(run(input, '-o', out, '--lang', 'en', '--pieces', pieces).status).toBe(0);
+    expect(readFileSync(out, 'utf8')).toContain('<html lang="en">');
+  });
+
+  it('refuses to overwrite its input and exits 2', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'charla.html');
+    writeFileSync(input, STATIC_TALK);
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(2);
+    expect(stderr).toContain('the output would overwrite');
+    expect(readFileSync(input, 'utf8')).toBe(STATIC_TALK);
+  });
+
+  it('prints only the message of a rejected talk, writes nothing and exits 1', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'mala.rev.html');
+    writeFileSync(input, '<rev-metirc value="1"></rev-metirc>');
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(1);
+    expect(stderr).toContain('unknown tag <rev-metirc>');
+    expect(stderr).not.toMatch(/\n\s+at /);
+    expect(existsSync(path.join(dir, 'mala.html'))).toBe(false);
+  });
+
+  it('lets any other error escape uncaught, with its stack, when the talk cannot be read', () => {
+    const dir = tempDir();
+    const { status, stderr } = run(path.join(dir, 'no-existe.rev.html'), '--pieces', pieces);
+    expect(status).toBe(1);
+    expect(stderr).toContain('ENOENT');
+    expect(stderr).toMatch(/\n\s+at /);
+    expect(existsSync(path.join(dir, 'no-existe.html'))).toBe(false);
+  });
+
+  it('lets the error escape uncaught when --version or --tags cannot read the manifest', () => {
+    const dir = tempDir();
+    for (const option of ['--version', '--tags']) {
+      const { status, stderr } = run(option, '--pieces', dir);
+      expect(status, option).toBe(1);
+      expect(stderr, option).toContain('ENOENT');
+    }
   });
 });
