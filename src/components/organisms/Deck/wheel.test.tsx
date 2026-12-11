@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createWheelGesture } from './wheel';
+import { DECK_STEP_EVENT, createWheelGesture, wheelDelta } from './wheel';
 
 type Event = [delta: number, at: number];
 
@@ -156,5 +156,39 @@ describe('createWheelGesture', () => {
         [5, 32],
       ]),
     ).toEqual([]);
+  });
+});
+
+describe('wheelDelta', () => {
+  it('keeps pixels as they come (deltaMode 0)', () => {
+    expect(wheelDelta({ deltaY: -37, deltaMode: 0 }, 900)).toBe(-37);
+  });
+
+  it('counts a line as 16 px (deltaMode 1)', () => {
+    expect(wheelDelta({ deltaY: 3, deltaMode: 1 }, 900)).toBe(48);
+  });
+
+  it('counts a page as the page height (deltaMode 2)', () => {
+    expect(wheelDelta({ deltaY: -1, deltaMode: 2 }, 900)).toBe(-900);
+  });
+});
+
+describe('DECK_STEP_EVENT', () => {
+  it('is the ds540:deck-step event', () => {
+    expect(DECK_STEP_EVENT).toBe('ds540:deck-step');
+  });
+});
+
+describe('createWheelGesture direction', () => {
+  it('moves back for one notch up', () => {
+    expect(moves([[-100, 0]])).toEqual([-1]);
+  });
+
+  it('moves once the small events of one gesture add up to 40 px', () => {
+    expect(moves([[15, 0], [15, 16], [15, 32]])).toEqual([1]);
+  });
+
+  it('starts a new gesture after a pause of 200 ms, forgetting what the last one travelled', () => {
+    expect(moves([[30, 0], [30, 200]])).toEqual([]);
   });
 });
