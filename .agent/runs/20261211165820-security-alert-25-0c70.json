@@ -40,6 +40,10 @@
     {
       "at": "2026-12-11T17:00:30.386Z",
       "text": "Alert #25: current analysis no longer reports the fromJson throw; trying the false-positive report"
+    },
+    {
+      "at": "2026-12-11T17:00:41.039Z",
+      "text": "Alert #25: stale; fromJson's TagError is caught by its caller and no longer reported. No change."
     }
   ],
   "steps": [
@@ -183,5 +187,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:58:21.279Z",
-  "updatedAt": "2026-12-11T17:10:58.928Z"
+  "updatedAt": "2026-12-11T17:11:26.556Z"
 }
