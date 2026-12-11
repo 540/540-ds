@@ -3,6 +3,8 @@ import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 import { TagError, renderTalk } from '../scripts/render/index.mjs';
+// @ts-expect-error -- parse.mjs ships no type declarations; the tests read its output as plain objects
+import { TagError as ParseTagError, decode, parse, tidy } from '../scripts/render/parse.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pieces = path.join(root, 'pieces');
@@ -324,5 +326,77 @@ ${tags}
     const files = new Set([manifest.base.css, ...Object.values(manifest.components as Record<string, { css: string[] }>).flatMap((c) => c.css)]);
     for (const file of files) expect(existsSync(path.join(runtime, file.replace(/\.css$/, '.js'))), file).toBe(true);
     expect(readFileSync(path.join(runtime, 'css/base.js'), 'utf8')).toContain('url(data:font/woff2;base64,');
+  });
+});
+
+describe('parse', () => {
+  const fails = (source: string) => {
+    try {
+      parse(source, 'doc');
+    } catch (error) {
+      expect(error).toBeInstanceOf(ParseTagError);
+      return (error as Error).message;
+    }
+    throw new Error(`parse accepted ${JSON.stringify(source)}`);
+  };
+
+  it('reads elements and text into a tree, lower-casing tag names and keeping attribute names', () => {
+    const nodes = parse('<rev-Card Title="Hola &amp; adiós" open data-x=\'1\' n=2>texto<br>fin</rev-card>', 'doc');
+    expect(nodes).toEqual([
+      {
+        type: 'element',
+        name: 'rev-card',
+        at: 'doc 1:1',
+        attrs: [
+          { name: 'Title', value: 'Hola & adiós', at: 'doc 1:11' },
+          { name: 'open', value: null, at: 'doc 1:36' },
+          { name: 'data-x', value: '1', at: 'doc 1:41' },
+          { name: 'n', value: '2', at: 'doc 1:52' },
+        ],
+        children: [
+          { type: 'text', value: 'texto' },
+          { type: 'element', name: 'br', at: 'doc 1:61', attrs: [], children: [] },
+          { type: 'text', value: 'fin' },
+        ],
+      },
+    ]);
+  });
+
+  it('skips comments and treats a self-closing tag as closed', () => {
+    expect(parse('<!-- nota -->\n<rev-a/><rev-b />', 'doc')).toEqual([
+      { type: 'text', value: '\n' },
+      { type: 'element', name: 'rev-a', at: 'doc 2:1', attrs: [], children: [] },
+      { type: 'element', name: 'rev-b', at: 'doc 2:9', attrs: [], children: [] },
+    ]);
+  });
+
+  it('rejects a malformed document with a TagError that says where', () => {
+    expect(fails('<rev-a')).toBe('doc 1:1: <rev-a> never ends');
+    expect(fails('<rev-a title="x"')).toBe('doc 1:1: <rev-a> never ends');
+    expect(fails('<!-- nota')).toBe('doc 1:1: comment never closed');
+    expect(fails('<rev-a></ rev-a>')).toBe('doc 1:8: malformed closing tag');
+    expect(fails('<rev-a></rev-b>')).toBe('doc 1:8: </rev-b> closes <rev-a>, opened at doc 1:1');
+    expect(fails('<!doctype html>')).toBe('doc 1:1: a tag document is a fragment; the renderer writes the page shell');
+    expect(fails('<rev-a x="1"y="2">')).toBe('doc 1:13: attributes of <rev-a> need spaces between them');
+    expect(fails('<rev-a =1>')).toBe('doc 1:8: malformed attribute in <rev-a>');
+    expect(fails('<rev-a x=1 x=2></rev-a>')).toBe('doc 1:12: <rev-a> repeats the attribute x');
+    expect(fails('<rev-a><rev-b></rev-b>')).toBe('doc 1:1: <rev-a> is never closed');
+    expect(fails('a &nope; b')).toBe('doc 1:1: unknown entity &nope;');
+  });
+
+  it('decodes named, decimal and hexadecimal character references', () => {
+    expect(decode('&laquo;&#65;&#x42;&#X43;&raquo;', 'here')).toBe('«ABC»');
+    expect(() => decode('&zz;', 'here')).toThrow(new ParseTagError('here: unknown entity &zz;'));
+  });
+
+  it('collapses whitespace like HTML and keeps a space only between inline nodes', () => {
+    const [root] = parse('<rev-slide>  <strong>a</strong>  <em>b</em>\n  <rev-text>c</rev-text>  hola   mundo  </rev-slide>', 'doc') as { children: unknown[] }[];
+    expect(tidy(root.children as never).map((n: { type: string; name?: string; value?: string }) => n.type === 'text' ? n.value : n.name)).toEqual([
+      'strong',
+      ' ',
+      'em',
+      'rev-text',
+      ' hola mundo',
+    ]);
   });
 });
