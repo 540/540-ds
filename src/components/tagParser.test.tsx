@@ -52,6 +52,32 @@ describe('tag document parser', () => {
     }
   });
 
+  it('rejects malformed documents only with a TagError naming the origin and line:column', () => {
+    expect(parse('<p>a</p>', 'talk.rev')).toEqual([
+      { type: 'element', name: 'p', attrs: [], children: [{ type: 'text', value: 'a' }], at: 'talk.rev 1:1' },
+    ]);
+    const cases: [string, string][] = [
+      ['<!-- open', 'talk.rev 1:1: comment never closed'],
+      ['<p>\n</ >', 'talk.rev 2:1: malformed closing tag'],
+      ['<p></q>', 'talk.rev 1:4: </q> closes <p>, opened at talk.rev 1:1'],
+      ['<p>', 'talk.rev 1:1: <p> is never closed'],
+      ['<p a="1"', 'talk.rev 1:1: <p> never ends'],
+      ['<p a="1"b="2"></p>', 'talk.rev 1:9: attributes of <p> need spaces between them'],
+      ['<p a="1" a="2"></p>', 'talk.rev 1:10: <p> repeats the attribute a'],
+      ['<!doctype html>', 'talk.rev 1:1: a tag document is a fragment; the renderer writes the page shell'],
+    ];
+    for (const [source, message] of cases) {
+      let thrown: unknown;
+      try {
+        parse(source, 'talk.rev');
+      } catch (error) {
+        thrown = error;
+      }
+      expect(thrown, source).toBeInstanceOf(TagError);
+      expect((thrown as Error).message, source).toBe(message);
+    }
+  });
+
   it('tidy collapses whitespace, trims the ends and drops spaces between block tags', () => {
     const text = (value: string) => ({ type: 'text', value });
     const el = (name: string) => ({ type: 'element', name, attrs: [], children: [], at: '1:1' });

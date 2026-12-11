@@ -21,6 +21,8 @@ predictable: spec
 - `tidy`(`nodes`) — requires the value of `at`(`out`, -1) is not null [violated]
 - `isInline`(`node`) — internal, no requirement inferred
 
+An `[informal]` one is one the analysis could not find the check for.
+
 `decode` — Declares 1 operation: `lambda`(`whole`, `ref`).
 
 ### Notation
@@ -29,12 +31,24 @@ A requirement is a condition an operation needs in order not to fail in the way 
 
 `implemented` — the operation exists in the code; every machine-written row carries it.
 
-Tags: `[implemented, violated]` — the analysis found a case where the condition fails.
+Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.
+`[implemented, informal]` — the analysis could not find where this is checked. This does not mean something is wrong.
+`[implemented, read-from-code]` — no mechanical check applies to this row: it states what the code does, read from the code, and the prover is not asked about it. Where the analysis has something to say about the same condition, it says it in its own row below.
+`[implemented, held]` — our generated inputs reached this and nothing broke. That is evidence under those inputs, not a proof.
+`[implemented, unexercised]` — execution never reached this, so nothing is known about it: either our generated inputs did not reach it, or they could not be run.
+`[unlocated]` — this row names a declaration the run could not locate in your source, so nothing was checked about it. The requirement is recorded; what is missing is the code it is about.
+`[implemented, violated]` — the analysis found a case where the condition fails.
+`[implemented, agent-verified]` — an agent reviewed its own fix and believes it holds; weaker than a proof, counted separately.
 `[implemented, stated-failure]` — the operation is stated to fail with a named error — a behaviour it has, and one this analysis did not settle as prevented.
-`[violated]` on the card above and `[implemented, violated]` on a row below are one state;
-likewise for the other one.
+`[informal]` on the card above and `[implemented, informal]` on a row below are one state;
+likewise for the other 8.
 
 On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.
+
+### Requirements
+
+#### REQ-0001
+`parse` rejects a malformed tag document — an unclosed comment, a malformed closing tag such as `</ >`, a closing tag that does not match the open element, an element never closed or never ended, attributes without spaces between them, a repeated attribute, or a doctype — by throwing a `TagError` whose message names the origin and the line:column of the problem.
 
 ### Analysis
 
@@ -164,7 +178,5 @@ i < source.length || stack.length <= 1
 <!-- predictable:subject=parse.tidy -->
 
 <!-- predictable:vc=il1.null-dereference -->
-
-- **Code locations:** [scripts/render/parse.mjs:89-105](../../../scripts/render/parse.mjs#L89-L105)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0033.md -->
