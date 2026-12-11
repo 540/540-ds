@@ -7,20 +7,15 @@
     "author": "",
     "url": "https://github.com/540/540-ds/security/code-scanning/13",
     "ref": "main",
+    "defaultBranch": "main",
     "sha": null,
-    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime.",
-    "defaultBranch": "main"
+    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime."
   },
   "state": "running",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. GitHub raised a security alert on this repository (code scanning, a vulnerable dependency or a leaked secret); the event says which. Fix it on a branch and propose it with `predictable agent propose`, saying why before what. A leaked secret cannot be fixed in code: open an issue with `predictable agent issue` saying which secret must be rotated, never its value. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -37,13 +32,187 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-11T17:01:07.344Z",
+      "text": "Triaging code-scanning #13 (fromAttr throw in render/core)"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
   "summary": null,
   "runUrl": null,
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2026-12-11T16:59:35.796Z",
-  "updatedAt": "2026-12-11T16:59:35.796Z"
+  "updatedAt": "2026-12-11T17:12:15.199Z",
+  "steps": [
+    {
+      "at": "2026-12-11T17:01:04.199Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; (…/predictable-plugin/bin/predictable …",
+      "tool": "toolu_01TKzNHm3E3xrfYShUpEwM99",
+      "description": "Start background sync and read code scanning alert 13"
+    },
+    {
+      "at": "2026-12-11T17:01:07.344Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_013AB6U2W5LHgT7fJt2yJww1",
+      "description": "Notify and read fromAttr/fromJson and their callers"
+    },
+    {
+      "at": "2026-12-11T17:01:10.481Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 225,262p scripts/render/core.mj…",
+      "tool": "toolu_01GKa42jxby4N2McXwcDG1SU",
+      "description": "Check whether the caller catches TagError and find render specs"
+    },
+    {
+      "at": "2026-12-11T17:01:14.437Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 340,380p scripts/render/core.mj…",
+      "tool": "toolu_01BV4DfkVNTU4Ugpz8MnXVuS",
+      "description": "Read the rest of fromJson and its helpers, and the core spec"
+    },
+    {
+      "at": "2026-12-11T17:01:17.561Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rn \"required\" scripts/render/*.m…",
+      "tool": "toolu_01LZSkdFFEEeDypjNBQahW4E",
+      "description": "Find where object prop types and their required list are built"
+    },
+    {
+      "at": "2026-12-11T17:01:20.700Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01J982mFNWWPdafbeumv7yMq",
+      "description": "Notify progress and check how object types get their required list"
+    },
+    {
+      "at": "2026-12-11T17:01:23.822Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; ls .predictable-code/main/spe…",
+      "tool": "toolu_01DocqC5UfzsBdjw6mCuTBKv",
+      "description": "Locate the finding's record and descriptor in the state directory"
+    },
+    {
+      "at": "2026-12-11T17:01:23.822Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; find .predictable-code -path \"*defects…",
+      "tool": "toolu_01VGcjgoeDBGDMNRRkhJ4FzM",
+      "description": "Search the state directory for the defect record"
+    },
+    {
+      "at": "2026-12-11T17:01:26.940Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_01Gt3NcC4wiWq32JA1pGPiiq",
+      "description": "Extract the fromAttr finding from the sync output",
+      "failed": true
+    },
+    {
+      "at": "2026-12-11T17:01:30.070Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"fromAttr\" tmp/sync.json",
+      "tool": "toolu_01VSYaz258fWugadcshSf28W",
+      "description": "Grep the sync output for the fromAttr finding descriptor"
+    },
+    {
+      "at": "2026-12-11T17:01:33.465Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01HDDRDWRhBRJ7EJv9KGH3nj",
+      "description": "Notify, read the finding records, and check report's options"
+    },
+    {
+      "at": "2026-12-11T17:01:33.465Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '[^{]*fromAttr[^}]*' .predicta…",
+      "tool": "toolu_018ZLzPJ2YXRw9wMZbGUY4RA",
+      "description": "Find the defect class and key of the fromAttr finding"
+    },
+    {
+      "at": "2026-12-11T17:01:36.978Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"fromAttr\" .predictable-code …",
+      "tool": "toolu_01Md7mdxPVMpB7GNDX6NixkQ",
+      "description": "Search all defect records for the fromAttr finding"
+    },
+    {
+      "at": "2026-12-11T17:01:40.130Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -c \"\" tmp/sync.json; grep -n \"unc…",
+      "tool": "toolu_01LacXDS2oK543RTsr6YbDVs",
+      "description": "List defect classes reported by the sync and any for core.mjs"
+    },
+    {
+      "at": "2026-12-11T17:01:40.130Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 1084,1125p tmp/sync.json; sed -…",
+      "tool": "toolu_01MMpPcDhn7GNZ8CAeE63yLF",
+      "description": "Read the current core.mjs findings"
+    },
+    {
+      "at": "2026-12-11T17:01:50.975Z",
+      "verb": "Ran",
+      "detail": "date -u; …/predictable-runtime-installed/bin/predictable agent …",
+      "tool": "toolu_01Fz2vfcVHRT153qe4fUogd8",
+      "description": "Write an anonymised minimal reproduction and run its test"
+    },
+    {
+      "at": "2026-12-11T17:01:54.995Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01P2xiRewzPwiJjdm2Uhuyd1",
+      "description": "Report the finding to Predictable as a false positive with the repro"
+    },
+    {
+      "at": "2026-12-11T17:01:58.127Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rh \"fromAttr\" .predictable-code/…",
+      "tool": "toolu_01Qdyt5aZAkm4WviisqHEUb8",
+      "description": "Find the finding's fqn|tag descriptor in history or the alert data"
+    },
+    {
+      "at": "2026-12-11T17:02:01.256Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; head -c 600 .predictable-code/main/.hi…",
+      "tool": "toolu_015FYhuKjirCyXYbWDqbHqKq",
+      "description": "Inspect the key format used in the defect history"
+    },
+    {
+      "at": "2026-12-11T17:02:05.263Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls -la .predictable-code/main/.history…",
+      "tool": "toolu_01Qk8BpMsVcjKgGqJszqY7G6",
+      "description": "Inspect the history files' structure"
+    },
+    {
+      "at": "2026-12-11T17:02:08.407Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_018CyMFbX7m7SKB8EDUwVdBc",
+      "description": "Retry the false-positive report with a fqn|tag descriptor"
+    },
+    {
+      "at": "2026-12-11T17:02:12.620Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_016hejDwCRhViy6RUGJr5P1h",
+      "description": "List Predictable subcommands to find a findings listing"
+    },
+    {
+      "at": "2026-12-11T17:02:22.020Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short",
+      "tool": "toolu_01D5YH1vPAssFQdYX9X5NBnp",
+      "description": "Confirm the tree is clean, notify, and write the reply"
+    }
+  ]
 }
