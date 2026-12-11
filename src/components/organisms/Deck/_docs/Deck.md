@@ -35,7 +35,7 @@ El teclado no actúa mientras se escribe en un campo ni con un diálogo abierto.
 
 ## La barra
 
-Fija en la portada. Al navegar (scroll o teclado) se esconde; solo vuelve al pasar el ratón por la zona superior (120 px) y, al salir de ahí, se esconde al segundo. No se esconde con el menú abierto, ni con el foco o el ratón encima de ella.
+Fija en la portada. Al navegar (scroll o teclado) se esconde; solo vuelve al pasar el ratón por la zona superior (120 px) o al entrar en ella con Tab, y se esconde al segundo de salir el ratón o el foco. Tab no la esconde. No se esconde con el menú abierto, ni con el foco o el ratón encima de ella; con el foco de teclado dentro, tampoco al navegar.
 
 ## El índice
 

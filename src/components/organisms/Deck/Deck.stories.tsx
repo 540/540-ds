@@ -166,3 +166,36 @@ export const TemaGuardado: Story = {
     });
   },
 };
+
+export const BarraConTeclado: Story = {
+  name: 'Barra con teclado',
+  tags: ['dev', '!autodocs'],
+  render: () => <DemoDeck />,
+  play: async ({ canvasElement, step }) => {
+    const bar = canvasElement.querySelector<HTMLElement>('[data-deck] > div:has(nav)');
+    const hidden = () => bar?.hasAttribute('data-hidden');
+    const focusInBar = () => Boolean(bar?.contains(document.activeElement));
+    if (bar) bar.style.pointerEvents = 'none';
+    await step('las flechas ocultan la barra al navegar', async () => {
+      await waitFor(() => expect(canvasElement.querySelector(`[aria-label="${DECK_DEFAULTS.indexLabel}"]`)).not.toBeNull());
+      await expect(hidden()).toBe(false);
+      await userEvent.keyboard('{ArrowDown}');
+      await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000 });
+    });
+    await step('Tab entra en la barra y la muestra', async () => {
+      await userEvent.tab();
+      await expect(focusInBar()).toBe(true);
+      await waitFor(() => expect(hidden()).toBe(false));
+    });
+    await step('sigue visible mientras el foco está dentro', async () => {
+      await userEvent.tab();
+      await expect(focusInBar()).toBe(true);
+      await new Promise((r) => setTimeout(r, 1500));
+      await expect(hidden()).toBe(false);
+    });
+    await step('al salir el foco, se oculta de nuevo', async () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000 });
+    });
+  },
+};

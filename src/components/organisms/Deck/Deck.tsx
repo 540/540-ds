@@ -68,7 +68,8 @@ export function Deck({
   };
 
   // The bar: fixed on the cover. While navigating it hides; it only comes back when the pointer
-  // reaches the top edge (120 px) and hides again 1 s after leaving, unless busy (menu, focus, hover).
+  // reaches the top edge (120 px) or the keyboard focus enters it, and hides again 1 s after
+  // either leaves, unless busy (menu, focus, hover).
   const wakeAt = useRef(0);
   const pointerTop = useRef(false);
   const atCover = useCallback(() => window.scrollY < window.innerHeight * 0.6, []);
@@ -87,8 +88,15 @@ export function Deck({
       raf = requestAnimationFrame(watch);
     };
     raf = requestAnimationFrame(watch);
-    const hide = () => {
-      if (!atCover() && !pointerTop.current) setBarHidden(true);
+    const keyboardFocusInBar = () => Boolean(barRef.current?.querySelector(':focus-visible'));
+    const hide = (e: Event) => {
+      if (e instanceof KeyboardEvent && (e.key === 'Tab' || e.key === 'Shift')) return;
+      if (!atCover() && !pointerTop.current && !keyboardFocusInBar()) setBarHidden(true);
+    };
+    const onFocusIn = () => {
+      if (!keyboardFocusInBar()) return;
+      wakeAt.current = performance.now();
+      setBarHidden(false);
     };
     const onMove = (e: PointerEvent) => {
       pointerTop.current = e.clientY < 120;
@@ -104,7 +112,10 @@ export function Deck({
     window.addEventListener('scroll', hide, { passive: true });
     document.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
+    const bar = barRef.current;
+    bar?.addEventListener('focusin', onFocusIn);
     return () => {
+      bar?.removeEventListener('focusin', onFocusIn);
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', hide, true);
       window.removeEventListener('scroll', hide);
