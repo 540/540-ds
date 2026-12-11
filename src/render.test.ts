@@ -249,6 +249,11 @@ describe('renderTalk', () => {
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
   });
 
+  it('rejects a call without the pieces folder before reading anything', async () => {
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.not.toBeInstanceOf(TagError);
+  });
+
   it('embeds photos of the image library and warns when one repeats', async () => {
     const photo = (alt: string) => `<rev-image src="biblioteca:carretera-costa-atardecer" alt="${alt}"></rev-image>`;
     const { html, warnings } = await render(`${photo('Carretera de costa')}${photo('Otra vez')}`);
