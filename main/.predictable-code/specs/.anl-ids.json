@@ -147,5 +147,8 @@
   {"key": "src/runtime/server.ts|server.renderIsland|il1.domain-guard",
    "id": "ANL-0058"},
   {"key": "src/runtime/server.ts|server.renderToString|il1.null-dereference",
-   "id": "ANL-0059"}],
- "next": 60}
+   "id": "ANL-0059"},
+  {"key":
+   "src/components/organisms/Deck/wheel.ts|wheel.ownsWheel|il1.null-dereference",
+   "id": "ANL-0060"}],
+ "next": 61}
