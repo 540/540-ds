@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { createWheelGesture } from './wheel';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createWheelGesture, ownsWheel } from './wheel';
 
 type Event = [delta: number, at: number];
 
@@ -156,5 +156,54 @@ describe('createWheelGesture', () => {
         [5, 32],
       ]),
     ).toEqual([]);
+  });
+});
+
+describe('ownsWheel', () => {
+  type Box = { tagName?: string; overflowX?: string; overflowY?: string; scrollTop?: number; scrollHeight?: number; clientHeight?: number; contentEditable?: boolean };
+  const doc = { body: { nodeType: 1 } as { nodeType: number; ownerDocument?: unknown } };
+  const body = doc.body;
+  body.ownerDocument = doc;
+
+  /** An element inside the body, as ownsWheel reads it. */
+  function element({ tagName = 'DIV', scrollTop = 0, scrollHeight = 100, clientHeight = 100, contentEditable = false, ...style }: Box) {
+    const el = { nodeType: 1, tagName, isContentEditable: contentEditable, scrollTop, scrollHeight, clientHeight, scrollWidth: 800, clientWidth: 200, parentElement: body, ownerDocument: doc, style: { overflowX: 'visible', overflowY: 'visible', ...style } };
+    return el as unknown as HTMLElement;
+  }
+
+  beforeEach(() => vi.stubGlobal('getComputedStyle', (el: { style: CSSStyleDeclaration }) => el.style));
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('leaves a vertical gesture over a box that only scrolls sideways (a Carousel) to the talk', () => {
+    const track = element({ overflowX: 'auto' });
+    expect(ownsWheel(track, 100)).toBe(false);
+    expect(ownsWheel(track, -100)).toBe(false);
+  });
+
+  it('gives the gesture to a vertical box while it can still scroll that way', () => {
+    expect(ownsWheel(element({ overflowY: 'auto', scrollTop: 0, scrollHeight: 400 }), 100)).toBe(true);
+    expect(ownsWheel(element({ overflowY: 'scroll', scrollTop: 150, scrollHeight: 400 }), -100)).toBe(true);
+    expect(ownsWheel(element({ overflowY: 'auto', scrollTop: 150, scrollHeight: 400 }), 100)).toBe(true);
+  });
+
+  it('gives the gesture back to the talk when the box is at that end', () => {
+    expect(ownsWheel(element({ overflowY: 'auto', scrollTop: 0, scrollHeight: 400 }), -100)).toBe(false);
+    expect(ownsWheel(element({ overflowY: 'auto', scrollTop: 300, scrollHeight: 400 }), 100)).toBe(false);
+  });
+
+  it('ignores a box that declares a scroll but does not overflow', () => {
+    expect(ownsWheel(element({ overflowY: 'auto' }), 100)).toBe(false);
+  });
+
+  it('looks up the tree for the box that scrolls', () => {
+    const child = element({});
+    (child as unknown as { parentElement: unknown }).parentElement = element({ overflowY: 'auto', scrollTop: 0, scrollHeight: 400 });
+    expect(ownsWheel(child, 100)).toBe(true);
+    expect(ownsWheel(child, -100)).toBe(false);
+  });
+
+  it('keeps giving the wheel to fields, contenteditable and dialogs', () => {
+    for (const tagName of ['INPUT', 'TEXTAREA', 'SELECT', 'DIALOG']) expect(ownsWheel(element({ tagName }), 100)).toBe(true);
+    expect(ownsWheel(element({ contentEditable: true }), -100)).toBe(true);
   });
 });

@@ -213,7 +213,7 @@ export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footer
   }, [next, prev, goTo, stops.length]);
 
   // Wheel: one gesture, one arrow. Not with Ctrl (zoom) or Shift, not sideways, not with a dialog
-  // open, not over something that scrolls on its own. A Steps block on screen cancels the step event.
+  // open, not over a box that can still scroll that way. A Steps block on screen cancels the step event.
   useEffect(() => {
     if (wheel !== 'stops') return;
     const gesture = createWheelGesture();
@@ -221,7 +221,7 @@ export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footer
       if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (document.querySelector('dialog[open]')) return;
-      if (ownsWheel(e.target)) return;
+      if (ownsWheel(e.target, e.deltaY)) return;
       e.preventDefault();
       const direction = gesture(wheelDelta(e, window.innerHeight), performance.now());
       if (!direction) return;

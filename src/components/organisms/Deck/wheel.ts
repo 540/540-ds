@@ -102,15 +102,16 @@ const scrolls = (overflow: string) => overflow === 'auto' || overflow === 'scrol
 
 /**
  * Whether the wheel belongs to what is under the pointer and not to the talk: a field, a dialog,
- * or a box with its own scroll (a Carousel, a code block, a Sheet that overflows).
+ * or a box that can still scroll vertically in the gesture's direction (a code block, a Sheet that
+ * overflows). A box that only scrolls sideways (a Carousel) or that is already at that end does not
+ * take a vertical gesture: the browser would chain it to the page as free scroll.
  */
-export function ownsWheel(target: EventTarget | null): boolean {
+export function ownsWheel(target: EventTarget | null, deltaY: number): boolean {
   let el = target && (target as Node).nodeType === 1 ? (target as HTMLElement) : null;
   for (; el && el !== el.ownerDocument.body; el = el.parentElement) {
     if (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT|DIALOG)$/.test(el.tagName)) return true;
-    const style = getComputedStyle(el);
-    if (scrolls(style.overflowY) && el.scrollHeight > el.clientHeight + 1) return true;
-    if (scrolls(style.overflowX) && el.scrollWidth > el.clientWidth + 1) return true;
+    if (!scrolls(getComputedStyle(el).overflowY) || el.scrollHeight <= el.clientHeight + 1) continue;
+    if (deltaY < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
   }
   return false;
 }

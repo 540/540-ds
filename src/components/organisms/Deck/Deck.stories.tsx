@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { Text } from '../../atoms/Text';
 import { Card } from '../../molecules/Card';
+import { Carousel } from '../../molecules/Carousel';
+import { CaseItem } from '../../molecules/CaseItem';
+import canon from '../../../assets/samples/paisaje-canon-oscuro.webp';
 import { SectionHeader } from '../../molecules/SectionHeader';
 import { Slide } from '../Slide';
 import { Deck } from './Deck';
@@ -29,7 +32,7 @@ const Stack = ({ children, gap = 'var(--space-xl)' }: { children: React.ReactNod
   <div style={{ display: 'grid', gap, justifyItems: 'center' }}>{children}</div>
 );
 
-function DemoDeck(props: Partial<React.ComponentProps<typeof Deck>>) {
+function DemoDeck({ extra, ...props }: Partial<React.ComponentProps<typeof Deck>> & { extra?: React.ReactNode }) {
   return (
     <Deck items={ITEMS} footer={FOOTER} storageKey="" {...props}>
       <Slide id="portada">
@@ -42,6 +45,7 @@ function DemoDeck(props: Partial<React.ComponentProps<typeof Deck>>) {
           </Text>
         </Stack>
       </Slide>
+      {extra}
       <Slide id="contexto">
         <SectionHeader title="Título de la primera parada" description="Una entradilla corta que la presenta." align="center" />
       </Slide>
@@ -170,15 +174,15 @@ export const RuedaPorParadas: Story = {
     docs: {
       description: {
         story:
-          'Con `wheel="stops"` (el valor por defecto), un gesto de rueda o de trackpad hace lo mismo que una flecha: hacia abajo pasa a la siguiente parada, centrada, y hacia arriba vuelve a la anterior. Un giro rápido o la inercia del trackpad cuentan como un solo gesto. Ctrl + rueda sigue haciendo zoom y la rueda sobre algo con scroll propio (un Carousel, un bloque de código) lo mueve a él y no a la charla.',
+          'Con `wheel="stops"` (el valor por defecto), un gesto de rueda o de trackpad hace lo mismo que una flecha: hacia abajo pasa a la siguiente parada, centrada, y hacia arriba vuelve a la anterior. Un giro rápido o la inercia del trackpad cuentan como un solo gesto. Ctrl + rueda sigue haciendo zoom y la rueda sobre una caja con scroll vertical propio (un bloque de código) la mueve a ella y no a la charla mientras le queda recorrido.',
       },
     },
   },
   render: () => <DemoDeck wheel="stops" />,
   play: async ({ canvasElement, step }) => {
     const main = canvasElement.querySelector<HTMLElement>('main')!;
-    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
     window.scrollTo({ top: 0, behavior: 'auto' });
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
 
     await step('un gesto hacia abajo lleva a la siguiente parada', async () => {
       const e = wheelOn(main, 100);
@@ -212,10 +216,10 @@ export const RuedaPorParadas: Story = {
       await expect(currentStop(canvasElement)).toBe(1);
     });
 
-    await step('la rueda sobre algo con scroll propio no mueve la charla', async () => {
+    await step('la rueda sobre una caja con scroll vertical propio la mueve a ella y no a la charla', async () => {
       const box = document.createElement('div');
-      box.style.cssText = 'overflow-x: auto; width: 200px;';
-      box.innerHTML = '<div style="width: 800px; height: 40px"></div>';
+      box.style.cssText = 'overflow-y: auto; height: 40px;';
+      box.innerHTML = '<div style="height: 400px"></div>';
       main.querySelector('section')!.append(box);
       try {
         await expect(wheelOn(box.firstElementChild!, 100).defaultPrevented).toBe(false);
@@ -275,6 +279,75 @@ export const RuedaPorParadas: Story = {
   },
 };
 
+export const RuedaSobreScrollPropio: Story = {
+  name: 'Rueda sobre scroll propio',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Con `wheel="stops"`, la rueda vertical sobre un `Carousel` navega la charla igual que fuera de él: el carrusel solo se desplaza de lado, con sus puntos o con el gesto de lado del trackpad. Sobre una caja con scroll vertical propio, la rueda la mueve a ella mientras le queda recorrido; al llegar al tope, el siguiente gesto pasa de parada en vez de hacer scroll libre.',
+      },
+    },
+  },
+  render: () => (
+    <DemoDeck
+      wheel="stops"
+      extra={
+        <Slide id="carrusel">
+          <Carousel
+            label="Carrusel de ejemplo"
+            header={<SectionHeader title="Casos en un carrusel" />}
+            itemWidth="60%"
+            items={['Primer', 'Segundo', 'Tercer', 'Cuarto'].map((t, i) => (
+              <CaseItem key={t} src={canon} title={`${t} caso`} description="Una frase que cuenta de qué iba el caso." href={`#caso-${i + 1}`} />
+            ))}
+          />
+        </Slide>
+      }
+    />
+  ),
+  play: async ({ canvasElement, step }) => {
+    const main = canvasElement.querySelector<HTMLElement>('main')!;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
+    wheelOn(main, 100);
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(1), { timeout: 3000 });
+    const track = canvasElement.querySelector('#carrusel [aria-roledescription="diapositiva"]')!.parentElement!;
+
+    await step('el gesto de lado sobre el carrusel no navega la charla', async () => {
+      await pause(NEXT_GESTURE);
+      await expect(wheelOn(track, 10, { deltaX: 100 }).defaultPrevented).toBe(false);
+      await pause(NEXT_GESTURE);
+      await expect(currentStop(canvasElement)).toBe(1);
+    });
+
+    await step('la rueda vertical sobre el carrusel pasa a la siguiente parada', async () => {
+      await expect(wheelOn(track, 100).defaultPrevented).toBe(true);
+      await waitFor(() => expect(currentStop(canvasElement)).toBe(2), { timeout: 3000 });
+    });
+
+    await step('en el tope de una caja con scroll propio, la rueda navega la charla', async () => {
+      const box = document.createElement('div');
+      box.style.cssText = 'overflow-y: auto; height: 40px;';
+      box.innerHTML = '<div style="height: 400px"></div>';
+      canvasElement.querySelector('#contexto')!.append(box);
+      try {
+        await pause(NEXT_GESTURE);
+        await expect(wheelOn(box.firstElementChild!, -100).defaultPrevented).toBe(true);
+        await waitFor(() => expect(currentStop(canvasElement)).toBe(1), { timeout: 3000 });
+        await pause(NEXT_GESTURE);
+        box.scrollTop = box.scrollHeight;
+        await expect(wheelOn(box.firstElementChild!, -100).defaultPrevented).toBe(false);
+        await expect(wheelOn(box.firstElementChild!, 100).defaultPrevented).toBe(true);
+        await waitFor(() => expect(currentStop(canvasElement)).toBe(2), { timeout: 3000 });
+        await pause(NEXT_GESTURE);
+      } finally {
+        box.remove();
+      }
+    });
+  },
+};
+
 export const RuedaLibre: Story = {
   name: 'Rueda libre',
   parameters: {
@@ -287,8 +360,8 @@ export const RuedaLibre: Story = {
   render: () => <DemoDeck wheel="free" />,
   play: async ({ canvasElement, step }) => {
     const main = canvasElement.querySelector<HTMLElement>('main')!;
-    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
     window.scrollTo({ top: 0, behavior: 'auto' });
+    await waitFor(() => expect(currentStop(canvasElement)).toBe(0));
 
     await step('la rueda no salta de parada', async () => {
       await expect(wheelOn(main, 100).defaultPrevented).toBe(false);

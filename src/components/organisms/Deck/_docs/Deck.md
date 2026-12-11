@@ -43,7 +43,7 @@ El teclado no actúa mientras se escribe en un campo ni con un diálogo abierto.
 | `free` | Scroll libre, como una página. La charla y los `Steps` solo se mueven con el teclado |
 
 - **Un gesto, un paso.** Los eventos seguidos (menos de 200 ms entre uno y otro) son el mismo gesto y cuentan una vez en cuanto recorren 40 px. Un giro rápido o la inercia del trackpad no saltan varias paradas. Tras un paso, el siguiente gesto espera medio segundo, lo que dura el desplazamiento.
-- **Cuándo no navega:** con Ctrl (zoom) o Mayús, si el gesto es más de lado que vertical, con un diálogo abierto, o sobre algo con scroll propio que puede moverse (un `Carousel`, un bloque de código, un campo): ahí la rueda es suya.
+- **Cuándo no navega:** con Ctrl (zoom) o Mayús, si el gesto es más de lado que vertical, con un diálogo abierto, sobre un campo, o sobre una caja con scroll vertical propio (un bloque de código, un `Sheet` que desborda) mientras le queda recorrido en ese sentido: ahí la rueda es suya. Al llegar al tope de la caja, el siguiente gesto vuelve a navegar la charla. Un `Carousel` solo se desplaza de lado: la rueda vertical sobre él navega la charla, y el gesto de lado del trackpad lo mueve a él.
 - Con `prefers-reduced-motion` el salto es instantáneo, como con el teclado.
 - `Steps` no tiene opción propia: hace lo que diga su Deck. El Deck avisa de cada gesto con un evento en el documento y el `Steps` a la vista lo coge si le quedan pasos; así funciona igual en React y en el HTML con islas.
 
