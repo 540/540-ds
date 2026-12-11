@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:58:00.742Z",
       "text": "Alert #58: parser's deliberate TagError on malformed attribute; checking whether it is a false positive"
+    },
+    {
+      "at": "2026-12-11T17:00:05.775Z",
+      "text": "Alert #58: parse.mjs:67 TagError is intentional and caught by every caller; current analysis no longer reports it (now informal ANL-0029). No change."
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:34.520Z",
-  "updatedAt": "2026-12-11T17:05:02.757Z",
   "steps": [
     {
       "at": "2026-12-11T16:57:47.052Z",
@@ -91,9 +82,9 @@
       "at": "2026-12-11T16:59:03.680Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -I -c \"",
+      "failed": true,
       "tool": "toolu_01UbptLuogwPJXa3p1NWuBCY",
-      "description": "Find the sync's finding for the render parser",
-      "failed": true
+      "description": "Find the sync's finding for the render parser"
     },
     {
       "at": "2026-12-11T16:59:06.823Z",
@@ -106,9 +97,9 @@
       "at": "2026-12-11T16:59:06.823Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; grep -n 'render.parse\\",
+      "failed": true,
       "tool": "toolu_01K38g482XqjVKiZnYsEjUf9",
-      "description": "Search sync output and defect store for the parser",
-      "failed": true
+      "description": "Search sync output and defect store for the parser"
     },
     {
       "at": "2026-12-11T16:59:10.748Z",
@@ -222,5 +213,18 @@
       "tool": "toolu_016PS95HGjf3Ko9QjAqkrhkx",
       "description": "Notify the outcome and write the session reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:34.520Z",
+  "updatedAt": "2026-12-11T17:10:24.248Z"
 }
