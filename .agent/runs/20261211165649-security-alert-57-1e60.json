@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:50.137Z",
-  "updatedAt": "2026-12-11T17:05:27.147Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:17.907Z",
+      "text": "Alert #57: parse() throw at parse.mjs:65 is its intended TagError for unspaced attributes; documenting it in SPEC-026 with a test"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:58.812Z",
@@ -79,9 +71,9 @@
       "at": "2026-12-11T16:58:14.775Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; grep -n \"describe\\",
+      "failed": true,
       "tool": "toolu_011ttSjgSJ44SUXDrkj3H5oW",
-      "description": "Look at existing render tests for parse error coverage",
-      "failed": true
+      "description": "Look at existing render tests for parse error coverage"
     },
     {
       "at": "2026-12-11T16:58:17.907Z",
@@ -174,5 +166,18 @@
       "tool": "toolu_01PMYPxx2bCVHrfGjjEUh1CJ",
       "description": "Confirm the tree is clean and write the run reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:50.137Z",
+  "updatedAt": "2026-12-11T17:05:35.242Z"
 }
