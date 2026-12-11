@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:55:38.361Z",
-  "updatedAt": "2026-12-11T17:04:33.962Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:57:03.049Z",
+      "text": "Alert #18: fromJson's throw is intended TagError validation, caught by callers; reporting false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:56:46.839Z",
@@ -236,5 +228,18 @@
       "tool": "toolu_01VMhHtn2ZWndFT9afNTNS7T",
       "description": "Notify the outcome, confirm a clean tree, and write the reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:55:38.361Z",
+  "updatedAt": "2026-12-11T17:04:36.990Z"
 }
