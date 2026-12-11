@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:58:56.475Z",
-  "updatedAt": "2026-12-11T17:10:53.666Z",
+  "notices": [
+    {
+      "at": "2026-12-11T17:00:30.376Z",
+      "text": "Alert #46 is real: decode crashes on out-of-range numeric entities; opening an issue (Maintainer does not fix)"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T17:00:06.735Z",
@@ -96,5 +88,18 @@
       "tool": "toolu_012g7r7gJaKdjW9AowAcaFVe",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:58:56.475Z",
+  "updatedAt": "2026-12-11T17:10:56.330Z"
 }
