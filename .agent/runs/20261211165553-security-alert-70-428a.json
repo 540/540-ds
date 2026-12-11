@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:55:54.261Z",
-  "updatedAt": "2026-12-11T17:05:38.330Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:24.292Z",
+      "text": "Alert #70: tones[j] in BarSeries is always in range (both from series.map); reporting a false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:06.940Z",
@@ -72,9 +64,9 @@
       "at": "2026-12-11T16:58:17.962Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_015Hptxtqf9LS4NtDQX3PD1K",
-      "description": "Extract the BarSeries findings from the sync output",
-      "failed": true
+      "description": "Extract the BarSeries findings from the sync output"
     },
     {
       "at": "2026-12-11T16:58:21.129Z",
@@ -146,5 +138,18 @@
       "tool": "toolu_01LL97SkRUcCxjCc15py2Y19",
       "description": "Confirm no code changed and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:55:54.261Z",
+  "updatedAt": "2026-12-11T17:06:00.173Z"
 }
