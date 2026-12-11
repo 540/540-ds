@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:02.803Z",
-  "updatedAt": "2026-12-11T17:05:32.608Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:22.375Z",
+      "text": "Alert #62 (parse.mjs:84) looks false positive: stack.length>1 guards top(); reporting it"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:06.380Z",
@@ -72,9 +64,9 @@
       "at": "2026-12-11T16:58:16.145Z",
       "verb": "Ran",
       "detail": "python3 -c \"",
+      "failed": true,
       "tool": "toolu_01V38D3LnqbJdz2jbF4GAf7S",
-      "description": "Extract findings for the render parse module from the sync result",
-      "failed": true
+      "description": "Extract findings for the render parse module from the sync result"
     },
     {
       "at": "2026-12-11T16:58:19.262Z",
@@ -132,5 +124,18 @@
       "tool": "toolu_01194EHF5C9aMdbWvJzjqLEZ",
       "description": "Write the session reply and confirm no code changed"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:02.803Z",
+  "updatedAt": "2026-12-11T17:05:57.743Z"
 }
