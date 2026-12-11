@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { Text } from '../../atoms/Text';
 import { Card } from '../../molecules/Card';
+import { Grid, GridItem } from '../../molecules/Grid';
 import { SectionHeader } from '../../molecules/SectionHeader';
+import { Stack } from '../../molecules/Stack';
 import { Deck } from '../Deck';
 import type { DeckWheel } from '../Deck';
 import { Slide } from '../Slide';
@@ -30,28 +32,32 @@ function Demo() {
   return (
     <Slide id="pasos">
       <Steps total={4}>
-        <PanelStack>
-          <Step from={0} to={3}>
-            <SectionHeader title="Título que presenta las tarjetas" align="center" />
-          </Step>
-          <Step from={3}>
-            <SectionHeader title="Otro título cuando ya están todas" align="center" />
-          </Step>
-        </PanelStack>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--grid-gutter)', marginTop: 'var(--space-2xl)', textAlign: 'start' }}>
-          {[1, 2, 3, 4].map((n) => (
-            <Step key={n} from={n}>
-              <Card ordinal={`0${n}`} title={`Tarjeta ${n}`} align="center">
-                Aparece en el paso {n}.
-              </Card>
+        <Stack>
+          <PanelStack>
+            <Step from={0} to={3}>
+              <SectionHeader title="Título que presenta las tarjetas" align="center" />
             </Step>
-          ))}
-        </div>
-        <Step from={4}>
-          <Text variant="body-l" tone="secondary" align="center" wrap="pretty" measure="half" style={{ marginTop: 'var(--space-2xl)' }}>
-            Y al final, una frase que cierra. La siguiente flecha ya pasa de parada.
-          </Text>
-        </Step>
+            <Step from={3}>
+              <SectionHeader title="Otro título cuando ya están todas" align="center" />
+            </Step>
+          </PanelStack>
+          <Grid>
+            {[1, 2, 3, 4].map((n) => (
+              <GridItem key={n} span={3}>
+                <Step from={n}>
+                  <Card ordinal={`0${n}`} title={`Tarjeta ${n}`} align="center">
+                    Aparece en el paso {n}.
+                  </Card>
+                </Step>
+              </GridItem>
+            ))}
+          </Grid>
+          <Step from={4}>
+            <Text variant="body-l" tone="secondary" align="center" wrap="pretty" measure="half">
+              Y al final, una frase que cierra. La siguiente flecha ya pasa de parada.
+            </Text>
+          </Step>
+        </Stack>
       </Steps>
     </Slide>
   );
