@@ -1,0 +1,148 @@
+{
+  "id": "20261211193859-push-490f",
+  "event": {
+    "kind": "push",
+    "number": null,
+    "title": "The analysis of c2bb135 reports 19 defects",
+    "author": "predictable-code",
+    "url": "https://github.com/540/540-ds/commit/c2bb135f5cf7708e48f16c1cb9596f35d7566d1e",
+    "ref": "main",
+    "defaultBranch": "main",
+    "sha": "c2bb135f5cf7708e48f16c1cb9596f35d7566d1e",
+    "body": "The analysis of main at c2bb135f5cf7708e48f16c1cb9596f35d7566d1e reports 19 defects. Fix them, proposing each verified fix as a pull request."
+  },
+  "state": "running",
+  "reason": null,
+  "instructions": {
+    "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. This push is your cue to maintain the whole repository, not only what it changed: bring the specs in line with the code, keep the documentation current, and fix defects the analysis reports when a fix verifies (`predictable defects` lists them; `--language csharp,typescript` narrows them to some languages). If the repository has a `MAINTAINING.md` at its root, read it first and follow it: it is how this repository asks to be maintained. Propose each change as its own pull request. If nothing needs doing, say so. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
+    "person": ""
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "labels": [
+    "bug",
+    "dependencies",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "javascript",
+    "merging",
+    "question",
+    "wontfix"
+  ],
+  "openPullRequests": [
+    {
+      "number": 89,
+      "title": "Specify the 540-ds-render CLI, including the errors it lets escape",
+      "branch": "predictable/agent/20261211170355-security-alert-1-cf86/render-cli-spec",
+      "sha": "02b4823f113929feb391633f9895dfb9bfdb9638",
+      "files": [
+        "specs/scripts/render/cli.mjs.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 87,
+      "title": "Specify the unknown-entity TagError of the tag parser",
+      "branch": "predictable/agent/20261211170210-security-alert-48-6ec8/spec-unknown-entity",
+      "sha": "bd0e8bc04ce05e34c840688e011265382d18a9d3",
+      "files": [
+        "specs/piece-rendering.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 86,
+      "title": "Specify how the renderer checks prop values (code scanning #16)",
+      "branch": "predictable/agent/20261211170311-security-alert-16-c6dc/spec-render-prop-values",
+      "sha": "04241e8fa5224aa7df3ce0646c0eeea60aaf507f",
+      "files": [
+        "specs/piece-rendering.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 85,
+      "title": "Spec: the tag parser's TagError contract for malformed documents",
+      "branch": "predictable/agent/20261211170316-security-alert-50-f625/parse-tagerror-spec",
+      "sha": "e3977c40bb0aa74e1d1f7511be89edf9d78b1881",
+      "files": [
+        "specs/scripts/render/parse.mjs.spec.md",
+        "src/components/tagParser.test.tsx"
+      ]
+    },
+    {
+      "number": 84,
+      "title": "spec(render/parse): state the unclosed-comment TagError as parse's contract",
+      "branch": "predictable/agent/20261211170348-security-alert-49-15ed/spec-parse-tagerror",
+      "sha": "51b990d90458eb714d6206be016da254456456c0",
+      "files": [
+        "specs/scripts/render/parse.mjs.spec.md",
+        "src/components/tagParser.test.tsx"
+      ]
+    },
+    {
+      "number": 82,
+      "title": "Especificar cómo el renderizador lee los atributos y reúne sus errores",
+      "branch": "predictable/agent/20261211170152-security-alert-12-eed2/spec-attribute-errors",
+      "sha": "e1c65da7310ea0e7f3f7cdc8964bc5f59343cd9e",
+      "files": [
+        "specs/piece-rendering.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 81,
+      "title": "Specify parse.mjs's TagError contract and test it",
+      "branch": "predictable/agent/20261211165851-security-alert-56-4de5/parse-tagerror-spec",
+      "sha": "11d4511f0b21b8653276da6a65d5a45af85a3170",
+      "files": [
+        "specs/scripts/render/parse.mjs.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 79,
+      "title": "spec(render/core): state extractTalk's two TagError rejections",
+      "branch": "predictable/agent/20261211170220-security-alert-7-6586/extract-talk-spec",
+      "sha": "4ee84145cbd70942b888b378b454adf7cafd990b",
+      "files": [
+        "specs/scripts/render/core.mjs.spec.md"
+      ]
+    },
+    {
+      "number": 78,
+      "title": "Spec and test: renderTalk rejects pages that load files from outside",
+      "branch": "predictable/agent/20261211170109-security-alert-41-d481/render-offline-spec",
+      "sha": "3db55d092ca6ffa12dc79441553bf2331fdc4303",
+      "files": [
+        "specs/scripts/render/index.mjs.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 76,
+      "title": "Specify renderTalk's failure contract and test the pieces guard",
+      "branch": "predictable/agent/20261211170053-security-alert-44-009b/render-talk-throw-contract",
+      "sha": "5e6c15ee3e018583988c694cf95ff11f838114e3",
+      "files": [
+        "src/render.test.ts"
+      ]
+    }
+  ],
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "startedAt": "2026-12-11T19:39:03.237Z",
+  "updatedAt": "2026-12-11T19:39:03.237Z"
+}
