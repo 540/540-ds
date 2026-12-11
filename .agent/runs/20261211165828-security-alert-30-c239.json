@@ -7,20 +7,15 @@
     "author": "",
     "url": "https://github.com/540/540-ds/security/code-scanning/30",
     "ref": "main",
+    "defaultBranch": "main",
     "sha": null,
-    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime.",
-    "defaultBranch": "main"
+    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime."
   },
   "state": "running",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. GitHub raised a security alert on this repository (code scanning, a vulnerable dependency or a leaked secret); the event says which. Fix it on a branch and propose it with `predictable agent propose`, saying why before what. A leaked secret cannot be fixed in code: open an issue with `predictable agent issue` saying which secret must be rotated, never its value. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -37,13 +32,165 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-11T17:00:13.006Z",
+      "text": "Alert #30: markup's TagError is caught by every caller; checking as false positive"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
   "summary": null,
   "runUrl": null,
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2026-12-11T16:58:28.699Z",
-  "updatedAt": "2026-12-11T16:58:28.699Z"
+  "updatedAt": "2026-12-11T17:10:32.276Z",
+  "steps": [
+    {
+      "at": "2026-12-11T16:59:59.006Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "tool": "toolu_01KpJjkYHQAeMkZpnXMJzHVg",
+      "description": "Start the analysis in background and read the code-scanning alert"
+    },
+    {
+      "at": "2026-12-11T17:00:02.271Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 340,420p scripts/render/core.mj…",
+      "tool": "toolu_01KCnF1SZH4EjN2La9neu7so",
+      "description": "Read the flagged markup function and its callers"
+    },
+    {
+      "at": "2026-12-11T17:00:02.272Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"TagError\" scripts/render/core…",
+      "tool": "toolu_01NzVTXVJgkF2o6ajthKBizw",
+      "description": "Find where TagError is caught by the callers"
+    },
+    {
+      "at": "2026-12-11T17:00:09.487Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 40,80p scripts/render/core.mjs;…",
+      "tool": "toolu_013EkDDCfUkNZuMrPFrQswgs",
+      "description": "Check how callers catch the validation error thrown by markup"
+    },
+    {
+      "at": "2026-12-11T17:00:13.006Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0156FUMvw73pC15YMzAgrSQD",
+      "description": "Notify the watcher and check specs and analysis progress"
+    },
+    {
+      "at": "2026-12-11T17:00:16.806Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_01PBAXAgZmSHJinUaez1mAbo",
+      "description": "Find the finding's descriptor for markup and what the spec says"
+    },
+    {
+      "at": "2026-12-11T17:00:16.807Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"core.markup\" .predictable-co…",
+      "tool": "toolu_01TgV3zypLN1ZSucEEjTrW9T",
+      "description": "Find the stored defect record and descriptor for markup"
+    },
+    {
+      "at": "2026-12-11T17:00:20.273Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"render.core.markup\\",
+      "tool": "toolu_01D65CZDHyVMhTDSxucV2C8E",
+      "description": "Locate defect files referencing markup"
+    },
+    {
+      "at": "2026-12-11T17:00:20.273Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '[^\"]*markup[^\"]*' .predictabl…",
+      "tool": "toolu_01VxPpDEtZzvmNupqruSvogy",
+      "description": "Read the open-defect entry for markup to get its descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:23.396Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01T2nn5kEos9U9LZu2wvYyH2",
+      "description": "Read report usage and the history line for the markup finding"
+    },
+    {
+      "at": "2026-12-11T17:00:26.972Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0184rjjwV41ANK6owQfBNU9g",
+      "description": "Read the rest of report usage and the history entry for markup"
+    },
+    {
+      "at": "2026-12-11T17:00:26.973Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"markup\" .predictable-code/ma…",
+      "tool": "toolu_01JXXUiWeB79k8wgxTXaCGkv",
+      "description": "Search the analysis state for the markup finding record"
+    },
+    {
+      "at": "2026-12-11T17:00:30.391Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"core.markup\" tmp/sync.json",
+      "tool": "toolu_01G4yG4uUMGf2eAX46AZADTr",
+      "description": "Look for the markup finding in the analysis output"
+    },
+    {
+      "at": "2026-12-11T17:00:33.522Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh api repos/540/540-ds/code-scanning/…",
+      "tool": "toolu_01HUF9jGWQctMigEYoBAwtWD",
+      "description": "Read the alert's fingerprint and the markup entries in the analysis output"
+    },
+    {
+      "at": "2026-12-11T17:00:41.042Z",
+      "verb": "Ran",
+      "detail": "date -u; D=$(mktemp -d); mkdir -p $D/src; cd $D",
+      "tool": "toolu_01RM6zRTc57GQaW4b6CAmrJb",
+      "description": "Write an anonymised minimal reproduction of the caught-error pattern and run its test"
+    },
+    {
+      "at": "2026-12-11T17:00:47.760Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0147Q9CQCns8R4nkhaqEP4nR",
+      "description": "Report the finding to Predictable as a false positive with the reproduction"
+    },
+    {
+      "at": "2026-12-11T17:00:51.865Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n '\"vc\"' tmp/sync.json",
+      "tool": "toolu_017QKqHnTj3wQGCXTM6NECFu",
+      "description": "List the analysis findings that touch the render core file"
+    },
+    {
+      "at": "2026-12-11T17:00:51.865Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for d in advice by-design defect undec…",
+      "tool": "toolu_01AqYvQ7ViqVaJ1QVu4hWBxo",
+      "description": "Check whether the analysis classified the markup throw anywhere"
+    },
+    {
+      "at": "2026-12-11T17:01:02.834Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01WKnTHp6VkcnVhpwRNfvGsF",
+      "description": "Record a comment on alert #30 explaining why the throw is caught"
+    },
+    {
+      "at": "2026-12-11T17:01:05.957Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/tmp.XXQMTq1K/reply.json <<'EOF'",
+      "tool": "toolu_01BQSvQcY8rgsNu6otyTWV3J",
+      "description": "Write the session reply file"
+    }
+  ]
 }
