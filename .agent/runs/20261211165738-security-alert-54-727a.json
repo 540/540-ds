@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:39.644Z",
-  "updatedAt": "2026-12-11T17:07:05.990Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:59:00.431Z",
+      "text": "Alert #54: parse.mjs:40 throw is the parser's deliberate TagError for mismatched closing tags; checking tests and spec"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:58:38.304Z",
@@ -100,9 +92,9 @@
       "at": "2026-12-11T16:59:06.828Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_01SJbTGFCvgFJyPeuzsZKj41",
-      "description": "Extract the sync findings for the render parser",
-      "failed": true
+      "description": "Extract the sync findings for the render parser"
     },
     {
       "at": "2026-12-11T16:59:10.782Z",
@@ -167,5 +159,18 @@
       "tool": "toolu_019J8tqHTQAcNo2i4yiKMcms",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:39.644Z",
+  "updatedAt": "2026-12-11T17:07:20.485Z"
 }
