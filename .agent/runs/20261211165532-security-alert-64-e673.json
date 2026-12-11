@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:56:46.032Z",
       "text": "Alert #64: checking parse.mjs throw finding"
+    },
+    {
+      "at": "2026-12-11T16:56:56.777Z",
+      "text": "Throw in parse is deliberate TagError; checking spec, then reporting false positive"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:55:32.718Z",
-  "updatedAt": "2026-12-11T17:04:23.135Z",
   "steps": [
     {
       "at": "2026-12-11T16:56:42.898Z",
@@ -220,5 +211,18 @@
       "tool": "toolu_01AsBgTUXEeWaeizMmpMvgRz",
       "description": "Confirm the tree is untouched and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:55:32.718Z",
+  "updatedAt": "2026-12-11T17:04:25.847Z"
 }
