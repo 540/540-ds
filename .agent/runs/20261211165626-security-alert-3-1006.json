@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:26.988Z",
-  "updatedAt": "2026-12-11T17:04:57.527Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:57:55.009Z",
+      "text": "Alert #3: asLibraryImage throw is the documented TagError contract, caught by resolveNode; checking it as a false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:36.277Z",
@@ -86,9 +78,9 @@
       "at": "2026-12-11T16:57:55.009Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "failed": true,
       "tool": "toolu_01U6c7JFx12j8Xh5oNEwQGah",
-      "description": "Tell the watcher what I'm doing and find the finding's descriptor in the sync result",
-      "failed": true
+      "description": "Tell the watcher what I'm doing and find the finding's descriptor in the sync result"
     },
     {
       "at": "2026-12-11T16:57:58.137Z",
@@ -132,5 +124,18 @@
       "tool": "toolu_01Rrn5H1k6eFWARd1YckwSW7",
       "description": "Notify the result and write the final reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:26.988Z",
+  "updatedAt": "2026-12-11T17:05:00.166Z"
 }
