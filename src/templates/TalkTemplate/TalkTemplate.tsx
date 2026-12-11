@@ -511,37 +511,35 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
       <Timeline
         id="recorrido"
         title="Una cronología de cuatro pasos"
-        description="Cada paso es una parada. El aviso pone el punto en rojo; el zoom abre una hoja."
+        description="Cada paso es una parada. El aviso pone el punto en rojo."
         steps={[
           { kicker: 'Mes uno', title: 'Primer hito', body: 'Lo que pasó en el primer mes, en una frase.' },
           { kicker: 'El problema', title: 'Algo que no funcionaba como debía.', alert: true },
-          { kicker: 'Mes tres', title: 'Tercer hito', body: 'Lo que cambió después.', extra: <Flow label="El cambio" steps={[{ label: 'La pieza nueva', highlighted: true }]} /> },
-          {
-            kicker: 'Zoom · mes cuatro',
-            title: 'Un hito con detalle',
-            body: 'Pulsa → para abrir la hoja y otra vez para cerrarla.',
-            extra: (
-              <Steps total={2}>
-                <Step from={1} to={2}>
-                  <Sheet kicker="Zoom · mes cuatro" title="El detalle ampliado" description="Una frase que dice qué se amplía.">
-                    <Grid>
-                      <GridItem span={6}>
-                        <Card title="Una tarjeta dentro de la hoja">Dos frases que explican el detalle.</Card>
-                      </GridItem>
-                      <GridItem span={6}>
-                        <Stack gap="s">
-                          <Question question={<><strong>Q1 · ¿Una pregunta del zoom?</strong> Con su matiz.</>} answer="La respuesta, en una frase." />
-                          <Question question={<><strong>Q2 · ¿Otra pregunta?</strong></>} answer="Otra respuesta corta." />
-                        </Stack>
-                      </GridItem>
-                    </Grid>
-                  </Sheet>
-                </Step>
-              </Steps>
-            ),
-          },
+          { kicker: 'Mes tres', title: 'Tercer hito', body: 'Lo que cambió después.' },
+          { kicker: 'Mes cuatro', title: 'Un hito con detalle', body: 'La parada siguiente lo amplía.' },
         ]}
       />
+
+      <Slide id="zoom">
+        <Steps total={2}>
+          <SectionHeader title="Un hito con detalle" description="Pulsa → para abrir la hoja y otra vez para cerrarla." align="center" />
+          <Step from={1} to={2}>
+            <Sheet kicker="Zoom · mes cuatro" title="El detalle ampliado" description="Una frase que dice qué se amplía.">
+              <Grid>
+                <GridItem span={6}>
+                  <Card title="Una tarjeta dentro de la hoja">Dos frases que explican el detalle.</Card>
+                </GridItem>
+                <GridItem span={6}>
+                  <Stack gap="s">
+                    <Question question={<><strong>Q1 · ¿Una pregunta del zoom?</strong> Con su matiz.</>} answer="La respuesta, en una frase." />
+                    <Question question={<><strong>Q2 · ¿Otra pregunta?</strong></>} answer="Otra respuesta corta." />
+                  </Stack>
+                </GridItem>
+              </Grid>
+            </Sheet>
+          </Step>
+        </Steps>
+      </Slide>
 
       <Slide id="tramo">
         <Steps total={3}>
