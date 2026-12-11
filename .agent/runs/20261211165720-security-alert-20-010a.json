@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:21.408Z",
-  "updatedAt": "2026-12-11T17:06:10.432Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:40.790Z",
+      "text": "Alert #20: fromJson throws only validation TagErrors, caught by its caller; checking as false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:58:15.966Z",
@@ -173,5 +165,18 @@
       "tool": "toolu_01KbAGGDaEsQM7zpBhwvRsA1",
       "description": "Confirm the code is untouched and write the run reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:21.408Z",
+  "updatedAt": "2026-12-11T17:06:33.796Z"
 }
