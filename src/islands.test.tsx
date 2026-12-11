@@ -64,6 +64,17 @@ function installBrowser({ matches, theme }: Browser) {
   win.matchMedia = (media: string) => ({ matches, media, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false });
   (dom.window.HTMLElement.prototype as unknown as { scrollTo: () => void }).scrollTo = () => {};
   win.scrollTo = () => {};
+  // jsdom has no `inert` property, so Preact would fall back to setAttribute('inert', true) and write
+  // inert="true"; a browser reflects the property as a boolean attribute (inert=""), like the server.
+  Object.defineProperty(dom.window.HTMLElement.prototype, 'inert', {
+    configurable: true,
+    get(this: HTMLElement) {
+      return this.hasAttribute('inert');
+    },
+    set(this: HTMLElement, value: unknown) {
+      this.toggleAttribute('inert', Boolean(value));
+    },
+  });
   for (const key of Object.getOwnPropertyNames(win)) {
     if (key in globalThis || key.startsWith('_')) continue;
     Object.defineProperty(globalThis, key, { configurable: true, writable: true, value: win[key] });

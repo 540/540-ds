@@ -43,7 +43,7 @@ export default defineConfig({
         name: 'islands',
         environment: 'node',
         include: ['src/islands.test.tsx', 'src/runtime/**/*.test.tsx'],
-        setupFiles: ['src/ssr.setup.ts'],
+        setupFiles: ['src/ssr.setup.ts', 'src/islands.setup.ts'],
         server: { deps: { inline: [/storybook/, /lucide-react/] } },
       },
     }, {
