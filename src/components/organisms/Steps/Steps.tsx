@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { keyTarget } from '../../../utils/keyTarget';
 import styles from './Steps.module.css';
 import { StepOnContext, StepsContext, useSteps } from './StepsContext';
 import type { StepProps, StepsProps } from './types';
@@ -49,12 +50,13 @@ export function Steps({ total, children, onStep, className }: StepsProps) {
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement | null;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      const target = keyTarget(e.target);
+      if (target === 'field') return;
       if (document.querySelector('dialog[open]')) return;
       if (!inView()) return;
       const k = e.key;
       const space = k === ' ' || k === 'Spacebar';
+      if (space && target === 'control') return;
       const fwd = k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (space && !e.shiftKey);
       const back = k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (space && e.shiftKey);
       if (!fwd && !back) return;

@@ -166,3 +166,41 @@ export const TemaGuardado: Story = {
     });
   },
 };
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 600));
+
+export const Teclado: Story = {
+  tags: ['dev', '!autodocs'],
+  render: () => <DemoDeck />,
+  play: async ({ canvasElement, step }) => {
+    const deck = canvasElement.querySelector<HTMLElement>('[data-deck]');
+    const toggle = () => {
+      const all = [...canvasElement.querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+      return all.find((t) => t.offsetParent !== null) ?? all[0];
+    };
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await waitFor(() => expect(deck?.dataset.theme).toBe('dark'));
+    await step('fuera de un control, Espacio avanza y Mayús + Espacio retrocede', async () => {
+      (document.activeElement as HTMLElement | null)?.blur();
+      await userEvent.keyboard(' ');
+      await waitFor(() => expect(window.scrollY).toBeGreaterThan(window.innerHeight / 2));
+      await settle();
+      await userEvent.keyboard('{Shift>} {/Shift}');
+      await waitFor(() => expect(window.scrollY).toBe(0));
+      await settle();
+    });
+    await step('en el botón de tema, Espacio lo pulsa y la charla no avanza', async () => {
+      toggle().focus();
+      await userEvent.keyboard(' ');
+      await waitFor(() => expect(deck?.dataset.theme).toBe('light'));
+      await settle();
+      await expect(window.scrollY).toBe(0);
+    });
+    await step('en el botón de tema, las flechas siguen avanzando', async () => {
+      toggle().focus();
+      await userEvent.keyboard('{ArrowRight}');
+      await waitFor(() => expect(window.scrollY).toBeGreaterThan(window.innerHeight / 2));
+      await expect(deck?.dataset.theme).toBe('light');
+    });
+  },
+};

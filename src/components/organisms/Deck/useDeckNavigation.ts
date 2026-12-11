@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import { keyTarget } from '../../../utils/keyTarget';
 
 const WRAPPERS = new Set(['DS-SLOT', 'DS-ISLAND']);
 
@@ -174,22 +175,19 @@ export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footer
     };
   }, [stops, measure, currentIndex]);
 
-  // Keyboard: arrows, space, page keys, Home and End. Not while typing or with a dialog open.
+  // Keyboard: arrows, space, page keys, Home and End. Not in a field or with a dialog open; Space not on a control.
   useEffect(() => {
-    const editing = (t: EventTarget | null) => {
-      const el = t as HTMLElement | null;
-      if (!el || !el.tagName) return false;
-      return el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       if (document.querySelector('dialog[open]')) return;
-      if (editing(e.target)) return;
+      const target = keyTarget(e.target);
+      if (target === 'field') return;
       const k = e.key;
       if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') {
         e.preventDefault();
         next();
       } else if (k === ' ' || k === 'Spacebar') {
+        if (target === 'control') return;
         e.preventDefault();
         if (e.shiftKey) prev();
         else next();

@@ -40,7 +40,7 @@ Un paso apagado va con `aria-hidden`: el lector de pantalla oye lo mismo que ve 
 
 - Los pasos apagados están ocultos para el lector hasta que se encienden.
 - Con `prefers-reduced-motion` no hay transición: aparecen sin moverse.
-- El bloque no roba el teclado dentro de campos de texto ni con un diálogo abierto.
+- El bloque no roba el teclado dentro de un campo (texto, `select`…) ni con un diálogo abierto. Con el foco en un botón o un enlace, Espacio pulsa el control; las flechas siguen pasando de paso.
 
 ## Uso
 
