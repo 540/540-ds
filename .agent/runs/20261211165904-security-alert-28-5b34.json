@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:59:04.968Z",
-  "updatedAt": "2026-12-11T17:11:01.428Z",
+  "notices": [
+    {
+      "at": "2026-12-11T17:00:30.402Z",
+      "text": "Alert #28: fromJson throws are intended validation errors, all caught by its caller; reporting as false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T17:00:13.216Z",
@@ -93,9 +85,9 @@
       "at": "2026-12-11T17:00:30.402Z",
       "verb": "Ran",
       "detail": "python3 -c \"",
+      "failed": true,
       "tool": "toolu_01B2g2SNd9R5CapEr9gfDyCq",
-      "description": "Find the fromJson finding and its descriptor in the sync output",
-      "failed": true
+      "description": "Find the fromJson finding and its descriptor in the sync output"
     },
     {
       "at": "2026-12-11T17:00:33.544Z",
@@ -108,9 +100,9 @@
       "at": "2026-12-11T17:00:37.682Z",
       "verb": "Ran",
       "detail": "grep -n \"fromJson\" tmp/sync.json",
+      "failed": true,
       "tool": "toolu_011vvBEcKxUYsyvjENXeQZWt",
-      "description": "Look for the throw finding's descriptor",
-      "failed": true
+      "description": "Look for the throw finding's descriptor"
     },
     {
       "at": "2026-12-11T17:00:37.685Z",
@@ -252,5 +244,18 @@
       "tool": "toolu_01WP1TunStsAssDih8Amq7v9",
       "description": "Notify the watcher, confirm the tree is untouched and write the reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:59:04.968Z",
+  "updatedAt": "2026-12-11T17:11:04.449Z"
 }
