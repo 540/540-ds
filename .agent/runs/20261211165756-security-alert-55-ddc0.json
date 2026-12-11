@@ -7,20 +7,15 @@
     "author": "",
     "url": "https://github.com/540/540-ds/security/code-scanning/55",
     "ref": "main",
+    "defaultBranch": "main",
     "sha": null,
-    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime.",
-    "defaultBranch": "main"
+    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime."
   },
   "state": "running",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. GitHub raised a security alert on this repository (code scanning, a vulnerable dependency or a leaked secret); the event says which. Fix it on a branch and propose it with `predictable agent propose`, saying why before what. A leaked secret cannot be fixed in code: open an issue with `predictable agent issue` saying which secret must be rotated, never its value. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -44,6 +39,342 @@
   "summary": null,
   "runUrl": null,
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2026-12-11T16:57:57.168Z",
-  "updatedAt": "2026-12-11T16:57:57.168Z"
+  "updatedAt": "2026-12-11T17:08:39.723Z",
+  "steps": [
+    {
+      "at": "2026-12-11T16:59:07.937Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "tool": "toolu_011E7LKeGon76fAsj5KnXAEv",
+      "description": "Start background sync and fetch the code-scanning alert details"
+    },
+    {
+      "at": "2026-12-11T16:59:11.070Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat -n scripts/render/parse.mjs",
+      "tool": "toolu_01MbuG1D4Ui4Hs9bFvXG95bW",
+      "description": "Read the flagged file and its importers"
+    },
+    {
+      "at": "2026-12-11T16:59:14.199Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"parse(\\",
+      "tool": "toolu_01J8VYCLJhLR2cxatwvfA3Sb",
+      "description": "Check how callers of parse handle its errors"
+    },
+    {
+      "at": "2026-12-11T16:59:21.432Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n -i \"doctype\\",
+      "tool": "toolu_013NSSdbBEGTWQkr2Radd7f8",
+      "description": "Check the renderer contract and CLI for how TagError is surfaced"
+    },
+    {
+      "at": "2026-12-11T16:59:21.432Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 55,80p scripts/render/cli.mjs; …",
+      "tool": "toolu_01V5Eu6L8V6im4x5gz8AXzXL",
+      "description": "Read the CLI error handling and spelling caller"
+    },
+    {
+      "at": "2026-12-11T16:59:27.686Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01TameDiPH98FQ3BQyszmEmh",
+      "description": "Notify watcher and look for tests covering the doctype rejection"
+    },
+    {
+      "at": "2026-12-11T16:59:27.687Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 80,110p scripts/render/cli.mjs;…",
+      "tool": "toolu_018d9cQAUd7njktJEEXVpYrJ",
+      "description": "Read CLI render error path and how core strips the page shell"
+    },
+    {
+      "at": "2026-12-11T16:59:39.032Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); echo $D > tmp/repro_dir; mkdir -p $D/lib; cd $D",
+      "tool": "toolu_0117swYx8GoxZzVT1Jd5pxVE",
+      "description": "Write an anonymised minimal reproduction of the intended validation throw and run its test"
+    },
+    {
+      "at": "2026-12-11T16:59:39.032Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_016mC76fs9JFRx6mPP91nzGV",
+      "description": "Extract the sync's finding for scripts/render/parse.mjs"
+    },
+    {
+      "at": "2026-12-11T16:59:42.919Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"render/parse\\",
+      "tool": "toolu_01Wz72E3aQWvLoxyLgpgGXdH",
+      "description": "Find parse.mjs findings in the sync output"
+    },
+    {
+      "at": "2026-12-11T16:59:46.824Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01WpZ6mtYYUDFAU6xWYtMDBZ",
+      "description": "Notify and locate the line-46 finding's descriptor"
+    },
+    {
+      "at": "2026-12-11T16:59:46.824Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rln \"render.parse\" .predictable-…",
+      "tool": "toolu_011ypGbgpWWL9WXKucH8BYPT",
+      "description": "Locate stored defect records for parse.mjs"
+    },
+    {
+      "at": "2026-12-11T16:59:50.101Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rn \"render.parse.parse\" .predict…",
+      "tool": "toolu_01HxziK2xEQaPjhUXGmXMeK2",
+      "description": "Read parse's defect keys and the throw-related sync entry"
+    },
+    {
+      "at": "2026-12-11T16:59:50.102Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_014B47M1EoDufKJGN2ftMx3w",
+      "description": "Check what the report command expects for the finding descriptor"
+    },
+    {
+      "at": "2026-12-11T16:59:53.215Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh api repos/540/540-ds/code-scanning/…",
+      "tool": "toolu_013w5Eyr6sLaNofPNpZv4m73",
+      "description": "Get the alert's fingerprints to form the finding descriptor"
+    },
+    {
+      "at": "2026-12-11T16:59:59.458Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01LXMqNy3bKeY9yZEWku4fHm",
+      "description": "Report the line-46 finding as a false positive with the anonymised reproduction"
+    },
+    {
+      "at": "2026-12-11T17:00:02.610Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; find .predictable-code -type f \\( -pat…",
+      "tool": "toolu_0177pdZHS9xUYTDDBdWQZAqS",
+      "description": "Find existing fqn|tag descriptors for parse.mjs"
+    },
+    {
+      "at": "2026-12-11T17:00:02.610Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -a \"render.parse\" .predictable-co…",
+      "tool": "toolu_015Ymy5sJuZQrPDdUin3zvkD",
+      "description": "Read open defect entries for parse to get the exact tag"
+    },
+    {
+      "at": "2026-12-11T17:00:05.738Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rla \"render.parse.parse",
+      "tool": "toolu_01M5m3y7ptppNSjbNpebGTjS",
+      "description": "Locate records with the parse fqn and inspect the tagless entry"
+    },
+    {
+      "at": "2026-12-11T17:00:09.471Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -la \"no_throw\\",
+      "tool": "toolu_01ETytwqMEe5TtxS1gcgNjUL",
+      "description": "List finding-index descriptors for parse"
+    },
+    {
+      "at": "2026-12-11T17:00:12.598Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n -B7 -A4 '\"fqn\": \"Code.scripts.…",
+      "tool": "toolu_01T2GRt7uDvuQSjiFAaR5hgx",
+      "description": "Summarise every sync finding for parse.mjs"
+    },
+    {
+      "at": "2026-12-11T17:00:16.715Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; P=…/predictable-runtime-insta…",
+      "tool": "toolu_01Gk258hdXwd34GmxvUJ4jdP",
+      "description": "Retry the false-positive report with an fqn|tag descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:20.263Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rla 'render.parse.parse",
+      "tool": "toolu_01CW8NNxi12ScFqSzntnkWuh",
+      "description": "Inspect the tagless parse record and the alert's commit/state"
+    },
+    {
+      "at": "2026-12-11T17:00:23.379Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"no_throw\\",
+      "tool": "toolu_01NFwJxsXrQqwCwJuGTEjLaw",
+      "description": "Search the analysis output for the alert's rule"
+    },
+    {
+      "at": "2026-12-11T17:00:26.977Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01CUKWo3mMnp1GQhFBgycsk3",
+      "description": "Show the module record around the no-throw verdict for parse.mjs"
+    },
+    {
+      "at": "2026-12-11T17:00:30.356Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01JhFasz2aBiA6G9nZYWZcN5",
+      "description": "Report the false positive with the correct finding descriptor"
+    },
+    {
+      "at": "2026-12-11T17:00:33.478Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_013xoxHwJrZ8673wS4xRs8p2",
+      "description": "List the no-throw findings of parse with their verification-condition tags"
+    },
+    {
+      "at": "2026-12-11T17:00:41.029Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh api \"repos/540/540-ds/code-scanning…",
+      "tool": "toolu_01Fy9iM5jRFcKUxHSBpzEVej",
+      "description": "List all open code-scanning alerts on parse.mjs for mapping"
+    },
+    {
+      "at": "2026-12-11T17:00:47.750Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01R4kJBkkvzfBs1jSJh9KCSd",
+      "description": "Report with the domain-guard descriptor whose condition covers the doctype throw"
+    },
+    {
+      "at": "2026-12-11T17:00:51.853Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls .predictable-code; ls .predictable-…",
+      "tool": "toolu_01GnYsPaW8oSsH62kwydbxrJ",
+      "description": "Locate the state directory's defects folder"
+    },
+    {
+      "at": "2026-12-11T17:00:51.853Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -oh 'Code.scripts.render.parse[^\"…",
+      "tool": "toolu_01WA39isAJ3BKFfSk3i9ATHq",
+      "description": "Check the open-defects index for parse descriptors"
+    },
+    {
+      "at": "2026-12-11T17:00:51.854Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls .predictable-code/main/.predictable…",
+      "tool": "toolu_011gY1mTspw3otNiphQ7ZZaZ",
+      "description": "List defect descriptors for parse in the state defects folder"
+    },
+    {
+      "at": "2026-12-11T17:00:55.837Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01Sdg4pgc696QSuP6nGNaa4S",
+      "description": "See how the analysis classifies the parse findings"
+    },
+    {
+      "at": "2026-12-11T17:00:55.837Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01SH9HW4L37CrdA3qRgcemkB",
+      "description": "Print the undecided parse findings' keys"
+    },
+    {
+      "at": "2026-12-11T17:01:02.848Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; ls specs 2>/dev/null",
+      "tool": "toolu_013M5RWiMfK3KFVatcXaMox2",
+      "description": "Find the parse spec and existing tests of its errors"
+    },
+    {
+      "at": "2026-12-11T17:01:02.848Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat specs/scripts/render/parse.mjs.spe…",
+      "tool": "toolu_01NAF3KPakmJGWCFcrPqXGf1",
+      "description": "Read the parse.mjs spec and check whether it states the doctype rejection"
+    },
+    {
+      "at": "2026-12-11T17:01:05.965Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01363atnwj18DjXsvQPTrLNv",
+      "description": "Check whether the doctype requirement has a linked test"
+    },
+    {
+      "at": "2026-12-11T17:01:09.503Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01B1DsUSFuKRe9gHcZ4vd8Me",
+      "description": "List the piece-rendering requirements to find the parser-error one"
+    },
+    {
+      "at": "2026-12-11T17:01:12.623Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"^#\\+ \" specs/piece-rendering.…",
+      "tool": "toolu_01WnbFH7NzggUnjRuuFVjisP",
+      "description": "Show the headings and doctype lines of the capability spec"
+    },
+    {
+      "at": "2026-12-11T17:01:16.226Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_017uumUUFRVtyAkyyqAz47eQ",
+      "description": "List requirements still owed a test"
+    },
+    {
+      "at": "2026-12-11T17:01:19.341Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; node -e \"",
+      "tool": "toolu_01C9cLCmMWsvUDyTMYVmK7gB",
+      "description": "Check the doctype throw and whether other \"<!\" inputs crash with a TypeError"
+    },
+    {
+      "at": "2026-12-11T17:01:26.401Z",
+      "verb": "Ran",
+      "detail": "date -u; …/predictable-runtime-installed/bin/predictable agent …",
+      "tool": "toolu_019FTGy2QXHyG7fxx8huB5Cw",
+      "description": "Notify, then build an anonymised reproduction of the missed null dereference"
+    },
+    {
+      "at": "2026-12-11T17:01:33.445Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n -A3 '\"line\": 4[89]' tmp/sync.j…",
+      "tool": "toolu_019MhTcvGy5qNH24RjMgPJSA",
+      "description": "Confirm no finding at line 49, then report the missed null dereference"
+    },
+    {
+      "at": "2026-12-11T17:01:36.984Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01KHe2zBEEJbXtPQJ1bVceHq",
+      "description": "Rename reproduction to .js and retry the missed-defect report"
+    },
+    {
+      "at": "2026-12-11T17:01:44.208Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh issue list --state open --search \"p…",
+      "tool": "toolu_01Kg2PHwzncEVpt7MZPJKHqv",
+      "description": "Check for an existing issue about the parser crash"
+    },
+    {
+      "at": "2026-12-11T17:01:50.903Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01DbCBpxCG4MG4QuJKezzfuo",
+      "description": "Open an issue about the TypeError crash and the by-design doctype alert"
+    },
+    {
+      "at": "2026-12-11T17:01:55.007Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/tmp.XX01ftNI/reply.json <<'EOF'",
+      "tool": "toolu_012FeKDuKJATrUiqmwiJRNuW",
+      "description": "Write the session reply and send a final notice"
+    }
+  ]
 }
