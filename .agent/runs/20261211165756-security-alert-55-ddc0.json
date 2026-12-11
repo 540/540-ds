@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:57.168Z",
-  "updatedAt": "2026-12-11T17:08:39.723Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:59:27.686Z",
+      "text": "Alert #55: parse.mjs:46 doctype throw — checking whether it is by design"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:59:07.937Z",
@@ -376,5 +368,18 @@
       "tool": "toolu_012FeKDuKJATrUiqmwiJRNuW",
       "description": "Write the session reply and send a final notice"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:57.168Z",
+  "updatedAt": "2026-12-11T17:08:42.270Z"
 }
