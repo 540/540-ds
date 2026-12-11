@@ -244,6 +244,20 @@ describe('renderTalk', () => {
     expect(message).not.toContain('needs "rows"');
   });
 
+  it('lists every attribute value it cannot read instead of stopping at the first', async () => {
+    const message = await problems(`
+      <rev-slide id="y">
+        <rev-button disabled="maybe">x</rev-button>
+        <rev-bars label="b" rows='{oops'></rev-bars>
+        <rev-count value></rev-count>
+      </rev-slide>`);
+    expect(message).toContain('3 problems');
+    expect(message).toContain('disabled is true or false, not "maybe"');
+    expect(message).toContain('rows takes JSON');
+    expect(message).toContain('could not read "{oops"');
+    expect(message).toContain('value needs a value');
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
