@@ -36,6 +36,10 @@
     {
       "at": "2026-12-11T16:58:40.790Z",
       "text": "Alert #20: fromJson throws only validation TagErrors, caught by its caller; checking as false positive"
+    },
+    {
+      "at": "2026-12-11T16:58:50.789Z",
+      "text": "Writing anonymised reproduction for the fromJson false positive"
     }
   ],
   "steps": [
@@ -178,5 +182,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:57:21.408Z",
-  "updatedAt": "2026-12-11T17:06:33.796Z"
+  "updatedAt": "2026-12-11T17:06:47.173Z"
 }
