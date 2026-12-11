@@ -13,6 +13,7 @@ Hay tres contextos de tamaño:
 
 - **Web** (menos de 1024 px) y **web ancha** (desde 1024 px): los cuatro títulos crecen; cuerpo, interfaz y micro no cambian, porque un 16 se lee igual en un móvil que en un monitor. Cambia el **Viewport** en la barra superior para verlo.
 - **Proyección**: dentro de las diapositivas de una charla todo sube un punto para leerse desde el fondo de la sala. Actívalo con el selector **Escala** de la barra superior.
+- **Web dentro de proyección**: un elemento con `data-scale="web"` recupera la escala web (también la de escritorio) aunque esté dentro de una diapositiva. Lo usa la `Sheet`: dentro de la hoja el título M vuelve a 32 px, el cuerpo M a 16 y el S a 14, para que un diagrama con sus notas quepa entero.
 
 El *Statement* es fluido: ocupa el 5,1 % del ancho de la pantalla, entre 20 y 76 px.
 
