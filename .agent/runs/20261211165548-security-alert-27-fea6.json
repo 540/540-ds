@@ -36,6 +36,10 @@
     {
       "at": "2026-12-11T16:57:15.558Z",
       "text": "Alert #27: fromJson throw is the TagError validation channel, caught by its only caller; reporting false positive"
+    },
+    {
+      "at": "2026-12-11T16:58:21.032Z",
+      "text": "Alert #27 is a false positive (TagError is caught by its caller); commented, no code changed"
     }
   ],
   "steps": [
@@ -213,5 +217,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:55:48.806Z",
-  "updatedAt": "2026-12-11T17:04:45.622Z"
+  "updatedAt": "2026-12-11T17:05:55.136Z"
 }
