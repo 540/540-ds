@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:08.429Z",
-  "updatedAt": "2026-12-11T17:06:25.879Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:37.626Z",
+      "text": "Alert #37: checking whether a malformed image path escapes as URIError"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:58:17.910Z",
@@ -131,5 +123,18 @@
       "tool": "toolu_01Bgw1nWgYfCdEqJMajWLnNu",
       "description": "Write the session reply and peek at the background sync output"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:08.429Z",
+  "updatedAt": "2026-12-11T17:06:30.949Z"
 }
