@@ -36,6 +36,10 @@
     {
       "at": "2026-12-11T16:58:17.907Z",
       "text": "Alert #57: parse() throw at parse.mjs:65 is its intended TagError for unspaced attributes; documenting it in SPEC-026 with a test"
+    },
+    {
+      "at": "2026-12-11T16:59:10.732Z",
+      "text": "Throw at parse.mjs:65 is reachable but intended (TagError, already tested in tagParser.test.tsx); stating that contract in SPEC-026, no code change"
     }
   ],
   "steps": [
@@ -179,5 +183,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:56:50.137Z",
-  "updatedAt": "2026-12-11T17:05:35.242Z"
+  "updatedAt": "2026-12-11T17:07:57.121Z"
 }
