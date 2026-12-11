@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:39.525Z",
-  "updatedAt": "2026-12-11T17:05:13.240Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:58:07.336Z",
+      "text": "Alert #65 (rejectPath throw) looks like a false positive: the throw is the documented contract and every caller catches it. Reporting it to Predictable."
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:57:51.394Z",
@@ -100,9 +92,9 @@
       "at": "2026-12-11T17:00:37.747Z",
       "verb": "Ran",
       "detail": "cd /tmp; python3 -I -c \"",
+      "failed": true,
       "tool": "toolu_01MRxG6bJWXwpAA5iK5Zbjcu",
-      "description": "Extract the rejectPath finding from the analysis output",
-      "failed": true
+      "description": "Extract the rejectPath finding from the analysis output"
     },
     {
       "at": "2026-12-11T17:00:41.094Z",
@@ -167,5 +159,18 @@
       "tool": "toolu_01UoN4sSSDjHNAtTNHjpv6iW",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:39.525Z",
+  "updatedAt": "2026-12-11T17:05:16.302Z"
 }
