@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:59:02.284Z",
       "text": "Triaging code-scanning #35 (prepareTalk throw)"
+    },
+    {
+      "at": "2026-12-11T17:01:06.060Z",
+      "text": "Alert #35 is a false positive: prepareTalk's documented TagError, caught by every caller. No change; FP report refused (repro not reproduced)"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:58:02.667Z",
-  "updatedAt": "2026-12-11T17:07:40.874Z",
   "steps": [
     {
       "at": "2026-12-11T16:58:58.064Z",
@@ -133,9 +124,9 @@
       "at": "2026-12-11T16:59:39.107Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; sed -n 80,100p scripts/render/cli.mjs;…",
+      "failed": true,
       "tool": "toolu_01EQK9WgPd2FiKYKXbpSF885",
-      "description": "Confirm CLI handling and build an anonymised reproduction with a passing test",
-      "failed": true
+      "description": "Confirm CLI handling and build an anonymised reproduction with a passing test"
     },
     {
       "at": "2026-12-11T16:59:42.947Z",
@@ -249,5 +240,18 @@
       "tool": "toolu_01AcHgfoFKzDTtEJ8LRJG3F7",
       "description": "Notify the verdict, confirm a clean tree, and write the reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:58:02.667Z",
+  "updatedAt": "2026-12-11T17:12:06.871Z"
 }
