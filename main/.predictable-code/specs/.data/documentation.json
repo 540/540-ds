@@ -7,6 +7,6 @@
  [{"specId": "SPEC-1106",
    "name": "src/components/organisms/Deck/wheel.ts",
    "key": "specs/src/components/organisms/Deck/wheel.ts.spec.md"}],
- "newlyUndescribed": ["specs/src/components/organisms/Deck/wheel.ts.spec.md"],
+ "newlyUndescribed": [],
  "lastSyncUndescribed":
  ["specs/src/components/organisms/Deck/wheel.ts.spec.md"]}
