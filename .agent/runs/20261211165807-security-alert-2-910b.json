@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:59:39.010Z",
       "text": "Alert #2 (asImage throw) looks like a false positive: the TagError is caught by its only caller. Reporting it to Predictable."
+    },
+    {
+      "at": "2026-12-11T17:00:59.701Z",
+      "text": "Alert #2 is a false positive and the current analysis no longer reports it. No code changed."
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:58:07.935Z",
-  "updatedAt": "2026-12-11T17:09:06.301Z",
   "steps": [
     {
       "at": "2026-12-11T16:59:21.426Z",
@@ -126,9 +117,9 @@
       "at": "2026-12-11T16:59:46.808Z",
       "verb": "Ran",
       "detail": "python3 - <<'E'",
+      "failed": true,
       "tool": "toolu_013C7XaWJmATVdVMn79oMAsZ",
-      "description": "Extract the asImage finding from the finished sync output",
-      "failed": true
+      "description": "Extract the asImage finding from the finished sync output"
     },
     {
       "at": "2026-12-11T16:59:50.127Z",
@@ -263,5 +254,18 @@
       "tool": "toolu_01Vdz8YYBaBhRsqED2EzJbAj",
       "description": "Confirm the tree is unchanged, tell the watcher the outcome, and write the reply"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:58:07.935Z",
+  "updatedAt": "2026-12-11T17:11:55.760Z"
 }
