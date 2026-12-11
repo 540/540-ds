@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:58:39.369Z",
-  "updatedAt": "2026-12-11T17:10:18.862Z",
+  "notices": [
+    {
+      "at": "2026-12-11T17:00:05.753Z",
+      "text": "Alert #76: renderIsland throw is the specified, tested contract; checking spec links"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:59:50.097Z",
@@ -131,5 +123,18 @@
       "tool": "toolu_01A69oXMXghtrSCBYrztxQmF",
       "description": "Write the final reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:58:39.369Z",
+  "updatedAt": "2026-12-11T17:10:21.475Z"
 }
