@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { describe, expect, it } from 'vitest';
@@ -247,6 +247,22 @@ describe('renderTalk', () => {
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
+  });
+
+  it('rejects a page whose styles would load a file from outside', async () => {
+    const cache = path.join(root, 'node_modules/.cache');
+    mkdirSync(cache, { recursive: true });
+    const copy = mkdtempSync(path.join(cache, 'pieces-'));
+    try {
+      cpSync(pieces, copy, { recursive: true });
+      const manifest = JSON.parse(readFileSync(path.join(copy, 'manifest.json'), 'utf8'));
+      appendFileSync(path.join(copy, manifest.base.css), "\n.remote { background: url('https://example.com/a.webp'); }\n");
+      const rendering = renderTalk(STATIC_TALK, { pieces: copy, baseDir, origin: 'test' });
+      await expect(rendering).rejects.toBeInstanceOf(TagError);
+      await expect(rendering).rejects.toThrow('the page would need files from outside: https://example.com/a.webp');
+    } finally {
+      rmSync(copy, { recursive: true, force: true });
+    }
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
