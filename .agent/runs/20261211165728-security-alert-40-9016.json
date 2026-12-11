@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T16:58:46.279Z",
       "text": "Alert #40 (walk in render/core): checking whether it is a false positive"
+    },
+    {
+      "at": "2026-12-11T16:59:00.180Z",
+      "text": "Tracing which prop types can reach walk with a non-list"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:57:28.681Z",
-  "updatedAt": "2026-12-11T17:06:36.951Z",
   "steps": [
     {
       "at": "2026-12-11T16:58:33.757Z",
@@ -203,9 +194,9 @@
       "at": "2026-12-11T16:59:32.357Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; node -e '",
+      "failed": true,
       "tool": "toolu_01Gup2ccFPnRXYkaquP5T139",
-      "description": "Extract the walk finding from the sync result",
-      "failed": true
+      "description": "Extract the walk finding from the sync result"
     },
     {
       "at": "2026-12-11T16:59:35.915Z",
@@ -270,5 +261,18 @@
       "tool": "toolu_01JNr5eSUhzPu4YcNdaJNS93",
       "description": "Write the run's reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:57:28.681Z",
+  "updatedAt": "2026-12-11T17:07:12.244Z"
 }
