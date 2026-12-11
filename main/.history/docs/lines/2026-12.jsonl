@@ -2,3 +2,4 @@
 {"v":1,"at":"2026-12-02T09:33:37.000Z","commit":"440108cc95366cb85fa0d8e854c7178f438a25a1","surface":151,"undocumented":15,"stale":[]}
 {"v":1,"at":"2026-12-02T09:42:22.000Z","commit":"4d5a73971fbc34a1e149c60420da95a1b24186df","surface":151,"undocumented":11,"stale":[]}
 {"v":1,"at":"2026-12-06T19:42:32.000Z","commit":"e3e97b582a2d5f29799cdc23e67d26b2ff57853c","surface":151,"undocumented":0,"stale":[]}
+{"v":1,"at":"2026-12-11T16:55:08.000Z","commit":"c2bb135f5cf7708e48f16c1cb9596f35d7566d1e","surface":153,"undocumented":1,"stale":[{"specId":"SPEC-684","name":"Component prop vocabularies"},{"specId":"SPEC-826","name":"Page building blocks"}]}
