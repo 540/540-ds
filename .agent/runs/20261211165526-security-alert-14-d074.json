@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:55:27.475Z",
-  "updatedAt": "2026-12-11T17:04:28.617Z",
+  "notices": [
+    {
+      "at": "2026-12-11T16:56:59.920Z",
+      "text": "Alert #14 (fromJson throw) is intended TagError validation, caught by its only caller; reporting false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-11T16:56:39.817Z",
@@ -121,9 +113,9 @@
       "at": "2026-12-11T16:57:09.304Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "failed": true,
       "tool": "toolu_011hyTQZh1tdwEaqFk1BYMm7",
-      "description": "Read remaining report flags and find the fromJson findings in the sync result",
-      "failed": true
+      "description": "Read remaining report flags and find the fromJson findings in the sync result"
     },
     {
       "at": "2026-12-11T16:57:12.448Z",
@@ -202,5 +194,18 @@
       "tool": "toolu_01PNk7vzgcranFJrZTdwcR12",
       "description": "Confirm the working tree is untouched and write the reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:55:27.475Z",
+  "updatedAt": "2026-12-11T17:04:31.288Z"
 }
