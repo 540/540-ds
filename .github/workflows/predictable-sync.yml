@@ -22,9 +22,7 @@
 # it describes and who asked, and `<branch>/.predictable-code/` holds the datasets. It never commits
 # to your code's branches and opens no pull request for an analysis. A fix, an authored spec or its
 # documentation is a change to your code, so each of those is proposed as a pull request on its
-# own branch. Where the repository agent merges approved pull requests in a TRAIN (v105), the train
-# is one more such branch, `predictable/merge-train/<run>`, which merges those pull requests' approved
-# heads; their own branches are never pushed to. An analysis asks no model and is never handed a model key of yours: only a fix, a
+# own branch. An analysis asks no model and is never handed a model key of yours: only a fix, a
 # spec whose requirements a model writes, or a run that writes the specs' missing descriptions —
 # each one started by a person — reads the key of the agent engine you chose: an `ANTHROPIC_API_KEY`
 # secret for Claude Code, `OPENAI_API_KEY` for Codex, `COPILOT_GITHUB_TOKEN` for GitHub Copilot
@@ -37,7 +35,7 @@
 # The stamp below is how the Control Center knows whether this repository is running a
 # current copy. It is compared as a NUMBER, never as a diff, so your own edits to this
 # file — a bigger `runner:`, a different `heap_mb` — are yours and are left alone.
-# predictable-workflow-version: 109
+# predictable-workflow-version: 111
 name: Predictable Code
 # EACH RUN NAMES ITS TARGET (v94, #2917), so the Control Center finds the run a dispatch started
 # among several started together — a crew's agents dispatch side by side (`RUN_TITLE_PREFIX`).
@@ -256,6 +254,9 @@ permissions:
   contents: write
   id-token: write
   pull-requests: write
+  # v111 (#3711): an analysis uploads its findings to code scanning, so GitHub's Security tab and a
+  # pull request's annotations show them.
+  security-events: write
 
 # One run at a time per ref, whatever it is. Two syncs in one tree is a documented
 # hazard, and so is a fix beside a sync — the fix's own edits leave a sync running as it
@@ -3914,6 +3915,30 @@ jobs:
           set -euo pipefail
           echo "the analysis stopped at its time bound; what it built is kept below"
 
+      # OUR FINDINGS IN GITHUB'S SECURITY TAB (v111, #3711): a sync that completed uploads the SARIF it
+      # wrote (`Persistence.sarifExportPath`, the GitHub subset of `PredictableSarif/GitHub.lean`) to
+      # code scanning under its own category. Never a reason for the run to fail: a repository whose
+      # plan has no code scanning refuses the upload, and the analysis stands without it.
+      - name: Find the findings for code scanning
+        id: sarif
+        if: always() && inputs.command == 'sync' && steps.analyse.outcome == 'success'
+        run: |
+          set -euo pipefail
+          f=""
+          # Read whole, never through `head`: a reader that stops early fails the step (SIGPIPE).
+          for found in $(find .predictable-code -path '*/verification/findings.sarif' -type f 2>/dev/null || true); do
+            f="$found"
+            break
+          done
+          echo "sarif=$f" >> "$GITHUB_OUTPUT"
+      - name: Upload the findings to code scanning
+        if: always() && steps.sarif.outputs.sarif != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.sarif.outputs.sarif }}
+          category: predictable-code
+
       # Kept whatever the run's outcome: a store holds only entries keyed by what they were made
       # from, so what a failed run wrote is as right as what a green one did.
       - name: Keep what this analysis can reuse
@@ -4251,14 +4276,13 @@ jobs:
             PUSHES=$(jq -r '.pushes | length' "$AGENT_FILE" | tr -cd '0-9')
             # A PUSH ONLY FOR A PULL REQUEST OF THIS REPOSITORY, onto its own head — opened, a comment
             # mentioning the agent, the agent's own one left conflicting (#2685), or one whose review
-            # owes tests (#3019), the approved one being merged one at a time (v109, #3593), or one of
-            # the agent's own whose check failed (v107, #3535) — never the
+            # owes tests (#3019), or one of the agent's own whose check failed (v107, #3535) — never the
             # default branch (#2599 review). The event's kind is read from the run's id, which the
             # Control Center dispatched as `target`, and the default branch from the dispatch: neither
             # from anything the agent's session could have written.
             PC_MAY_PUSH=no
             case "${PC_TARGET}" in
-              [0-9]*-pull-request-opened-*|[0-9]*-pull-request-comment-*|[0-9]*-pull-request-conflict-*|[0-9]*-pull-request-tests-*|[0-9]*-pull-request-merge-*)
+              [0-9]*-pull-request-opened-*|[0-9]*-pull-request-comment-*|[0-9]*-pull-request-conflict-*|[0-9]*-pull-request-tests-*)
                 [ -n "${PC_DEFAULT_BRANCH}" ] && [ "${PC_BRANCH}" != "${PC_DEFAULT_BRANCH}" ] && PC_MAY_PUSH=yes
                 ;;
               [0-9]*-ci-failed-[0-9]*-*)
@@ -4284,41 +4308,6 @@ jobs:
                 echo "the push to ${BRANCH} failed" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
               fi
             fi
-            # THE MERGE TRAIN (v105, #3464): the train `predictable agent train open` recorded is this
-            # run's OWN branch, `predictable/merge-train/<run>` and nothing else, pushed with the
-            # plane's push token and opened through the ONE opener onto the default branch, never
-            # the branch this ran on. Its members' own branches are never pushed here: a new commit
-            # there would void the approval the train carries. Drops and merges are forwarded as the
-            # driver held them; the plane comments on what was dropped or left out and merges a green
-            # train itself, with a merge commit.
-            : > "${RUNNER_TEMP}/pc-agent-train-opened.json"
-            if [ "$(jq -r '.train.opened.branch // ""' "$AGENT_FILE")" != "" ]; then
-              BRANCH=$(jq -r '.train.opened.branch' "$AGENT_FILE")
-              TITLE=$(jq -r '.train.opened.title // "Merge train"' "$AGENT_FILE")
-              if [ "$BRANCH" != "predictable/merge-train/${PC_TARGET}" ]; then
-                echo "the train ${BRANCH} is not predictable/merge-train/${PC_TARGET}" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
-              elif ! git rev-parse --verify --quiet "refs/heads/${BRANCH}" >/dev/null; then
-                echo "the train ${BRANCH} was recorded but never committed" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
-              elif ! push_or_explain; then
-                echo "the train ${BRANCH} could not be pushed" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
-              else
-                jq -r '.train.opened.body // ""' "$AGENT_FILE" > "${RUNNER_TEMP}/pc-agent-train-body.md"
-                PC_TRAIN_OPENED=$(open_pull_request "$BRANCH" "$TITLE" "${RUNNER_TEMP}/pc-agent-train-body.md" \
-                  "" "" "${PC_DEFAULT_BRANCH:-${PC_BRANCH}}" || true)
-                printf '%s\n' "$PC_TRAIN_OPENED"
-                PC_TRAIN_URL=$(printf '%s\n' "$PC_TRAIN_OPENED" | grep -o 'https://[^ ]*/pull/[0-9][0-9]*' | tail -n 1 || true)
-                PC_TRAIN_NUMBER=$(printf '%s' "$PC_TRAIN_URL" | sed -n 's|.*/pull/\([0-9][0-9]*\)$|\1|p')
-                if [ -z "$PC_TRAIN_NUMBER" ]; then
-                  echo "the train ${BRANCH} was pushed and its pull request could not be opened" >> "${RUNNER_TEMP}/pc-agent-notes.txt"
-                else
-                  jq -c --arg number "$PC_TRAIN_NUMBER" --arg url "$PC_TRAIN_URL" \
-                    '.train.opened | {number: ($number | tonumber), url: $url, branch, members: (.members // []),
-                      leftOut: (.leftOut // []), resolved: (.resolved // []), rebuilds: (.rebuilds // null)}' \
-                    "$AGENT_FILE" > "${RUNNER_TEMP}/pc-agent-train-opened.json"
-                fi
-              fi
-            fi
-            [ -s "${RUNNER_TEMP}/pc-agent-train-opened.json" ] || echo 'null' > "${RUNNER_TEMP}/pc-agent-train-opened.json"
             # ENGINE REPORTS (v84): a mistake of Predictable's own the session met, recorded with
             # `predictable report` as an anonymised reproduction project the agent wrote — never this
             # repository's code — and held by the driver. Forwarded as they are; the Control Center
@@ -4327,15 +4316,12 @@ jobs:
             jq -n --slurpfile agent "$AGENT_FILE" \
               --slurpfile opened "${RUNNER_TEMP}/pc-agent-opened.ndjson" \
               --slurpfile pushed "${RUNNER_TEMP}/pc-agent-pushed.ndjson" \
-              --slurpfile trainOpened "${RUNNER_TEMP}/pc-agent-train-opened.json" \
               --rawfile notes "${RUNNER_TEMP}/pc-agent-notes.txt" \
               --arg run "${PC_TARGET}" \
               '($agent[0]) as $a |
                ([$a.refused[]?] + ($notes | split("\n") | map(select(. != "")))) as $left |
-               (if ($a.train // null) == null and $trainOpened[0] == null then null
-                else {opened: $trainOpened[0], dropped: ($a.train.dropped // []), merged: ($a.train.merged // [])} end) as $train |
                {run: $run, result: {
-                 outcome: (if $a.outcome == "acted" and ($a.comments | length) == 0 and ($a.labels | length) == 0 and (($a.issues // []) | length) == 0 and (($a.engineReports // []) | length) == 0 and ($opened | length) == 0 and ($pushed | length) == 0 and ($a.avatarSvg == null) and (($a.crew // []) | length) == 0 and (($a.merges // []) | length) == 0 and (($a.closes // []) | length) == 0 and ($train == null or ($train.opened == null and ($train.dropped | length) == 0 and ($train.merged | length) == 0)) then "nothing" else $a.outcome end),
+                 outcome: (if $a.outcome == "acted" and ($a.comments | length) == 0 and ($a.labels | length) == 0 and (($a.issues // []) | length) == 0 and (($a.engineReports // []) | length) == 0 and ($opened | length) == 0 and ($pushed | length) == 0 and ($a.avatarSvg == null) and (($a.crew // []) | length) == 0 and (($a.merges // []) | length) == 0 and (($a.closes // []) | length) == 0 and (($a.approves // []) | length) == 0 then "nothing" else $a.outcome end),
                  title: ($a.title // null),
                  summary: ($a.summary // ""),
                  reason: (if ($left | length) > 0 then ((if $a.reason then $a.reason + "; " else "" end) + "left out: " + ($left | join("; "))) else $a.reason end),
@@ -4345,15 +4331,15 @@ jobs:
                  # suggested for the repository, each held by the driver and again by the plane.
                  avatarSvg: ($a.avatarSvg // null),
                  crew: ($a.crew // []),
-                 # THE MERGES OF A MERGE SESSION (v99, #3088): the pull requests a person handed it that
-                 # `predictable agent merge` merged, already on GitHub; the plane records them.
+                 # THE MERGES OF A MAINTENANCE SESSION (v99; #3689): the approved pull requests the
+                 # plane could not merge that `predictable agent merge` merged, already on GitHub.
                  merges: ($a.merges // []),
                  # THE CLOSES (v107, #3535): issues and pull requests of its own it closed on
                  # evidence, held by the driver; the plane checks the evidence, comments and closes.
                  closes: ($a.closes // []),
-                 # THE MERGE TRAIN (v105, #3464): the train this run opened (pushed and opened above), the
-                 # members it dropped from a red train, and the trains it merged.
-                 train: $train,
+                 # THE APPROVALS OF ITS HOTFIXES (v110, #3689): its own pull requests that asked a
+                 # person and that this session approved, held by the driver; the plane lifts the hold.
+                 approves: ($a.approves // []),
                  timedOut: ($a.timedOut // false),
                  pullRequests: $opened, pushes: $pushed}}' \
               > "${RUNNER_TEMP}/pc-agent-report.json"
