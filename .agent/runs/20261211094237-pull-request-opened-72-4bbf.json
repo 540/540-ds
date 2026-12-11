@@ -1,0 +1,30 @@
+{
+  "id": "20261211094237-pull-request-opened-72-4bbf",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 72,
+    "title": "Steps: las tarjetas por pasos dentro de una rejilla siguen los pasos",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/72",
+    "ref": "fix/steps-grid-islands",
+    "sha": "b51bc830bb2a38a51d9e7d35ce18712e93b9860d",
+    "body": "## Qué cambia\n\n- En una charla generada, las tarjetas por pasos dentro de una rejilla (`Steps` › `Stack` › `Grid` › `GridItem` › `Step` › `Card`) ahora siguen la flecha, como ya pasaba en React. Antes se veían todas desde el principio y el render avisaba.\n- `Grid` y `Stack` llevan un script que solo se carga cuando tienen pasos de `Steps` dentro (`carriesSteps` en el manifiesto). Fuera de un `Steps` siguen siendo HTML sin JavaScript y nunca son una isla por sí solos (`scripts/build-pieces.mjs`, `scripts/render/core.mjs`).\n- El aviso del render solo salta ya con otros envoltorios (`Card`, `Section`…) y propone `<rev-stack>`, `<rev-grid>` o `<rev-grid-item>`.\n- La parada `tres-tarjetas` de la plantilla no cambia: su forma ya pasa sin avisos. También dejan de avisar `ContextCards` y la parada de `Bars` dentro de una rejilla.\n- Ficha de `Steps`: qué puede ir entre `Steps` y `Step`, con un ejemplo de cuatro tarjetas, y cómo se combina `PanelStack` con `from`, `to` y `collapse`, con su ejemplo.\n- La historia de `Steps` usa `Stack`, `Grid` y `GridItem` en vez de un `div` con estilos escritos a mano.\n- Normas, `README.md` y `scripts/render/CONTRATO.md` actualizados.\n\n## Por qué\n\nEn las pruebas locales, la sesión copiaba la parada de la plantilla, recibía el aviso y lo esquivaba con un `PanelStack` que repetía la rejilla una vez por paso.\n\n## Dónde verlo\n\n- Storybook: Organismos → Steps → Cuatro tarjetas.\n- Nueva prueba en `src/render.test.ts`: una rejilla dentro de `Steps`, sin avisos, con una sola isla, y la flecha enciende la siguiente tarjeta.\n- `/prueba-540-ds` con una charla de diez paradas y cuatro tarjetas por pasos: la sesión montó la rejilla una sola vez con un `Step` en cada `GridItem`, y el render terminó sin avisos.\n\n## Comprobaciones\n\nPasan tipos, lint, render en servidor, islas, Storybook, render, metadatos del MCP (`--strict`), MCP y `check:pieces`. `check:islands` sigue fallando en «Count climbs to its value when it comes into view», igual que en `main`.\n\nToca rutas de infraestructura (`scripts/`, `src/render.test.ts`), así que necesita revisión técnica.\n\nCloses #69",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-11T09:42:37.708Z",
+  "updatedAt": "2026-12-11T09:42:37.708Z"
+}
