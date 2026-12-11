@@ -36,6 +36,10 @@
     {
       "at": "2026-12-11T16:59:27.686Z",
       "text": "Alert #55: parse.mjs:46 doctype throw — checking whether it is by design"
+    },
+    {
+      "at": "2026-12-11T16:59:46.824Z",
+      "text": "Throw at parse.mjs:46 is the intended TagError, caught by renderTalk/CLI — reporting false positive"
     }
   ],
   "steps": [
@@ -381,5 +385,5 @@
     "model": null
   },
   "startedAt": "2026-12-11T16:57:57.168Z",
-  "updatedAt": "2026-12-11T17:08:42.270Z"
+  "updatedAt": "2026-12-11T17:09:18.012Z"
 }
