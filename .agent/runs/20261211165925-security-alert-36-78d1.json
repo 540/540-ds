@@ -36,21 +36,12 @@
     {
       "at": "2026-12-11T17:00:37.668Z",
       "text": "Alert #36: renderBody may throw — reviewing it"
+    },
+    {
+      "at": "2026-12-11T17:00:59.690Z",
+      "text": "Throw at core.mjs:566 is a guard every mark fill removes; reporting false positive"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:59:26.123Z",
-  "updatedAt": "2026-12-11T17:11:18.707Z",
   "steps": [
     {
       "at": "2026-12-11T17:00:26.955Z",
@@ -150,5 +141,18 @@
       "tool": "toolu_01ETz5vmCysBjsPstCn7tjhJ",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:59:26.123Z",
+  "updatedAt": "2026-12-11T17:11:53.213Z"
 }
