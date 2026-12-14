@@ -9,14 +9,14 @@ predictable: spec
 <!-- predictable:module-summary=Core defines the rendering engine that parses talk content and walks/encodes components into the HTML and props used to render a piece, including the error-raising checks that validate talk structure. -->
 **Areas:** Runtime
 
-`core.mjs` — Core. Checks: “`extractTalk` throws `TagError` when the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is greater than 1.” and 3 more. 7 requirements: 3 violated, 4 verified. 49 stated failures.
+`core.mjs` — Core. Checks: “`extractTalk` throws `TagError` when the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is greater than 1.” and 3 more. 7 requirements: 3 violated, 4 verified. 48 stated failures.
 
 3 findings reachable from current code (2 distinct problems — each counted where it happens and again at the caller that reaches it) produced no requirement — on `describe` (1): the analysis reports a reachable failure; on `walk` (1): the analysis reports a reachable failure.
 
 ### Declarations
 
 `core.mjs` — Declares 24 functions:
-- `extractTalk`(`source`, `origin`) — can be rejected with the error "Error" when `the length of the blocks is greater than 1`; throws `TagError` when either (the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is greater than 1) or (the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is at most 1 and `trim`(`outside`) returns true) [verified]
+- `extractTalk`(`source`, `origin`) — throws `TagError` when either (the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is greater than 1) or (the `length` of `blocks` is present and is not falsy and the `length` of `blocks` is at most 1 and `trim`(`outside`) returns true) [verified]
 - `typeAttr`(`attrs`) — internal, no requirement inferred
 - `lineOf`(`source`, `pos`) — internal, no requirement inferred
 - `prepareTalk`(`source`, `_pattern`) — requires the `length` of `errors` is missing or falsy [verified]; can fail with the error `Error`; can be rejected with the error "Error" — it delegates to `fromAttr`, which enforces that precondition; can be rejected with the error "Error" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error "Error" — it delegates to `asNumber`, which enforces that precondition; can be rejected with the error "Error" — it delegates to `markup`, which enforces that precondition; can be rejected with the error "Error" — it delegates to `fromJson`, which enforces that precondition; can be rejected with the error "Error" — it delegates to `asLibraryImage`, which enforces that precondition; can fail with the error `TagError` — one of 2 ways `prepareTalk` can raise this error, each with its own row
@@ -38,7 +38,7 @@ predictable: spec
 - `renderBody`(`nodes`, `_pattern`) — requires `includes`(`body`, "<ds-mark") returns false [verified]; `used` is a lazy sequence and is consumed twice
 - `walk`(`nodes`, `visit`) — internal, no requirement inferred
 
-A `[verified]` requirement is one the operation checks itself.
+A `[verified]` requirement is one the operation checks itself. An `[informal]` one is one the analysis could not find the check for. A `[read-from-code]` one states what the code does and is not checked mechanically.
 
 ### Notation
 
@@ -47,10 +47,16 @@ A requirement is a condition an operation needs in order not to fail in the way 
 `implemented` — the operation exists in the code; every machine-written row carries it.
 
 Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.
+`[implemented, informal]` — the analysis could not find where this is checked. This does not mean something is wrong.
+`[implemented, read-from-code]` — no mechanical check applies to this row: it states what the code does, read from the code, and the prover is not asked about it. Where the analysis has something to say about the same condition, it says it in its own row below.
+`[implemented, held]` — our generated inputs reached this and nothing broke. That is evidence under those inputs, not a proof.
+`[implemented, unexercised]` — execution never reached this, so nothing is known about it: either our generated inputs did not reach it, or they could not be run.
+`[unlocated]` — this row names a declaration the run could not locate in your source, so nothing was checked about it. The requirement is recorded; what is missing is the code it is about.
 `[implemented, violated]` — the analysis found a case where the condition fails.
+`[implemented, agent-verified]` — an agent reviewed its own fix and believes it holds; weaker than a proof, counted separately.
 `[implemented, stated-failure]` — the operation is stated to fail with a named error — a behaviour it has, and one this analysis did not settle as prevented.
 `[verified]` on the card above and `[implemented, verified]` on a row below are one state;
-likewise for the other 2.
+likewise for the other 8.
 
 On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name.
 
@@ -110,8 +116,8 @@ Calling `asNumber` can fail with the error `Error`.
 
 #### core.extractTalk <!-- predictable:group -->
 
-##### REQ-0004 [implemented, stated-failure]
-When `extractTalk` is called, if `the length of the blocks is greater than 1` then the call is rejected with the error "Error".
+##### REQ-0004 [implemented, read-from-code]
+`core.extractTalk` throws a `TagError` saying "only one <script type='text/rev'> per page" when `source` holds more than one `<script type="text/rev">` block.
 
 <!-- predictable:inferred -->
 
@@ -607,6 +613,11 @@ Calling `resolveNodes` can be rejected with the error "Error" — it delegates t
 - **Code locations:** [scripts/render/core.mjs:164-175](../../../scripts/render/core.mjs#L164-L175)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/REQ-0048.md -->
+
+#### no declaration recorded <!-- predictable:group -->
+
+##### REQ-0049
+`core.extractTalk` throws a `TagError` saying "the whole talk goes inside it" when `source` holds exactly one `<script type="text/rev">` block and, once that block, HTML comments, the page shell (doctype, html, head, body, meta) and `<script src=…>` tags are removed, any non-blank text remains.
 
 ### Analysis
 
