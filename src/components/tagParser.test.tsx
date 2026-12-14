@@ -52,6 +52,24 @@ describe('tag document parser', () => {
     }
   });
 
+  it('says where each malformed document fails, as "<origin> <line>:<column>: "', () => {
+    const cases: [string, string][] = [
+      ['x\n  <!-- open', 'doc 2:3: comment never closed'],
+      ['<p></ p>', 'doc 1:4: malformed closing tag'],
+      ['<!doctype html>', 'doc 1:1: a tag document is a fragment; the renderer writes the page shell'],
+      ['<p a="1"b="2"></p>', 'doc 1:9: attributes of <p> need spaces between them'],
+      ['<p =1></p>', 'doc 1:4: malformed attribute in <p>'],
+      ['<p a=1 a=2></p>', 'doc 1:8: <p> repeats the attribute a'],
+      ['<p><q></q>', 'doc 1:1: <p> is never closed'],
+      ['<p>a &nope; b</p>', 'doc 1:4: unknown entity &nope;'],
+      ['<p t="&nope;"></p>', 'doc 1:4: unknown entity &nope;'],
+    ];
+    for (const [source, message] of cases) {
+      expect(() => parse(source, 'doc'), source).toThrow(TagError);
+      expect(() => parse(source, 'doc'), source).toThrow(new TagError(message));
+    }
+  });
+
   it('tidy collapses whitespace, trims the ends and drops spaces between block tags', () => {
     const text = (value: string) => ({ type: 'text', value });
     const el = (name: string) => ({ type: 'element', name, attrs: [], children: [], at: '1:1' });
@@ -59,5 +77,15 @@ describe('tag document parser', () => {
     expect(tidy([el('rev-a'), text(' \n '), el('rev-b')])).toEqual([el('rev-a'), el('rev-b')]);
     expect(tidy([el('b'), text(' '), el('i')])).toEqual([el('b'), text(' '), el('i')]);
     expect(tidy([text('   ')])).toEqual([]);
+  });
+
+  it('tidy keeps a lone space only between inline nodes, treating template as a block', () => {
+    const text = (value: string) => ({ type: 'text', value });
+    const el = (name: string) => ({ type: 'element', name, attrs: [], children: [], at: '1:1' });
+    expect(tidy([el('b'), text(' '), text('x')])).toEqual([el('b'), text(' '), text('x')]);
+    expect(tidy([el('template'), text(' '), el('b')])).toEqual([el('template'), el('b')]);
+    expect(tidy([el('b'), text(' '), el('rev-a')])).toEqual([el('b'), el('rev-a')]);
+    expect(tidy([text(' '), el('b')])).toEqual([el('b')]);
+    expect(tidy([text('  a  '), el('b'), text(' b  ')])).toEqual([text('a '), el('b'), text(' b')]);
   });
 });
