@@ -11,7 +11,7 @@
     "sha": "e7d35d8217a6172c226aa3fa983cf25eefb5bbab",
     "body": "Gracias, el punto 1 está resuelto: los tests ahora van en `tagParser.test.tsx`.\n\nSiguen pendientes:\n\n1. **`RangeError` en referencias numéricas.** `parse.mjs:9` sigue llamando a `String.fromCodePoint` sin comprobar el rango, y la spec describe ese fallo como si fuera el comportamiento correcto. Hay que cambiar `decode` para que lance `TagError(\"<where>: invalid character reference &#…;\")` cuando el número sea mayor que 0x10FFFF, añadir un caso al test (por ejemplo `&#1114112;`) y actualizar la spec. Si se deja para otro PR, al menos hay que quitar esa frase de la spec.\n2. **Descripción del PR.** Todavía dice que los tests van en `src/render.test.ts`; hay que actualizarla.\n3. **Opcional:** el nuevo test de mensajes repite casos del test anterior (doctype, atributos sin espacio, atributo repetido, cierre mal formado). Se podrían fusionar en un solo test que compruebe el mensaje completo con la posición.\n\nRecordatorio: #84 y #85 tocan el mismo `parse.mjs.spec.md`, así que habrá que rebasar después de la primera que entre.\n"
   },
-  "state": "running",
+  "state": "acted",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. This is feedback on one of your own pull requests. Address what it asks on this branch: make the changes, check them with Predictable Code, push them with `predictable agent push`, and reply on the pull request saying what you changed — or, where you disagree, why. Messages that arrive while you work are more feedback on the same pull request. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
@@ -267,13 +267,46 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_015NyFf2CLcEPbGk5BFBKqyF",
       "description": "Open an issue tracking the RangeError in decode"
+    },
+    {
+      "at": "2026-12-14T11:01:06.965Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/newbody.md <<'EOF'",
+      "tool": "toolu_019QtcNA5DXHSNP4HQVvaqSK",
+      "description": "Update PR #81's description to name tagParser.test.tsx"
+    },
+    {
+      "at": "2026-12-14T11:01:16.285Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; cat > /tmp/c…",
+      "tool": "toolu_01JJXpk2DB457u5Npg6Xebjz",
+      "description": "Reply on PR #81 and write the run's reply file"
     }
   ],
   "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
+  "actions": [
+    {
+      "kind": "issue",
+      "number": 102,
+      "url": "https://github.com/540/540-ds/issues/102",
+      "title": "parse.mjs: una referencia numérica por encima de U+10FFFF lanza RangeError, no TagError"
+    },
+    {
+      "kind": "comment",
+      "on": "pull-request",
+      "number": 81,
+      "url": "https://github.com/540/540-ds/pull/81#issuecomment-7696416857"
+    },
+    {
+      "kind": "push",
+      "branch": "predictable/agent/20261211165851-security-alert-56-4de5/parse-tagerror-spec",
+      "number": 81,
+      "sha": "ef018ccff631befd02381dc312cde2329b2e8487"
+    }
+  ],
+  "title": "Addressed #81 review",
+  "summary": "Pushed to #81: merged the duplicate malformed-document tests into one full-message test, and removed the RangeError sentence from the SPEC-026 description; updated the #81 description; opened a bug issue for decode's RangeError; replied on #81.",
+  "runUrl": "https://github.com/540/540-ds/actions/runs/49270483876",
   "reportMistakes": true,
   "ranAs": {
     "id": "maintainer",
@@ -281,5 +314,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T10:58:08.913Z",
-  "updatedAt": "2026-12-14T11:01:04.199Z"
+  "updatedAt": "2026-12-14T11:01:31.325Z"
 }
