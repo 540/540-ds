@@ -251,7 +251,7 @@ describe('renderTalk', () => {
 
   it('rejects a call without the pieces folder before reading anything', async () => {
     await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
-    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.not.toBeInstanceOf(TagError);
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.toThrow('renderTalk needs the pieces folder');
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
