@@ -153,20 +153,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:58:37.456Z",
-  "updatedAt": "2026-12-14T10:00:11.769Z",
+  "notices": [
+    {
+      "at": "2026-12-14T10:00:17.238Z",
+      "text": "Addressing #76 review: tightening the pieces test and describing renderTalk's failure contract in SPEC-006"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-14T09:59:50.848Z",
@@ -202,6 +194,26 @@
       "detail": "git diff origin/main --stat; grep -n \"TagError\" src/render.test…",
       "tool": "toolu_01YG1v6c1Zer5yqTR83VvK5E",
       "description": "See what this branch still changes against main and how tests use TagError"
+    },
+    {
+      "at": "2026-12-14T10:00:14.119Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent n…",
+      "tool": "toolu_01Q84QaTvcNgVi9kWcveUw5x",
+      "description": "Tell the watcher what I am doing; inspect a stray spec diff"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:58:37.456Z",
+  "updatedAt": "2026-12-14T10:00:20.297Z"
 }
