@@ -8,6 +8,61 @@ Un bloque que **se recorre por pasos con el teclado o la rueda**: la misma flech
 
 Lo que aún no toca no se ve, y entra con opacidad y un desplazamiento de 12 px.
 
+## Qué va entre Steps y Step
+
+Entre el bloque y sus pasos solo pueden ir piezas de maquetación que dejan pasar los pasos:
+
+- **Stack**, para poner una cabecera sobre una rejilla o una frase debajo.
+- **Grid** y **GridItem**, para que cada tarjeta de una rejilla entre en su paso: el `Step` va **dentro** del `GridItem`, envolviendo la tarjeta.
+- **PanelStack**, para turnar versiones de un bloque.
+
+Cualquier otra pieza (una `Card`, un `Section`…) corta los pasos: lo que tenga dentro se queda siempre a la vista y el render avisa. Dentro de un `Step` sí puede ir cualquier pieza, como la `Card` del ejemplo.
+
+```tsx
+<Steps total={4}>
+  <Stack>
+    <SectionHeader title="Cuatro tarjetas que entran una a una" align="center" />
+    <Grid>
+      {[1, 2, 3, 4].map((n) => (
+        <GridItem key={n} span={3}>
+          <Step from={n}>
+            <Card ordinal={`0${n}`} title={`Tarjeta ${n}`} align="center">
+              Dos frases sobre esta tarjeta.
+            </Card>
+          </Step>
+        </GridItem>
+      ))}
+    </Grid>
+  </Stack>
+</Steps>
+```
+
+Solo entra cada tarjeta nueva: no hace falta repetir la rejilla en un `PanelStack` con una copia por paso.
+
+## PanelStack: versiones que se turnan
+
+`PanelStack` pone sus `Step` uno encima de otro, en la misma celda: ocupa lo que ocupe el más alto y solo se ve el del paso. Sirve para un bloque que **cambia**, no para uno que **crece** (para eso, la rejilla de arriba).
+
+- Cada versión es un `Step` con `from` y `to`: la primera de `0` a donde empieza la segunda, la segunda desde ahí. Que no se solapen: `to` de una es `from` de la siguiente.
+- La última versión no lleva `to` si se queda hasta el final.
+- `collapse` va en un `Step` **fuera** de un `PanelStack` que no debe guardar su hueco mientras está oculto (una nota que aparece y empuja lo de debajo). Dentro de un `PanelStack` no hace falta: las versiones ya comparten celda.
+
+```tsx
+<Steps total={4}>
+  <Stack>
+    <PanelStack>
+      <Step from={0} to={3}>
+        <SectionHeader title="Título que presenta las tarjetas" align="center" />
+      </Step>
+      <Step from={3}>
+        <SectionHeader title="Otro título cuando ya están todas" align="center" />
+      </Step>
+    </PanelStack>
+    {/* la rejilla con sus Step */}
+  </Stack>
+</Steps>
+```
+
 ## Cuándo usarlo
 
 - Una parada que se cuenta por partes: cinco tarjetas que aparecen una a una, un diagrama que se enciende por fases, una lista que crece.
