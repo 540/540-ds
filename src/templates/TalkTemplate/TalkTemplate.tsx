@@ -522,20 +522,23 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
 
       <Slide id="zoom">
         <Steps total={2}>
-          <SectionHeader title="Un hito con detalle" description="Pulsa → para abrir la hoja y otra vez para cerrarla." align="center" />
+          <SectionHeader title="Un hito con detalle" description="Una frase que dice qué hito se amplía y por qué." align="center" />
           <Step from={1} to={2}>
             <Sheet kicker="Zoom · mes cuatro" title="El detalle ampliado" description="Una frase que dice qué se amplía.">
-              <Grid>
-                <GridItem span={6}>
-                  <Card title="Una tarjeta dentro de la hoja">Dos frases que explican el detalle.</Card>
-                </GridItem>
-                <GridItem span={6}>
-                  <Stack gap="s">
-                    <Question question={<><strong>Q1 · ¿Una pregunta del zoom?</strong> Con su matiz.</>} answer="La respuesta, en una frase." />
-                    <Question question={<><strong>Q2 · ¿Otra pregunta?</strong></>} answer="Otra respuesta corta." />
-                  </Stack>
-                </GridItem>
-              </Grid>
+              <Stack>
+                <Grid>
+                  <GridItem span={6}>
+                    <Card title="Antes" align="center">Dos frases sobre cómo era.</Card>
+                  </GridItem>
+                  <GridItem span={6}>
+                    <Card title="Después" align="center">Dos frases sobre cómo quedó.</Card>
+                  </GridItem>
+                </Grid>
+                <Stack gap="s">
+                  <Question question={<><strong>Q1 · ¿Una pregunta del zoom?</strong> Con su matiz.</>} answer="La respuesta, en una frase." />
+                  <Question question={<><strong>Q2 · ¿Otra pregunta?</strong></>} answer="Otra respuesta corta." />
+                </Stack>
+              </Stack>
             </Sheet>
           </Step>
         </Steps>

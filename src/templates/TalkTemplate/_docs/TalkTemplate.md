@@ -19,6 +19,7 @@ Es un **catálogo de paradas, no una charla para dar**: tiene muchas más parada
 1. Copia `TalkTemplate.tsx` con el nombre de la charla.
 2. Elige las paradas que cuentes y combínalas: ninguna forma por encima del 30 % y nunca dos iguales seguidas. Cada bloque lleva su `BlockTitle` con foto y al menos una parada con imagen.
 3. Cambia los textos y las fotos. Ningún estilo, ningún `style=`, ningún valor a mano.
+   Los textos de la plantilla son de muestra: dicen qué va en cada sitio, no cómo se maneja. Por ejemplo, en la parada `zoom` la flecha abre la hoja y la siguiente la cierra, pero eso no se escribe en pantalla.
 4. Repasa la lista final de las normas.
 
 ## Lo que no está (todavía)
