@@ -465,8 +465,13 @@ export async function renderBody(nodes, { manifest, load, warnings }) {
   const registry = rt.registryOf(...Object.values(modules));
   const h = rt.createElement;
   const info = (n) => manifest.components[n.component];
-  const isIsland = (n) => n.kind === 'component' && Boolean(info(n).island) && n.export === n.component;
+  // A carrier (Grid, Stack) has a script only to carry the steps of its Steps down to its Step pieces: never an island
+  const isIsland = (n) => n.kind === 'component' && Boolean(info(n).island) && !info(n).carriesSteps && n.export === n.component;
   const onClient = (n) => n.kind === 'html' || Boolean(info(n).island);
+  const carriers = Object.entries(manifest.tags)
+    .filter(([, t]) => manifest.components[t.component]?.carriesSteps)
+    .map(([tag]) => `<${tag}>`)
+    .join(', ');
   const readsSteps = (n) => {
     let found = false;
     walk([n], (m) => {
@@ -526,7 +531,7 @@ export async function renderBody(nodes, { manifest, load, warnings }) {
     for (const n of list) {
       const inTree = typeof n !== 'string' && (ctx.svg || (ctx.steps && readsSteps(n) && onClient(n)));
       if (typeof n !== 'string' && ctx.steps && !inTree && readsSteps(n)) {
-        warnings.push(`${n.at}: <${n.tag ?? n.name}> holds pieces that follow the steps of their <rev-steps>, but it has no island, so they run on their own; put them directly inside <rev-step>`);
+        warnings.push(`${n.at}: <${n.tag ?? n.name}> holds pieces that follow the steps of their <rev-steps>, but it has no island, so they run on their own; put them directly inside <rev-step>, laid out with ${carriers} if needed`);
       }
       if (!inTree) run.push(n);
       else {
