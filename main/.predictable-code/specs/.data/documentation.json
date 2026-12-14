@@ -1,12 +1,5 @@
-{"withoutAreas":
- [{"specId": "SPEC-1105",
-   "name": "Runtime problems panel",
-   "key": "specs/runtime-problems-panel.spec.md"}],
+{"withoutAreas": [],
  "version": 1,
- "undescribed":
- [{"specId": "SPEC-1106",
-   "name": "src/components/organisms/Deck/wheel.ts",
-   "key": "specs/src/components/organisms/Deck/wheel.ts.spec.md"}],
+ "undescribed": [],
  "newlyUndescribed": [],
- "lastSyncUndescribed":
- ["specs/src/components/organisms/Deck/wheel.ts.spec.md"]}
+ "lastSyncUndescribed": []}

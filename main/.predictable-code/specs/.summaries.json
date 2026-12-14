@@ -152,6 +152,8 @@
   "The Deck module implements the Deck organism component that assembles and navigates between slides in a presentation, wiring up theme toggling and stop/mark navigation via useDeckNavigation."],
  ["src/components/organisms/Deck/useDeckNavigation.ts",
   "A React hook that implements deck navigation, computing the active slide position and helper lookups like reduced, photoOf, box, and nameOf for a presentation deck."],
+ ["src/components/organisms/Deck/wheel.ts",
+  "Wheel is a module providing a wheel-based gesture handler used by deck navigation to interpret mouse wheel input as directional slide navigation."],
  ["src/components/organisms/DeckFooter/DeckFooter.tsx",
   "The Deck footer module defines the DeckFooter component, a UI element rendered at the bottom of a deck/slide view."],
  ["src/components/organisms/Dumbbell/Dumbbell.tsx",
