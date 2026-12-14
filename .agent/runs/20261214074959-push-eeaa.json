@@ -211,6 +211,41 @@
       "detail": "git log --oneline -3 -- specs/component-prop-vocabularies.spec.…",
       "tool": "toolu_01NmEcM9kgmeSjUzMjvU1pf1",
       "description": "Find which commits changed the code of the stale capabilities since their prose"
+    },
+    {
+      "at": "2026-12-14T07:51:46.963Z",
+      "verb": "Ran",
+      "detail": "git show 7b6d75b -- 'src/components/*/*/types.ts'",
+      "tool": "toolu_01YaBWs2WYaGgT24W5mCrLhN",
+      "description": "Read the changes to prop vocabularies, Grid and Carousel since their prose"
+    },
+    {
+      "at": "2026-12-14T07:51:50.096Z",
+      "verb": "Ran",
+      "detail": "git show fe449c9 -- src/components/molecules/Carousel/Carousel.…",
+      "tool": "toolu_01SQYdQC6WmvJBEVEaoB4XZf",
+      "description": "Read the Carousel change made after its prose was written"
+    },
+    {
+      "at": "2026-12-14T07:51:56.430Z",
+      "verb": "Ran",
+      "detail": "date -u; grep -n \"de \\${\\",
+      "tool": "toolu_01UAahBsEfYC5qAeKakVfU3u",
+      "description": "Check the time, Carousel story tests, whether #94 covers DECK_STEP_EVENT and where carriesSteps is set"
+    },
+    {
+      "at": "2026-12-14T07:51:59.565Z",
+      "verb": "Ran",
+      "detail": "sed -n 455,600p scripts/render/core.mjs; grep -n \"CARRIERS\" scr…",
+      "tool": "toolu_01W8hP35bLFFR6BMAG33KYBJ",
+      "description": "Read how renderBody decides islands and carries the steps"
+    },
+    {
+      "at": "2026-12-14T07:52:02.698Z",
+      "verb": "Ran",
+      "detail": "grep -n \"aria-label\\",
+      "tool": "toolu_01UEYTwdCJwS88vrBdo18jZ1",
+      "description": "See what the Carousel stories already assert and its props"
     }
   ],
   "messages": [],
@@ -229,5 +264,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T07:50:03.897Z",
-  "updatedAt": "2026-12-14T07:51:44.504Z"
+  "updatedAt": "2026-12-14T07:52:03.425Z"
 }
