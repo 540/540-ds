@@ -159,19 +159,6 @@
       "text": "Review on #79 approves; checking why REQ-0049 shows no declaration"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:58:10.755Z",
-  "updatedAt": "2026-12-14T09:59:32.992Z",
   "steps": [
     {
       "at": "2026-12-14T09:59:08.525Z",
@@ -207,6 +194,75 @@
       "detail": "sleep 60; tail -c 1500 tmp/sync.json; cd …/work/540-ds/540-ds; …",
       "tool": "toolu_01XTiDN1e5zGndix5kEpmJ5u",
       "description": "Check the background sync's progress and the working tree"
+    },
+    {
+      "at": "2026-12-14T10:00:24.418Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff --stat specs/scripts/render/c…",
+      "tool": "toolu_01MCQ5WRVQPngeTesD91G6w1",
+      "description": "See whether the sync moved REQ-0049 under extractTalk"
+    },
+    {
+      "at": "2026-12-14T10:00:27.511Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_01XC3QFoPXsXSnL2XuDSfv7H",
+      "description": "Find the spec id of core.mjs's spec"
+    },
+    {
+      "at": "2026-12-14T10:00:27.511Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; head -8 specs/scripts/render/core.mjs.…",
+      "tool": "toolu_01FKUNnJpVih9ErPfss8zgd6",
+      "description": "Read the spec's header"
+    },
+    {
+      "at": "2026-12-14T10:00:30.607Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_01NCehxpNCT8jw5TWbL1wYtY",
+      "description": "Re-state REQ-0049 through the update verb and check its grouping"
+    },
+    {
+      "at": "2026-12-14T10:00:33.707Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff --stat; date -u; P='…/predict…",
+      "tool": "toolu_01QsfuQo9F8qE3N9uJL4C7pY",
+      "description": "Confirm the spec file is unchanged and read the report command's help"
+    },
+    {
+      "at": "2026-12-14T10:00:36.813Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff specs/scripts/render/core.mjs…",
+      "tool": "toolu_01DHg7JBEWuH7tGoA4Zw5Rdq",
+      "description": "Show what changed in the core.mjs spec"
+    },
+    {
+      "at": "2026-12-14T10:00:43.007Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git checkout -- specs/scripts/render/c…",
+      "tool": "toolu_017i3K2dcP4KrxXWrazj9T21",
+      "description": "Restore the unintended file changes, then build a tiny anonymised reproduction project"
+    },
+    {
+      "at": "2026-12-14T10:00:46.115Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.IUZuIysasB; P='…/predictable-runtime-installed/bin/p…",
+      "tool": "toolu_01G8Zto7ZxW4sBBERZG4skwP",
+      "description": "Analyse the reproduction so it has a spec for its module"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:58:10.755Z",
+  "updatedAt": "2026-12-14T10:00:47.006Z"
 }
