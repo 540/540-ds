@@ -147,31 +147,14 @@
       "text": "Push #72 changed renderBody islands; checking specs and docs"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "mayClose": {
-    "issues": true,
-    "ownPullRequests": true
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T07:50:03.897Z",
-  "updatedAt": "2026-12-14T07:51:19.439Z",
   "steps": [
     {
       "at": "2026-12-14T07:51:18.772Z",
       "verb": "Ran",
       "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
+      "failed": true,
       "tool": "toolu_012yNYWUepGjmv42rXn1AM8M",
-      "description": "Start the background analysis, check the time and see what the push changed",
-      "failed": true
+      "description": "Start the background analysis, check the time and see what the push changed"
     },
     {
       "at": "2026-12-14T07:51:18.772Z",
@@ -193,6 +176,58 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; grep -n -i \"…",
       "tool": "toolu_01GLPoYvadw8hw44kLrfCJ3J",
       "description": "Look for spec prose about step warnings and list capabilities whose code changed since their prose"
+    },
+    {
+      "at": "2026-12-14T07:51:21.900Z",
+      "verb": "Ran",
+      "detail": "for f in piece-rendering component-prop-vocabularies page-build…",
+      "tool": "toolu_018KFzCr61DpjcpkvvXUpT2D",
+      "description": "Read the prose of the three stale capabilities and check PR #94's state"
+    },
+    {
+      "at": "2026-12-14T07:51:25.017Z",
+      "verb": "Ran",
+      "detail": "sed -n '12,14p' specs/piece-rendering.spec.md",
+      "tool": "toolu_012B4S4gc9WN2KohZThqBNMF",
+      "description": "Find the sentences of Piece rendering about islands, steps and warnings"
+    },
+    {
+      "at": "2026-12-14T07:51:28.133Z",
+      "verb": "Ran",
+      "detail": "wc -l specs/piece-rendering.spec.md; awk 'NR>=10 && NR<=20' spe…",
+      "tool": "toolu_013vMwkAFMMwLPz35E24zfHF",
+      "description": "Extract the Piece rendering sentences mentioning islands, steps or warnings"
+    },
+    {
+      "at": "2026-12-14T07:51:31.347Z",
+      "verb": "Ran",
+      "detail": "for n in 87 86 82; do echo \"== $n\"; gh pr diff $n -- 2>/dev/null",
+      "tool": "toolu_01WHZLER7wuzaEFkAZmiYoL7",
+      "description": "See how the open pull requests that touch Piece rendering change its prose"
+    },
+    {
+      "at": "2026-12-14T07:51:43.825Z",
+      "verb": "Ran",
+      "detail": "git log --oneline -3 -- specs/component-prop-vocabularies.spec.…",
+      "tool": "toolu_01NmEcM9kgmeSjUzMjvU1pf1",
+      "description": "Find which commits changed the code of the stale capabilities since their prose"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "mayClose": {
+    "issues": true,
+    "ownPullRequests": true
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T07:50:03.897Z",
+  "updatedAt": "2026-12-14T07:51:44.504Z"
 }
