@@ -126,19 +126,6 @@
       "text": "Merging main into #98 and dropping its package-lock.json change"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T11:06:05.258Z",
-  "updatedAt": "2026-12-14T11:07:29.416Z",
   "steps": [
     {
       "at": "2026-12-14T11:07:25.738Z",
@@ -153,6 +140,33 @@
       "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
       "tool": "toolu_011YVL4EsgRiV5jbzi1p2LnM",
       "description": "Notify and merge origin/main into the PR branch"
+    },
+    {
+      "at": "2026-12-14T11:07:31.974Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sleep 60; jobs; pgrep -fa \"predictable…",
+      "tool": "toolu_01H8Rj6UQDtnRK9PPgxjbZj1",
+      "description": "Wait and check whether the background sync finished"
+    },
+    {
+      "at": "2026-12-14T11:08:34.511Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git stash push -q -- specs/ && git mer…",
+      "tool": "toolu_01NnwLcCrwMztg8C8PbqBEMx",
+      "description": "Stash inferred spec pages and merge origin/main"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T11:06:05.258Z",
+  "updatedAt": "2026-12-14T11:08:35.212Z"
 }
