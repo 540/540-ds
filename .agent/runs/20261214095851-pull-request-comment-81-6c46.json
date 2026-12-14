@@ -159,19 +159,6 @@
       "text": "Moving #81's parse tests into tagParser.test.tsx; RangeError left to #77"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:58:55.627Z",
-  "updatedAt": "2026-12-14T10:00:41.168Z",
   "steps": [
     {
       "at": "2026-12-14T10:00:24.470Z",
@@ -214,6 +201,61 @@
       "detail": "python3 - <<'EOF'",
       "tool": "toolu_01R4zYFEkWTmcQ5b1FCvV6pM",
       "description": "Remove the duplicated parse tests from render.test.ts"
+    },
+    {
+      "at": "2026-12-14T10:02:05.425Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P sync --…",
+      "tool": "toolu_01K9MkGPc8wB6DkD5qr7Dmhm",
+      "description": "Re-analyse incrementally and list parse requirements owed a test"
+    },
+    {
+      "at": "2026-12-14T10:02:11.677Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs r…",
+      "tool": "toolu_01NKQLBoTCVYzWDCu3i8agPx",
+      "description": "Show owed tests overall and the parse spec's requirements"
+    },
+    {
+      "at": "2026-12-14T10:02:16.023Z",
+      "verb": "Ran",
+      "detail": "npx vitest run src/render.test.ts src/components/tagParser.test…",
+      "tool": "toolu_013ZB3Q5D6Y9Ddsvpyr5GsPp",
+      "description": "Run render and parser tests after the merge"
+    },
+    {
+      "at": "2026-12-14T10:02:30.211Z",
+      "verb": "Ran",
+      "detail": "git checkout specs/runtime-problems-panel.spec.md && P='…/predi…",
+      "tool": "toolu_01XNCx9rPk8F6iZkz37BJBaD",
+      "description": "Push the test move and the merge of main onto PR #81"
+    },
+    {
+      "at": "2026-12-14T10:02:33.740Z",
+      "verb": "Ran",
+      "detail": "git log --oneline -4 && git status --short",
+      "tool": "toolu_014A47zfhaPqhRCdS2hKHGEy",
+      "description": "Inspect the branch head and the push command's options"
+    },
+    {
+      "at": "2026-12-14T10:02:39.995Z",
+      "verb": "Ran",
+      "detail": "cp src/components/tagParser.test.tsx /tmp/tp.tsx && git reset -…",
+      "tool": "toolu_015qvtijrnUCGAu15svnbr7Z",
+      "description": "Redo the test move on the PR head without the merge and rerun tests"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:58:55.627Z",
+  "updatedAt": "2026-12-14T10:02:46.779Z"
 }
