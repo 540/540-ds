@@ -145,6 +145,10 @@
     {
       "at": "2026-12-14T07:51:18.773Z",
       "text": "Push #72 changed renderBody islands; checking specs and docs"
+    },
+    {
+      "at": "2026-12-14T07:53:22.466Z",
+      "text": "Docs PR proposed; it carries a stray package-lock.json hunk (* → latest) from the session's npm install — drop it before merging"
     }
   ],
   "steps": [
@@ -308,6 +312,27 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; git status -…",
       "tool": "toolu_016WDSRZCLa7QrxgLtuvbMxf",
       "description": "Propose the documentation pull request with both descriptions and the Carousel label test"
+    },
+    {
+      "at": "2026-12-14T07:53:11.515Z",
+      "verb": "Ran",
+      "detail": "git show --stat 1c16a93",
+      "tool": "toolu_01FzmKd19DYUghHpvqbffjpD",
+      "description": "Check which files the proposed commit carries"
+    },
+    {
+      "at": "2026-12-14T07:53:19.349Z",
+      "verb": "Ran",
+      "detail": "git show 1c16a93 -- package-lock.json",
+      "tool": "toolu_01QRiLnuJ4dx2RcWXcvRNVoA",
+      "description": "See the stray lockfile change that went into the proposal"
+    },
+    {
+      "at": "2026-12-14T07:53:22.466Z",
+      "verb": "Ran",
+      "detail": "git checkout -- package-lock.json; …/predictable-runtime-instal…",
+      "tool": "toolu_01TLj64EhG4VQ3NZzvzRvwka",
+      "description": "Undo the stray lockfile change, warn the watcher and write the reply"
     }
   ],
   "messages": [],
@@ -326,5 +351,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T07:50:03.897Z",
-  "updatedAt": "2026-12-14T07:53:09.112Z"
+  "updatedAt": "2026-12-14T07:53:23.199Z"
 }
