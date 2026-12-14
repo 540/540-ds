@@ -159,31 +159,14 @@
       "text": "Push #74 changed TalkTemplate; checking specs and docs"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "mayClose": {
-    "issues": true,
-    "ownPullRequests": true
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:44:01.217Z",
-  "updatedAt": "2026-12-14T09:45:19.210Z",
   "steps": [
     {
       "at": "2026-12-14T09:45:12.253Z",
       "verb": "Ran",
       "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "failed": true,
       "tool": "toolu_01P4GHjfCPZTvGN1zqmq2BUv",
-      "description": "Start background analysis sync, check time and the pushed commit",
-      "failed": true
+      "description": "Start background analysis sync, check time and the pushed commit"
     },
     {
       "at": "2026-12-14T09:45:15.363Z",
@@ -205,6 +188,79 @@
       "detail": "cd …/work/540-ds/540-ds; sed -n 1,80p specs/talk-template.spec.…",
       "tool": "toolu_01PDEM4R2Fs34KSgMwN12rNK",
       "description": "Read the TalkTemplate capability spec"
+    },
+    {
+      "at": "2026-12-14T10:02:05.419Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01HTqdQDjceJctEWpbrBHD77",
+      "description": "Summarise the sync result and list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-14T10:02:11.640Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; f=src/templates/TalkTemplate/TalkTempl…",
+      "tool": "toolu_01CMTkiRBT6pLF4xzDmrBcno",
+      "description": "Check the TalkTemplate code against its spec prose"
+    },
+    {
+      "at": "2026-12-14T10:02:16.004Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rln \"TalkTemplate\" src --include…",
+      "tool": "toolu_01LWDo1JfKq9iE3YPJKwjTQc",
+      "description": "Find tests that exercise TalkTemplate"
+    },
+    {
+      "at": "2026-12-14T10:02:16.004Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"it(\\",
+      "tool": "toolu_01X9P1BYtjfvjPWiKjs8WgWP",
+      "description": "Read the TalkTemplate test cases"
+    },
+    {
+      "at": "2026-12-14T10:02:23.086Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01Pb6q5xKhimGEgwvsLCAKfj",
+      "description": "Add a test for the timeline's own zoom stop and run the TalkTemplate tests"
+    },
+    {
+      "at": "2026-12-14T10:02:30.199Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01THY2otee8W3DDqVGFKSwAE",
+      "description": "Queue the Talk template spec's description update for the new zoom stop"
+    },
+    {
+      "at": "2026-12-14T10:02:36.838Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01EtXnLNU8d6KLcPkoMx1f5p",
+      "description": "Propose the Talk template spec update with its new test"
+    },
+    {
+      "at": "2026-12-14T10:02:39.960Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show --stat 127edbc",
+      "tool": "toolu_01XrRiKmvARuHNBAxgkkysbj",
+      "description": "Check which files the proposal commit carries"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "mayClose": {
+    "issues": true,
+    "ownPullRequests": true
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:44:01.217Z",
+  "updatedAt": "2026-12-14T10:02:44.180Z"
 }
