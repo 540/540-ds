@@ -150,19 +150,6 @@
       "text": "PR #98 conflicts with its base; merging the base in"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T10:02:11.717Z",
-  "updatedAt": "2026-12-14T10:03:14.344Z",
   "steps": [
     {
       "at": "2026-12-14T10:03:13.688Z",
@@ -177,6 +164,54 @@
       "detail": "git diff --stat HEAD MERGE_HEAD; git log --oneline HEAD...MERGE…",
       "tool": "toolu_01JtcEXbQhfwAJsnWnpXMhjy",
       "description": "Show the conflicting hunks and the diverging commits"
+    },
+    {
+      "at": "2026-12-14T10:03:16.871Z",
+      "verb": "Ran",
+      "detail": "MB=$(git merge-base HEAD MERGE_HEAD); git log --oneline -1 $MB;…",
+      "tool": "toolu_01KRcYBYTEY5j4bNUALr3qFu",
+      "description": "Inspect what each side changed since the merge base"
+    },
+    {
+      "at": "2026-12-14T10:03:23.196Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"TagError\\",
+      "tool": "toolu_01E61EHc9KkMLZKPH1ZjjyPz",
+      "description": "Check the renderer's attribute messages against both spec texts"
+    },
+    {
+      "at": "2026-12-14T10:03:26.328Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 290,325p scripts/render/core.mj…",
+      "tool": "toolu_01JYRus8xhZKLrqnSNcLFxFp",
+      "description": "Read the attribute reader to confirm the merged spec wording"
+    },
+    {
+      "at": "2026-12-14T10:03:34.238Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_011gQknaLFbdGRot9dsiVBRN",
+      "description": "Merge both spec paragraphs and keep both tests"
+    },
+    {
+      "at": "2026-12-14T10:03:34.239Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show MERGE_HEAD:src/render.test.ts",
+      "tool": "toolu_01CksXq8V1QY1fLksW7B7Dpb",
+      "description": "Check that the duplicated test name is not a leftover from the merge"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T10:02:11.717Z",
+  "updatedAt": "2026-12-14T10:03:34.999Z"
 }
