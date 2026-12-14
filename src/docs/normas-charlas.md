@@ -82,7 +82,7 @@ La tabla es orientativa: dice qué pieza cuenta mejor cada cosa y qué no se hac
 | Intensidad en una tabla (días por horas, equipos por meses) | `Heatmap` | Una tabla con números de colores |
 | La relación entre dos variables | `Scatter` | Dos listas de números |
 | Herramientas o logos | `Tools`, `LogoCarousel`, `Marquee` | Logos sueltos en una rejilla |
-| Algo que se cuenta por partes | `Steps` | Varias paradas casi iguales |
+| Algo que se cuenta por partes | `Steps` (tarjetas: `Step` dentro de cada `GridItem`) | Varias paradas casi iguales; la rejilla repetida en un `PanelStack` |
 | Un detalle ampliado | `Sheet` dentro de un `Step` | `Dialog` |
 | Preguntas con respuesta | `Question` | Texto con «P:» y «R:» |
 | Una lista o el índice de la charla | `SimpleList`, `ArrowList`, `ProblemList` | `ul` sin componente |
