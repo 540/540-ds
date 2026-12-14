@@ -1,1 +1,1 @@
-[{"fqn":"Code.mcp.http.withCors","label":"http.withCors","module":"mcp.http"},{"fqn":"Code.src.components.organisms.Deck.wheel.WINDOW","label":"wheel.WINDOW","module":""},{"fqn":"Code.src.runtime.islands.withKey","label":"islands.withKey","module":"src.runtime.islands"}]
+[{"fqn":"Code.mcp.http.withCors","label":"http.withCors","module":"mcp.http"},{"fqn":"Code.src.components.organisms.Deck.wheel.WINDOW","label":"wheel.WINDOW","module":"src.components.organisms.Deck.wheel"},{"fqn":"Code.src.runtime.islands.withKey","label":"islands.withKey","module":"src.runtime.islands"}]

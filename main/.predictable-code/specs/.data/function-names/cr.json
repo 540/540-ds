@@ -1,1 +1,1 @@
-[{"fqn":"Code.mcp.server.createServer","label":"server.createServer","module":"mcp.server"},{"fqn":"Code.src.components.organisms.Deck.wheel.createWheelGesture","label":"wheel.createWheelGesture","module":""}]
+[{"fqn":"Code.mcp.server.createServer","label":"server.createServer","module":"mcp.server"},{"fqn":"Code.src.components.organisms.Deck.wheel.createWheelGesture","label":"wheel.createWheelGesture","module":"src.components.organisms.Deck.wheel"}]

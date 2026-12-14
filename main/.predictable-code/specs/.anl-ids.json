@@ -150,5 +150,7 @@
    "id": "ANL-0059"},
   {"key":
    "src/components/organisms/Deck/wheel.ts|wheel.ownsWheel|il1.null-dereference",
-   "id": "ANL-0060"}],
- "next": 61}
+   "id": "ANL-0060"},
+  {"key": "scripts/render/parse.mjs|parse.parse|il15.null-dereference",
+   "id": "ANL-0061"}],
+ "next": 62}
