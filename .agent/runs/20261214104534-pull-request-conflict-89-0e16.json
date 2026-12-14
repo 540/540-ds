@@ -136,19 +136,6 @@
       "text": "#89 conflicts with main in src/render.test.ts; merging main and resolving"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T10:45:37.913Z",
-  "updatedAt": "2026-12-14T10:46:44.588Z",
   "steps": [
     {
       "at": "2026-12-14T10:46:40.719Z",
@@ -170,6 +157,40 @@
       "detail": "sed -n 1,30p src/render.test.ts; git diff package-lock.json",
       "tool": "toolu_01YU5dqy7LEPG5fSWBE45qM8",
       "description": "Show the conflicting import block and the lockfile change"
+    },
+    {
+      "at": "2026-12-14T10:46:50.090Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'E'",
+      "tool": "toolu_01TVmtDxo7VK3eQhdjMRjSt1",
+      "description": "Keep the branch's superset import block, drop the local lockfile edit, stage"
+    },
+    {
+      "at": "2026-12-14T10:46:53.215Z",
+      "verb": "Ran",
+      "detail": "npx tsc -p tsconfig.app.json --noEmit 2>&1",
+      "tool": "toolu_01Vp1Yu9CMZpQsvunzywGDri",
+      "description": "Typecheck and run the merged render tests"
+    },
+    {
+      "at": "2026-12-14T10:47:15.098Z",
+      "verb": "Ran",
+      "detail": "npm run test:ssr 2>&1",
+      "tool": "toolu_01K5h6tbzUq9tRWpbGDjYSYR",
+      "description": "Run the server-render test and check the background sync's progress"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T10:45:37.913Z",
+  "updatedAt": "2026-12-14T10:47:15.836Z"
 }
