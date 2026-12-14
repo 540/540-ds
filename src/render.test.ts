@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { describe, expect, it } from 'vitest';
@@ -162,9 +162,42 @@ describe('renderTalk', () => {
   });
 
   it('warns when a static wrapper cuts a piece off its steps', async () => {
-    const { warnings } = await render('<rev-steps total="1"><rev-step><rev-stack><rev-count value="1"></rev-count></rev-stack></rev-step></rev-steps>');
+    const { warnings } = await render('<rev-steps total="1"><rev-card title="Una"><rev-step from="1"><rev-text>Uno</rev-text></rev-step></rev-card></rev-steps>');
     expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toContain('<rev-stack>');
+    expect(warnings[0]).toContain('<rev-card>');
+    expect(warnings[0]).toContain('<rev-grid>');
+  });
+
+  it('carries the steps through Stack and Grid, which stay static outside Steps', async () => {
+    const { html, islands, warnings } = await render(`
+<rev-slide id="tarjetas">
+  <rev-steps total="2">
+    <rev-stack>
+      <rev-section-header title="Dos tarjetas" align="center"></rev-section-header>
+      <rev-grid>
+        <rev-grid-item span="6"><rev-step from="1"><rev-card title="Uno">Una frase.</rev-card></rev-step></rev-grid-item>
+        <rev-grid-item span="6"><rev-step from="2"><rev-card title="Dos">Otra frase.</rev-card></rev-step></rev-grid-item>
+      </rev-grid>
+    </rev-stack>
+  </rev-steps>
+</rev-slide>
+<rev-slide id="fuera"><rev-grid><rev-grid-item span="12"><rev-text>Fuera de los pasos</rev-text></rev-grid-item></rev-grid></rev-slide>`);
+    expect(warnings).toEqual([]);
+    expect(islands).toEqual(['Steps']);
+    const props = JSON.parse(html.match(/<ds-island data-c="Steps"[^>]*data-p="([^"]*)"/)![1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&'));
+    expect(props.children.$el).toBe('Stack');
+    expect(JSON.stringify(props.children)).toContain('{"$el":"GridItem","p":{"span":6,"children":{"$el":"Step","p":{"from":1');
+
+    const { dom, errors } = await open(html);
+    const doc = dom.window.document;
+    const shown = () => Array.from(doc.querySelectorAll('[data-steps] [aria-hidden="true"][inert]')).length;
+    expect(errors).toEqual([]);
+    expect(doc.querySelectorAll('ds-island')).toHaveLength(1);
+    expect(shown()).toBe(2);
+    doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(shown()).toBe(1);
+    dom.window.close();
   });
 
   it('warns when one stop shape passes 30 % of the content stops', async () => {
@@ -256,9 +289,36 @@ describe('renderTalk', () => {
     expect(message).toContain('rows[0].value is a number, not "3"');
   });
 
+  it('rejects an unknown character entity with a TagError naming it and its position', async () => {
+    const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
+    expect(message).toContain('test has 1 problem');
+    expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
+  });
+
+  it('rejects a page whose styles would load a file from outside', async () => {
+    const cache = path.join(root, 'node_modules/.cache');
+    mkdirSync(cache, { recursive: true });
+    const copy = mkdtempSync(path.join(cache, 'pieces-'));
+    try {
+      cpSync(pieces, copy, { recursive: true });
+      const manifest = JSON.parse(readFileSync(path.join(copy, 'manifest.json'), 'utf8'));
+      appendFileSync(path.join(copy, manifest.base.css), "\n.remote { background: url('https://example.com/a.webp'); }\n");
+      const rendering = renderTalk(STATIC_TALK, { pieces: copy, baseDir, origin: 'test' });
+      await expect(rendering).rejects.toBeInstanceOf(TagError);
+      await expect(rendering).rejects.toThrow('the page would need files from outside: https://example.com/a.webp');
+    } finally {
+      rmSync(copy, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a call without the pieces folder before reading anything', async () => {
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.toThrow('renderTalk needs the pieces folder');
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
