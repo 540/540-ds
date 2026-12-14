@@ -258,6 +258,13 @@
       "detail": "cd …/work/540-ds/540-ds; gh issue view 73 --comments",
       "tool": "toolu_01SJCrmMjASKCyJMMqdX5u37",
       "description": "Read issue #73 and its comments"
+    },
+    {
+      "at": "2026-12-14T10:02:50.519Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh issue view 73 --json body,comments …",
+      "tool": "toolu_01BTNS2ZvRDNfipgUNQ1mj7d",
+      "description": "Read issue #73 body and comments as JSON"
     }
   ],
   "messages": [],
@@ -276,5 +283,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T09:44:01.217Z",
-  "updatedAt": "2026-12-14T10:02:49.310Z"
+  "updatedAt": "2026-12-14T10:02:51.935Z"
 }
