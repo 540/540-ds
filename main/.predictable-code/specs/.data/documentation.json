@@ -1,4 +1,7 @@
-{"withoutAreas": [],
+{"withoutAreas":
+ [{"specId": "SPEC-1247",
+   "name": "Deck wheel gestures",
+   "key": "specs/deck-wheel-gestures.spec.md"}],
  "version": 1,
  "undescribed": [],
  "newlyUndescribed": [],
