@@ -277,6 +277,12 @@ describe('renderTalk', () => {
     expect(message).not.toContain('needs "rows"');
   });
 
+  it('rejects an unknown character entity with a TagError naming it and its position', async () => {
+    const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
+    expect(message).toContain('test has 1 problem');
+    expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
@@ -296,6 +302,11 @@ describe('renderTalk', () => {
     } finally {
       rmSync(copy, { recursive: true, force: true });
     }
+  });
+
+  it('rejects a call without the pieces folder before reading anything', async () => {
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.toThrow('renderTalk needs the pieces folder');
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
