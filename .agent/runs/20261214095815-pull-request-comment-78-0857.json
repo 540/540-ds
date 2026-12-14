@@ -159,19 +159,6 @@
       "text": "Feedback on #78: REQ-0004 ungrouped, BEH links lost — fixing via spec verbs, merging main"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:58:18.977Z",
-  "updatedAt": "2026-12-14T09:59:38.182Z",
   "steps": [
     {
       "at": "2026-12-14T09:59:27.014Z",
@@ -185,7 +172,49 @@
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01M3PxCn7cJdgrc6tkEsnuWJ",
-      "description": "Notify, read the requirements-update verb's help, and the PR's feedback"
+      "description": "Notify, read the requirements-update verb's help, and the PR's feedback",
+      "failed": true
+    },
+    {
+      "at": "2026-12-14T10:19:54.793Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; tail -c 600 tmp/sync.json; gi…",
+      "tool": "toolu_01HSu5tWMdYQ9dCyoWkHoYjD",
+      "description": "Check the time, sync state and the spec's current grouping"
+    },
+    {
+      "at": "2026-12-14T10:19:58.051Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01YGjBmQEEBv48zpCdwyRd7Y",
+      "description": "Restate REQ-0004 with its qualified subject so the tool files it under renderTalk"
+    },
+    {
+      "at": "2026-12-14T10:20:04.629Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01JLQWZnKzw6UnKGLagMnrxN",
+      "description": "Undo the spec edit that dropped another link, and push the main merge to #78"
+    },
+    {
+      "at": "2026-12-14T10:20:14.083Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01GUzN758DPbBG5uTMdLcJXn",
+      "description": "Reply on #78 and write the run's reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:58:18.977Z",
+  "updatedAt": "2026-12-14T10:20:15.283Z"
 }
