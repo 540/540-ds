@@ -159,19 +159,6 @@
       "text": "Push b739444: checking specs against code; defects left to a person"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T08:40:17.763Z",
-  "updatedAt": "2026-12-14T08:41:26.449Z",
   "steps": [
     {
       "at": "2026-12-14T08:41:22.478Z",
@@ -186,6 +173,40 @@
       "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
       "tool": "toolu_01NVrgeBi3HWzJsZhGM2MVKN",
       "description": "Notify and inspect the latest commits' changes"
+    },
+    {
+      "at": "2026-12-14T08:41:28.719Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat specs/src/components/organisms/Dec…",
+      "tool": "toolu_01SqQUgstH64heFgBcMd7W8E",
+      "description": "Read the new wheel spec and its source"
+    },
+    {
+      "at": "2026-12-14T08:41:31.815Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls specs; find specs -name '*.spec.md'",
+      "tool": "toolu_01YSqWci34iUEwj2gjESHQys",
+      "description": "List specs and peek at the sync's progress"
+    },
+    {
+      "at": "2026-12-14T08:42:33.779Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_01X4GVUd1JewLmovQ7VABJhR",
+      "description": "Summarise sync result and list requirements owed a test"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T08:40:17.763Z",
+  "updatedAt": "2026-12-14T08:42:34.537Z"
 }
