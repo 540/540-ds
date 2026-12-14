@@ -208,6 +208,20 @@
       "detail": "cd tmp/tmp.5sPiF1C30P && mv lib.mjs lib.js && mv lib.test.mjs l…",
       "tool": "toolu_01UCEmAQzjgcEhQaNwQoQYY7",
       "description": "Rename the files to .js and retry the report with the language named"
+    },
+    {
+      "at": "2026-12-14T10:00:55.889Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.5sPiF1C30P && '…/predictable-runtime-installed/bin/p…",
+      "tool": "toolu_01QqSnrouptZh3ktJN15KGep",
+      "description": "Retry the report from inside the reproduction directory"
+    },
+    {
+      "at": "2026-12-14T10:00:58.994Z",
+      "verb": "Ran",
+      "detail": "echo \"TMPDIR=$TMPDIR\"; D=$(mktemp -d); cp tmp/tmp.5sPiF1C30P{pa…",
+      "tool": "toolu_01QFvRX571orYTwxhH1snDQe",
+      "description": "Retry the report from a fresh directory without git"
     }
   ],
   "messages": [],
@@ -222,5 +236,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T09:59:12.521Z",
-  "updatedAt": "2026-12-14T10:00:54.996Z"
+  "updatedAt": "2026-12-14T10:01:00.252Z"
 }
