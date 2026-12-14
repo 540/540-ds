@@ -243,6 +243,13 @@
       "detail": "cp src/components/tagParser.test.tsx /tmp/tp.tsx && git reset -…",
       "tool": "toolu_015qvtijrnUCGAu15svnbr7Z",
       "description": "Redo the test move on the PR head without the merge and rerun tests"
+    },
+    {
+      "at": "2026-12-14T10:02:52.549Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable agent push --me…",
+      "tool": "toolu_01QFKXB4PumoLZ2ePUAuinru",
+      "description": "Push the test move onto PR #81"
     }
   ],
   "messages": [],
@@ -257,5 +264,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T09:58:55.627Z",
-  "updatedAt": "2026-12-14T10:02:46.779Z"
+  "updatedAt": "2026-12-14T10:02:54.924Z"
 }
