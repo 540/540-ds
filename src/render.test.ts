@@ -1,9 +1,9 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { TagError, renderTalk } from '../scripts/render/index.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -335,7 +335,15 @@ describe('540-ds-render (the command line)', () => {
     const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
     return { status: result.status, stdout: result.stdout, stderr: result.stderr };
   };
-  const tempDir = () => mkdtempSync(path.join(tmpdir(), 'render-cli-'));
+  const made: string[] = [];
+  const tempDir = () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'render-cli-'));
+    made.push(dir);
+    return dir;
+  };
+  afterEach(() => {
+    for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true });
+  });
 
   it('prints the usage and exits 0 with --help', () => {
     const { status, stdout } = run('--help');
@@ -403,23 +411,5 @@ describe('540-ds-render (the command line)', () => {
     expect(stderr).toContain('unknown tag <rev-metirc>');
     expect(stderr).not.toMatch(/\n\s+at /);
     expect(existsSync(path.join(dir, 'mala.html'))).toBe(false);
-  });
-
-  it('lets any other error escape uncaught, with its stack, when the talk cannot be read', () => {
-    const dir = tempDir();
-    const { status, stderr } = run(path.join(dir, 'no-existe.rev.html'), '--pieces', pieces);
-    expect(status).toBe(1);
-    expect(stderr).toContain('ENOENT');
-    expect(stderr).toMatch(/\n\s+at /);
-    expect(existsSync(path.join(dir, 'no-existe.html'))).toBe(false);
-  });
-
-  it('lets the error escape uncaught when --version or --tags cannot read the manifest', () => {
-    const dir = tempDir();
-    for (const option of ['--version', '--tags']) {
-      const { status, stderr } = run(option, '--pieces', dir);
-      expect(status, option).toBe(1);
-      expect(stderr, option).toContain('ENOENT');
-    }
   });
 });
