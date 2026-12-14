@@ -19,7 +19,7 @@ predictable: spec
 - `checkOffline`(`styles`, `body`) — internal; can fail with the error "the page would need files from outside:"
 - `escapeHtml`(`value`) — internal, no requirement inferred
 
-A `[verified]` requirement is one the operation checks itself.
+A `[verified]` requirement is one the operation checks itself. An `[informal]` one is one the analysis could not find the check for.
 
 ### Notation
 
@@ -28,10 +28,16 @@ A requirement is a condition an operation needs in order not to fail in the way 
 `implemented` — the operation exists in the code; every machine-written row carries it.
 
 Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.
+`[implemented, informal]` — the analysis could not find where this is checked. This does not mean something is wrong.
+`[implemented, read-from-code]` — no mechanical check applies to this row: it states what the code does, read from the code, and the prover is not asked about it. Where the analysis has something to say about the same condition, it says it in its own row below.
+`[implemented, held]` — our generated inputs reached this and nothing broke. That is evidence under those inputs, not a proof.
+`[implemented, unexercised]` — execution never reached this, so nothing is known about it: either our generated inputs did not reach it, or they could not be run.
+`[unlocated]` — this row names a declaration the run could not locate in your source, so nothing was checked about it. The requirement is recorded; what is missing is the code it is about.
 `[implemented, violated]` — the analysis found a case where the condition fails.
+`[implemented, agent-verified]` — an agent reviewed its own fix and believes it holds; weaker than a proof, counted separately.
 `[implemented, stated-failure]` — the operation is stated to fail with a named error — a behaviour it has, and one this analysis did not settle as prevented.
 `[verified]` on the card above and `[implemented, verified]` on a row below are one state;
-likewise for the other 2.
+likewise for the other 8.
 
 On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name.
 
@@ -78,6 +84,11 @@ Calling `renderTalk` can be rejected with the error "the page would need files f
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/REQ-0003.md -->
 
+#### no declaration recorded <!-- predictable:group -->
+
+##### REQ-0004
+`renderTalk` is rejected with a `TagError` reading "the page would need files from outside: …", naming each address, when the page's styles hold a `url(…)` that is not a `data:` URI or a `#` fragment, or its body has an `img`, `source` or `image` whose `src`, `srcset` or `href` is not one.
+
 ### Analysis
 
 #### index.renderTalk <!-- predictable:group -->
@@ -112,8 +123,6 @@ Calling `renderTalk` can be rejected with the error "the page would need files f
 
 <!-- predictable:vc=site.payload-shape-assumed.manifest.949ab454 -->
 
-- **Code locations:** [scripts/render/index.mjs:17-48](../../../scripts/render/index.mjs#L17-L48)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0016.md -->
 
 ##### BEH-0017 [implemented, violated]
@@ -124,7 +133,5 @@ Calling `renderTalk` can be rejected with the error "the page would need files f
 <!-- predictable:subject=index.renderTalk -->
 
 <!-- predictable:vc=site.unvalidated-json-dereferenced.manifest-base.c88446d8 -->
-
-- **Code locations:** [scripts/render/index.mjs:17-48](../../../scripts/render/index.mjs#L17-L48)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0017.md -->
