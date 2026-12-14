@@ -153,20 +153,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:59:20.793Z",
-  "updatedAt": "2026-12-14T10:00:49.746Z",
+  "notices": [
+    {
+      "at": "2026-12-14T10:00:49.065Z",
+      "text": "Review on #82: carrying its 3-errors test onto #86 as a stacked PR"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-14T10:00:33.197Z",
@@ -203,5 +195,18 @@
       "tool": "toolu_017D8GTHgLF1iSBURSotAfEM",
       "description": "Check working tree state and the render test file around the insertion"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:59:20.793Z",
+  "updatedAt": "2026-12-14T10:00:52.250Z"
 }
