@@ -159,19 +159,6 @@
       "text": "#84 duplicates #85: labelling duplicate and replying"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:59:12.521Z",
-  "updatedAt": "2026-12-14T10:00:33.514Z",
   "steps": [
     {
       "at": "2026-12-14T10:00:20.310Z",
@@ -186,6 +173,54 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'",
       "tool": "toolu_01G5k4bM8rLUx1PGiiH3n2Nk",
       "description": "Label #84 duplicate and reply agreeing to keep #85"
+    },
+    {
+      "at": "2026-12-14T10:00:34.054Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 1,50p specs/scripts/render/pars…",
+      "tool": "toolu_01SmsdgoUzRsuqNN2xowjMkD",
+      "description": "Read the generated header of the parse spec page"
+    },
+    {
+      "at": "2026-12-14T10:00:37.255Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); cd $D; git init -q",
+      "tool": "toolu_01R7vcMVE7ezSL5qE1M2Dkbt",
+      "description": "Build a minimal anonymised reproduction for the spec-page wording problem"
+    },
+    {
+      "at": "2026-12-14T10:00:43.471Z",
+      "verb": "Ran",
+      "detail": "'…/predictable-runtime-installed/bin/predictable' report --kind…",
+      "tool": "toolu_01AehUVXKNxxD3YN1fGojRMJ",
+      "description": "Report the generated Notation wording problem to Predictable"
+    },
+    {
+      "at": "2026-12-14T10:00:49.688Z",
+      "verb": "Ran",
+      "detail": "'…/predictable-runtime-installed/bin/predictable' report --kind…",
+      "tool": "toolu_01XcXdpanTWc8ZAwz4nBGYiW",
+      "description": "Retry the Predictable report with reworded text"
+    },
+    {
+      "at": "2026-12-14T10:00:52.788Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.5sPiF1C30P && mv lib.mjs lib.js && mv lib.test.mjs l…",
+      "tool": "toolu_01UCEmAQzjgcEhQaNwQoQYY7",
+      "description": "Rename the files to .js and retry the report with the language named"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:59:12.521Z",
+  "updatedAt": "2026-12-14T10:00:54.996Z"
 }
