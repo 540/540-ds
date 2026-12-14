@@ -153,28 +153,20 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T09:58:45.660Z",
-  "updatedAt": "2026-12-14T10:00:27.666Z",
+  "notices": [
+    {
+      "at": "2026-12-14T10:00:30.687Z",
+      "text": "Review on #89: dropping the crash-as-contract tests/spec text, cleaning temp dirs; CLI fix goes to an issue"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-14T10:00:08.154Z",
       "verb": "Ran",
       "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.lo…",
+      "failed": true,
       "tool": "toolu_01S4dEkAY6gmF755kD95ePVQ",
-      "description": "Start background sync and inspect branch state",
-      "failed": true
+      "description": "Start background sync and inspect branch state"
     },
     {
       "at": "2026-12-14T10:00:11.371Z",
@@ -203,6 +195,47 @@
       "detail": "python3 - <<'EOF'",
       "tool": "toolu_01KL9y7H5MN5apEQDwHs9SJt",
       "description": "Drop the crash-as-contract tests and clean up temp folders after each test"
+    },
+    {
+      "at": "2026-12-14T10:00:27.571Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
+      "tool": "toolu_01UP8xrAPS2qrVqPLQK6mQdB",
+      "description": "Tell the watcher the plan and find how render tests run"
+    },
+    {
+      "at": "2026-12-14T10:00:30.687Z",
+      "verb": "Ran",
+      "detail": "ls vite*.config.* vitest* 2>/dev/null; grep -n '\"test' package.…",
+      "tool": "toolu_01VENdvtN5DfXawPoYTCWeJd",
+      "description": "Find the test configuration and scripts"
+    },
+    {
+      "at": "2026-12-14T10:00:30.687Z",
+      "verb": "Ran",
+      "detail": "grep -n \"pieces\\b\\",
+      "tool": "toolu_01JQfAMpyvRQmmRopuR6Vgsi",
+      "description": "See how render tests get the pieces folder"
+    },
+    {
+      "at": "2026-12-14T10:00:33.799Z",
+      "verb": "Ran",
+      "detail": "ls pieces/manifest.json 2>/dev/null",
+      "tool": "toolu_01WfnoGZkckhQhNCVBzHP64N",
+      "description": "Check whether pieces are built"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T09:58:45.660Z",
+  "updatedAt": "2026-12-14T10:00:36.062Z"
 }
