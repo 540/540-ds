@@ -35,28 +35,13 @@ describe('tag document parser', () => {
     expect(nodes[0].children.map((c: { name?: string; value?: string }) => c.name ?? c.value)).toEqual(['a', 'br', 'b', 'i', 'c']);
   });
 
-  it('throws a TagError for each malformed document', () => {
-    const cases: [string, string][] = [
-      ['<!-- open', 'document 1:1: comment never closed'],
-      ['<p></q>', 'document 1:4: </q> closes <p>, opened at document 1:1'],
-      ['<p>', 'document 1:1: <p> is never closed'],
-      ['<p a="1"', 'document 1:1: <p> never ends'],
-      ['<p a="1"b="2"></p>', 'attributes of <p> need spaces between them'],
-      ['<p a="1" a="2"></p>', '<p> repeats the attribute a'],
-      ['<!doctype html>', 'a tag document is a fragment; the renderer writes the page shell'],
-      ['<p></ >', 'malformed closing tag'],
-    ];
-    for (const [source, message] of cases) {
-      expect(() => parse(source), source).toThrow(TagError);
-      expect(() => parse(source), source).toThrow(message);
-    }
-  });
-
-  it('says where each malformed document fails, as "<origin> <line>:<column>: "', () => {
+  it('throws a TagError for each malformed document, saying where as "<origin> <line>:<column>: "', () => {
     const cases: [string, string][] = [
       ['x\n  <!-- open', 'doc 2:3: comment never closed'],
       ['<p></ p>', 'doc 1:4: malformed closing tag'],
+      ['<p></q>', 'doc 1:4: </q> closes <p>, opened at doc 1:1'],
       ['<!doctype html>', 'doc 1:1: a tag document is a fragment; the renderer writes the page shell'],
+      ['<p a="1"', 'doc 1:1: <p> never ends'],
       ['<p a="1"b="2"></p>', 'doc 1:9: attributes of <p> need spaces between them'],
       ['<p =1></p>', 'doc 1:4: malformed attribute in <p>'],
       ['<p a=1 a=2></p>', 'doc 1:8: <p> repeats the attribute a'],
@@ -68,6 +53,7 @@ describe('tag document parser', () => {
       expect(() => parse(source, 'doc'), source).toThrow(TagError);
       expect(() => parse(source, 'doc'), source).toThrow(new TagError(message));
     }
+    expect(() => parse('<p>'), '<p>').toThrow(new TagError('document 1:1: <p> is never closed'));
   });
 
   it('tidy collapses whitespace, trims the ends and drops spaces between block tags', () => {
