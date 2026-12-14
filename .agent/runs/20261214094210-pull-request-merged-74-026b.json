@@ -1,0 +1,30 @@
+{
+  "id": "20261214094210-pull-request-merged-74-026b",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 74,
+    "title": "Plantilla de charla: el zoom de la cronología pasa a su propia parada",
+    "author": "olaia540",
+    "url": "https://github.com/540/540-ds/pull/74",
+    "ref": "main",
+    "sha": "c5b414d7076cebd05a069239bf0bfdc4e5487d7f",
+    "body": "## Qué cambia\n\n- La cronología de la plantilla (`recorrido`) lleva ahora solo texto en sus cuatro pasos, con el aviso en rojo. Antes llevaba dentro de dos pasos un `Flow` y una hoja de zoom.\n- El zoom pasa a su propia parada, `zoom`, justo después de la cronología: un título y, con la flecha, se abre la hoja con una tarjeta y dos preguntas, como antes.\n- Las fichas de la plantilla y de `Timeline` lo explican: en una charla escrita con etiquetas, el extra de un paso solo admite texto, y para ampliar un hito se usa la parada siguiente.\n- Tras la prueba con `/prueba-540-ds` (ver comentario), la hoja del zoom lleva **dos tarjetas comparables con el texto centrado** («Antes» y «Después») y las preguntas debajo, en lugar de una tarjeta sola, que la ficha de `Card` no admite.\n- La cabecera del zoom lleva un **texto de muestra** («Una frase que dice qué hito se amplía y por qué») en lugar de «Pulsa → para abrir la hoja…», que acababa en pantalla. La ficha de la plantilla avisa de que sus textos son de muestra.\n- La ficha de `Question` admite **preguntas abiertas a la sala**, numeradas y sin respuesta.\n\n## Por qué\n\nEn una prueba con `/prueba-540-ds` (una charla larga), la sesión copió la cronología de la plantilla y el render no la aceptó: con etiquetas, el extra de un paso solo admite texto. Así, todas las paradas de la plantilla se pueden escribir tal cual.\n\nLo que queda de esa prueba es del render y está en #73. Las tarjetas por pasos dentro de una rejilla las resuelve la PR #72.\n\n## Dónde verlo\n\n- Storybook: Plantillas → Charla completa, parada «Un hito con detalle». Con la flecha se abre la hoja y con otra se cierra.\n- La misma parada escrita con etiquetas (`rev-steps` › `rev-step` › `rev-sheet`) renderiza sin avisos.\n\n## Comprobaciones\n\nTodas en verde: tipos, lint, render en servidor (759), pruebas de Storybook (235) y MCP (36, metadatos con `--strict`).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-14T09:42:10.720Z",
+  "updatedAt": "2026-12-14T09:42:10.720Z"
+}
