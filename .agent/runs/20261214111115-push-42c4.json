@@ -292,6 +292,34 @@
       "detail": "D=$(cat tmp/repro_dir); P=…/predictable-runtime-installed/bin/p…",
       "tool": "toolu_01Qy5XoCYaZ47wintF9A6wCE",
       "description": "Report the link-test failure on child-process global setups to Predictable"
+    },
+    {
+      "at": "2026-12-14T11:14:06.088Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); P=…/predictable-runtime-installed/bin/p…",
+      "tool": "toolu_014MA67AuLXuTpnGyKKvpqvq",
+      "description": "See what makes the reproduction too large"
+    },
+    {
+      "at": "2026-12-14T11:14:09.218Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); P=…/predictable-runtime-installed/bin/p…",
+      "tool": "toolu_01UrizauCvhGKXceuBuANwRg",
+      "description": "Retry the report without installed dependencies in the reproduction"
+    },
+    {
+      "at": "2026-12-14T11:14:18.614Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); P=…/predictable-runtime-installed/bin/p…",
+      "tool": "toolu_01LQCVLH5xDAtEaeuHNFpCXd",
+      "description": "Rename generic identifiers in the reproduction and report again"
+    },
+    {
+      "at": "2026-12-14T11:14:28.007Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01G6MWMQoEA3W789jEsidER4",
+      "description": "Notify the outcome, confirm the tree is clean, and write the reply"
     }
   ],
   "messages": [],
@@ -306,5 +334,5 @@
     "model": null
   },
   "startedAt": "2026-12-14T11:11:18.770Z",
-  "updatedAt": "2026-12-14T11:14:04.591Z"
+  "updatedAt": "2026-12-14T11:14:28.734Z"
 }
