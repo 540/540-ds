@@ -126,19 +126,6 @@
       "text": "#81: dropping the RangeError sentence from the spec, merging duplicate tests, updating the PR description; the RangeError fix goes to an issue"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-14T10:58:08.913Z",
-  "updatedAt": "2026-12-14T10:59:52.633Z",
   "steps": [
     {
       "at": "2026-12-14T10:59:39.437Z",
@@ -181,6 +168,40 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_01Aw2vBWDPvULMrkan5NMPxD",
       "description": "Tell the watcher the plan, read the older error test and find test links"
+    },
+    {
+      "at": "2026-12-14T10:59:55.047Z",
+      "verb": "Ran",
+      "detail": "grep -rn \"tagParser.test\" specs .predictable-code 2>/dev/null",
+      "tool": "toolu_01RixDfi8N93r2hgcwoyDBf2",
+      "description": "Check whether any spec links tests in this file by name"
+    },
+    {
+      "at": "2026-12-14T11:00:01.260Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'EOF'",
+      "tool": "toolu_01DmBw7pnYPZGwqn1ukzE6Yh",
+      "description": "Fold the two malformed-document tests into one full-message test and run it"
+    },
+    {
+      "at": "2026-12-14T11:00:10.593Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; git show HEA…",
+      "tool": "toolu_018Gccs6dGUxMDiSr25GwZ7F",
+      "description": "Queue the parse spec description without the RangeError sentence"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-14T10:58:08.913Z",
+  "updatedAt": "2026-12-14T11:00:11.323Z"
 }
