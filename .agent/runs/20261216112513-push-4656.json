@@ -81,6 +81,27 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01STjXeUfkYeMxYSAYbxtFHJ",
       "description": "Notify, then read the tests that check the three untested requirements"
+    },
+    {
+      "at": "2026-12-16T11:28:40.386Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_011ZS7Kiy2i42vcYmFvQYysv",
+      "description": "Link the unknown-entity test to its requirement (proves it fails without the code)"
+    },
+    {
+      "at": "2026-12-16T11:28:46.023Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01KVUsHRT8TcVvyWv8x9X6sZ",
+      "description": "Retry linking with the bare test name"
+    },
+    {
+      "at": "2026-12-16T11:28:56.815Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; npx vitest run --project=render -t \"un…",
+      "tool": "toolu_017fLW6PvWHs9NpG8RgKEWYX",
+      "description": "Run the unknown-entity test directly to see why it fails"
     }
   ],
   "messages": [],
@@ -95,5 +116,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T11:25:14.017Z",
-  "updatedAt": "2026-12-16T11:28:39.453Z"
+  "updatedAt": "2026-12-16T11:28:57.753Z"
 }
