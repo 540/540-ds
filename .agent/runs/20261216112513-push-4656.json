@@ -32,20 +32,12 @@
     "wontfix"
   ],
   "openPullRequests": [],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-16T11:25:14.017Z",
-  "updatedAt": "2026-12-16T11:28:36.837Z",
+  "notices": [
+    {
+      "at": "2026-12-16T11:28:35.644Z",
+      "text": "Not fixing defects (Maintainer); linking existing tests to 3 untested requirements"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-16T11:26:19.322Z",
@@ -58,9 +50,9 @@
       "at": "2026-12-16T11:26:22.551Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; cat specs/scripts/render/cli.mjs.spec.…",
+      "failed": true,
       "tool": "toolu_01RBz1Lc3ez2zbevCYAPHvrJ",
-      "description": "Read the render CLI spec and code, list open PRs",
-      "failed": true
+      "description": "Read the render CLI spec and code, list open PRs"
     },
     {
       "at": "2026-12-16T11:26:25.632Z",
@@ -90,5 +82,18 @@
       "tool": "toolu_01STjXeUfkYeMxYSAYbxtFHJ",
       "description": "Notify, then read the tests that check the three untested requirements"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-16T11:25:14.017Z",
+  "updatedAt": "2026-12-16T11:28:39.453Z"
 }
