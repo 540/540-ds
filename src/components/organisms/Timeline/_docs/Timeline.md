@@ -6,7 +6,7 @@ La línea de tiempo: **un eje vertical a media retícula con un punto y un títu
 2. **Lista ordenada** a media retícula (588 px), 48 px por debajo de la cabecera.
 3. **Cada paso:** un punto de 16 px en tinta primaria, el título en `title-s` y el cuerpo en `body-m` secundario, centrados, con 24 px entre piezas. Entre pasos, 72 px, y en ese hueco el eje de 2 px en `--color-border-strong`.
 
-Cada paso puede llevar además un **antetítulo** (`kicker`, una fecha, «Zoom · marzo») en `body-s` secundario encima del título, y un **extra** debajo del cuerpo: un Flow con la pieza del mes, o una Sheet dentro de un Step para ampliar un hito.
+Cada paso puede llevar además un **antetítulo** (`kicker`, una fecha, «Zoom · marzo») en `body-s` secundario encima del título, y un **extra** debajo del cuerpo: un Flow con la pieza del mes, o una Sheet dentro de un Step para ampliar un hito. En una charla escrita con etiquetas (`rev-timeline`) el extra solo admite texto: para ampliar un hito, pon el zoom en la parada siguiente, con `Steps` y `Sheet`, como hace la plantilla.
 
 Cada paso lleva `data-stop`: Deck lo cuenta como parada.
 
