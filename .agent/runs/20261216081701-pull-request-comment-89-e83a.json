@@ -43,20 +43,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-16T08:17:03.034Z",
-  "updatedAt": "2026-12-16T08:18:30.047Z",
+  "notices": [
+    {
+      "at": "2026-12-16T08:18:42.045Z",
+      "text": "cli.mjs exits before stdout drains on macOS; proposing a fix PR, then merging main into #89 and retitling it"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-16T08:18:09.557Z",
@@ -85,6 +77,26 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent pro…",
       "tool": "toolu_01ACK4Tr4AgusKzDsdVAuFwA",
       "description": "Read the remaining propose options"
+    },
+    {
+      "at": "2026-12-16T08:18:38.884Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
+      "tool": "toolu_01H8sBDkSXffVC14jYeJVRFx",
+      "description": "Notify the plan and read how the spec and tests describe exits"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-16T08:17:03.034Z",
+  "updatedAt": "2026-12-16T08:18:42.742Z"
 }
