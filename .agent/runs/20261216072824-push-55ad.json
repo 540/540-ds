@@ -290,6 +290,49 @@
       "detail": "cd …/work/540-ds/540-ds; grep -n \"DECK_DEFAULTS\" -A8 src/compon…",
       "tool": "toolu_01DW2hSCkemqWVAfAueuFYJw",
       "description": "Verify Deck defaults/wheel use and the wheel spec's coverage of the step event"
+    },
+    {
+      "at": "2026-12-16T07:33:56.673Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0197cvG95EcboBmU8hcPWf9g",
+      "description": "Cover DECK_STEP_EVENT on the wheel spec and queue the prop-vocabularies prose update",
+      "failed": true
+    },
+    {
+      "at": "2026-12-16T07:33:59.812Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01VcY8ucUxH5CvjgpVEbx2Hq",
+      "description": "Record wheel.ts (DECK_STEP_EVENT) on the wheel gestures capability"
+    },
+    {
+      "at": "2026-12-16T07:34:02.929Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'E'",
+      "tool": "toolu_01FzGuX1N5G2cwQKvyWaxEjK",
+      "description": "Queue the updated prop-vocabularies description with the Deck wheel modes"
+    },
+    {
+      "at": "2026-12-16T07:34:06.043Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rln \"_DEFAULTS\" src --include=*.…",
+      "tool": "toolu_016wjvbv553HiqzZrr5HxAcf",
+      "description": "Find existing tests of prop vocabularies and the Deck wheel defaults"
+    },
+    {
+      "at": "2026-12-16T07:34:09.144Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 1,200p src/components/defaults.…",
+      "tool": "toolu_014iqqsduxdqoQYHYuQRzYRp",
+      "description": "Read the existing defaults test to extend it"
+    },
+    {
+      "at": "2026-12-16T07:34:12.260Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'E'",
+      "tool": "toolu_019kP5wAQ9v7LcnY9ucNQgn4",
+      "description": "Add a test for the Deck wheel modes and default, typecheck and run it"
     }
   ],
   "messages": [],
@@ -322,5 +365,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T07:28:27.184Z",
-  "updatedAt": "2026-12-16T07:33:51.164Z"
+  "updatedAt": "2026-12-16T07:34:12.990Z"
 }
