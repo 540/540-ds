@@ -78,19 +78,6 @@
       "text": "#86 conflicts with main; merging main and resolving"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-16T08:02:24.452Z",
-  "updatedAt": "2026-12-16T08:03:31.010Z",
   "steps": [
     {
       "at": "2026-12-16T08:03:27.159Z",
@@ -105,6 +92,47 @@
       "detail": "…/predictable-runtime-installed/bin/predictable agent notify \"#…",
       "tool": "toolu_01Kt2wvEpyDTatDW5br89mTh",
       "description": "Notify, then show the two conflicted files' diffs"
+    },
+    {
+      "at": "2026-12-16T08:03:33.410Z",
+      "verb": "Ran",
+      "detail": "git checkout --theirs specs/piece-rendering.spec.md src/render.…",
+      "tool": "toolu_01WdVUKWyRMeUHob8ozhWUDq",
+      "description": "Resolve both conflicts with main's fuller text and check for leftovers"
+    },
+    {
+      "at": "2026-12-16T08:03:39.712Z",
+      "verb": "Ran",
+      "detail": "git diff --cached origin/main -- specs/",
+      "tool": "toolu_01YZMCHTDUW6AaFm9HMxd3ay",
+      "description": "Show what this branch still differs from main in the specs"
+    },
+    {
+      "at": "2026-12-16T08:03:43.969Z",
+      "verb": "Ran",
+      "detail": "git checkout package-lock.json 2>/dev/null; git commit -q --no-…",
+      "tool": "toolu_01AJ4X5ftFBxcorfcGx9tGtt",
+      "description": "Commit the merge, typecheck, and look up the test scripts"
+    },
+    {
+      "at": "2026-12-16T08:03:53.355Z",
+      "verb": "Ran",
+      "detail": "npm run test:render 2>&1",
+      "tool": "toolu_014J8GYwErEgapRGGHw4T2gP",
+      "description": "Run the renderer test project to check the merged tests pass"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-16T08:02:24.452Z",
+  "updatedAt": "2026-12-16T08:03:54.080Z"
 }
