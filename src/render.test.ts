@@ -1,4 +1,5 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import {
   appendFileSync,
   cpSync,
@@ -506,5 +507,40 @@ describe('540-ds-render (the command line)', () => {
     expect(stderr).toContain('unknown tag <rev-metirc>');
     expect(stderr).not.toMatch(/\n\s+at /);
     expect(existsSync(path.join(dir, 'mala.html'))).toBe(false);
+  });
+
+  it('lets any other error escape uncaught: a missing talk ends with exit 1 and a stack trace', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'falta.rev.html');
+    const { status, stdout, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(1);
+    expect(stdout).toBe('');
+    expect(stderr).toContain('ENOENT');
+    expect(stderr).toMatch(/\n\s+at /);
+    expect(existsSync(path.join(dir, 'falta.html'))).toBe(false);
+  });
+});
+
+describe('540-ds-render output through a pipe', () => {
+  const cli = path.join(root, 'scripts/render/cli.mjs');
+  const run = (...args: string[]) => spawnSync(process.execPath, [cli, ...args, '--pieces', pieces], { encoding: 'utf8' });
+
+  // Only macOS can catch a regression here: on Linux, Node writes to pipes synchronously
+  it('prints the whole contract and the props of every tag', () => {
+    const contract = run('--contract');
+    expect(contract.status).toBe(0);
+    expect(contract.stdout).toBe(readFileSync(path.join(root, 'scripts/render/CONTRATO.md'), 'utf8'));
+    const tags = run('--tags');
+    expect(tags.status).toBe(0);
+    expect(JSON.parse(tags.stdout)).toEqual(JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8')).tags);
+  });
+
+  it('ends quietly when the reader closes early', async () => {
+    const child = spawn(process.execPath, [cli, '--tags', '--pieces', pieces], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => (stderr += chunk));
+    child.stdout.destroy();
+    const [code] = await once(child, 'close');
+    expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
   });
 });
