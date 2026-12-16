@@ -47,6 +47,10 @@
     {
       "at": "2026-12-16T09:26:36.278Z",
       "text": "Alert #79: checking render CLI module-init throw"
+    },
+    {
+      "at": "2026-12-16T09:27:07.834Z",
+      "text": "Alert reachable (missing talk → rethrow); updating CLI spec on top of #89"
     }
   ],
   "steps": [
@@ -112,5 +116,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T09:25:20.288Z",
-  "updatedAt": "2026-12-16T09:27:07.254Z"
+  "updatedAt": "2026-12-16T09:27:09.789Z"
 }
