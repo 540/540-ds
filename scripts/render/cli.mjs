@@ -10,6 +10,18 @@ const usage = `usage: 540-ds-render <talk.rev.html> [-o talk.html] [--lang es (d
        540-ds-render --tags [tag…]        print the props of every tag, or of the ones named (rev-grid-item, grid-item or GridItem)
        540-ds-render --version            print the design system version`;
 
+/**
+ * Writes `text` and ends the process once it is out. `process.exit()` right after a write cuts the
+ * output short where pipes are asynchronous (macOS). A reader that closes early (`| head`) is not an error.
+ */
+const exitWith = (code, text, stream = code ? process.stderr : process.stdout) =>
+  new Promise(() => {
+    stream.on('error', (error) => process.exit(error.code === 'EPIPE' ? code : 1));
+    stream.write(text, (error) => {
+      if (!error) process.exit(code);
+    });
+  });
+
 let args;
 try {
   args = parseArgs({
@@ -25,33 +37,28 @@ try {
     },
   });
 } catch (error) {
-  console.error(`${error.message}\n${usage}`);
-  process.exit(2);
+  await exitWith(2, `${error.message}\n${usage}\n`);
 }
 const { values, positionals } = args;
 if (values.help) {
-  console.log(usage);
-  process.exit(0);
+  await exitWith(0, `${usage}\n`);
 }
 
 const pieces = path.resolve(values.pieces ?? [path.join(import.meta.dirname, '..'), path.join(import.meta.dirname, '..', '..', 'pieces')].find((dir) => existsSync(path.join(dir, 'manifest.json'))) ?? '.');
 const readManifest = async () => JSON.parse(await readFile(path.join(pieces, 'manifest.json'), 'utf8'));
 
 if (values.contract) {
-  process.stdout.write(await readFile(path.join(import.meta.dirname, 'CONTRATO.md'), 'utf8'));
-  process.exit(0);
+  await exitWith(0, await readFile(path.join(import.meta.dirname, 'CONTRATO.md'), 'utf8'));
 }
 
 if (values.version) {
-  console.log((await readManifest()).version);
-  process.exit(0);
+  await exitWith(0, `${(await readManifest()).version}\n`);
 }
 
 if (values.tags) {
   const { tags } = await readManifest();
   if (!positionals.length) {
-    console.log(JSON.stringify(tags, null, 2));
-    process.exit(0);
+    await exitWith(0, `${JSON.stringify(tags, null, 2)}\n`);
   }
   const kebab = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const picked = {};
@@ -62,23 +69,19 @@ if (values.tags) {
     else unknown.push(name);
   }
   if (unknown.length) {
-    console.error(`unknown tag${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}. Known: ${Object.keys(tags).join(', ')}`);
-    process.exit(1);
+    await exitWith(1, `unknown tag${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}. Known: ${Object.keys(tags).join(', ')}\n`);
   }
-  console.log(JSON.stringify(picked, null, 2));
-  process.exit(0);
+  await exitWith(0, `${JSON.stringify(picked, null, 2)}\n`);
 }
 
 if (positionals.length !== 1) {
-  console.error(usage);
-  process.exit(2);
+  await exitWith(2, `${usage}\n`);
 }
 
 const input = path.resolve(positionals[0]);
 const out = path.resolve(values.out ?? input.replace(/(\.rev)?\.html?$/i, '') + '.html');
 if (out === input) {
-  console.error(`the output would overwrite ${input}; name it with -o`);
-  process.exit(2);
+  await exitWith(2, `the output would overwrite ${input}; name it with -o\n`);
 }
 
 try {
@@ -89,6 +92,5 @@ try {
   console.error(`${path.relative(process.cwd(), out)}: ${kb} KB, ${result.version}, ${result.components.length} components, ${result.islands.length ? `islands: ${result.islands.join(', ')}` : 'no JS'}`);
 } catch (error) {
   if (!(error instanceof TagError)) throw error;
-  console.error(error.message);
-  process.exit(1);
+  await exitWith(1, `${error.message}\n`);
 }
