@@ -105,6 +105,10 @@
     {
       "at": "2026-12-16T07:29:44.619Z",
       "text": "Push on main: merging approved #81, #95; then maintaining specs/docs"
+    },
+    {
+      "at": "2026-12-16T07:35:54.537Z",
+      "text": "Done: #81/#95 merged, #86/#89 updated, doc PR proposed, #84/#85/#102 closing"
     }
   ],
   "steps": [
@@ -452,6 +456,20 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01PEvwVA9V8yTh4HoFsji8tb",
       "description": "Retry the link with the runner's describe > test name form"
+    },
+    {
+      "at": "2026-12-16T07:35:42.102Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01MhLPoLuDmFnpg3XvYKiH6E",
+      "description": "Retry the link with the bare test name"
+    },
+    {
+      "at": "2026-12-16T07:35:54.536Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/tmp.XX7yLcaz/reply.json <<'E'",
+      "tool": "toolu_018gd6fAKm9VPRmMYKTFMVvZ",
+      "description": "Write the session reply and send the final notice"
     }
   ],
   "messages": [],
@@ -484,5 +502,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T07:28:27.184Z",
-  "updatedAt": "2026-12-16T07:35:39.722Z"
+  "updatedAt": "2026-12-16T07:35:55.268Z"
 }
