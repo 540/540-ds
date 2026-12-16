@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { describe, expect, it } from 'vitest';
@@ -277,9 +277,36 @@ describe('renderTalk', () => {
     expect(message).not.toContain('needs "rows"');
   });
 
+  it('rejects an unknown character entity with a TagError naming it and its position', async () => {
+    const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
+    expect(message).toContain('test has 1 problem');
+    expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
+  });
+
+  it('rejects a page whose styles would load a file from outside', async () => {
+    const cache = path.join(root, 'node_modules/.cache');
+    mkdirSync(cache, { recursive: true });
+    const copy = mkdtempSync(path.join(cache, 'pieces-'));
+    try {
+      cpSync(pieces, copy, { recursive: true });
+      const manifest = JSON.parse(readFileSync(path.join(copy, 'manifest.json'), 'utf8'));
+      appendFileSync(path.join(copy, manifest.base.css), "\n.remote { background: url('https://example.com/a.webp'); }\n");
+      const rendering = renderTalk(STATIC_TALK, { pieces: copy, baseDir, origin: 'test' });
+      await expect(rendering).rejects.toBeInstanceOf(TagError);
+      await expect(rendering).rejects.toThrow('the page would need files from outside: https://example.com/a.webp');
+    } finally {
+      rmSync(copy, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a call without the pieces folder before reading anything', async () => {
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.toThrow('renderTalk needs the pieces folder');
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
