@@ -35,21 +35,25 @@ describe('tag document parser', () => {
     expect(nodes[0].children.map((c: { name?: string; value?: string }) => c.name ?? c.value)).toEqual(['a', 'br', 'b', 'i', 'c']);
   });
 
-  it('throws a TagError for each malformed document', () => {
+  it('throws a TagError for each malformed document, saying where as "<origin> <line>:<column>: "', () => {
     const cases: [string, string][] = [
-      ['<!-- open', 'document 1:1: comment never closed'],
-      ['<p></q>', 'document 1:4: </q> closes <p>, opened at document 1:1'],
-      ['<p>', 'document 1:1: <p> is never closed'],
-      ['<p a="1"', 'document 1:1: <p> never ends'],
-      ['<p a="1"b="2"></p>', 'attributes of <p> need spaces between them'],
-      ['<p a="1" a="2"></p>', '<p> repeats the attribute a'],
-      ['<!doctype html>', 'a tag document is a fragment; the renderer writes the page shell'],
-      ['<p></ >', 'malformed closing tag'],
+      ['x\n  <!-- open', 'doc 2:3: comment never closed'],
+      ['<p></ p>', 'doc 1:4: malformed closing tag'],
+      ['<p></q>', 'doc 1:4: </q> closes <p>, opened at doc 1:1'],
+      ['<!doctype html>', 'doc 1:1: a tag document is a fragment; the renderer writes the page shell'],
+      ['<p a="1"', 'doc 1:1: <p> never ends'],
+      ['<p a="1"b="2"></p>', 'doc 1:9: attributes of <p> need spaces between them'],
+      ['<p =1></p>', 'doc 1:4: malformed attribute in <p>'],
+      ['<p a=1 a=2></p>', 'doc 1:8: <p> repeats the attribute a'],
+      ['<p><q></q>', 'doc 1:1: <p> is never closed'],
+      ['<p>a &nope; b</p>', 'doc 1:4: unknown entity &nope;'],
+      ['<p t="&nope;"></p>', 'doc 1:4: unknown entity &nope;'],
     ];
     for (const [source, message] of cases) {
-      expect(() => parse(source), source).toThrow(TagError);
-      expect(() => parse(source), source).toThrow(message);
+      expect(() => parse(source, 'doc'), source).toThrow(TagError);
+      expect(() => parse(source, 'doc'), source).toThrow(new TagError(message));
     }
+    expect(() => parse('<p>'), '<p>').toThrow(new TagError('document 1:1: <p> is never closed'));
   });
 
   it('tidy collapses whitespace, trims the ends and drops spaces between block tags', () => {
@@ -59,5 +63,15 @@ describe('tag document parser', () => {
     expect(tidy([el('rev-a'), text(' \n '), el('rev-b')])).toEqual([el('rev-a'), el('rev-b')]);
     expect(tidy([el('b'), text(' '), el('i')])).toEqual([el('b'), text(' '), el('i')]);
     expect(tidy([text('   ')])).toEqual([]);
+  });
+
+  it('tidy keeps a lone space only between inline nodes, treating template as a block', () => {
+    const text = (value: string) => ({ type: 'text', value });
+    const el = (name: string) => ({ type: 'element', name, attrs: [], children: [], at: '1:1' });
+    expect(tidy([el('b'), text(' '), text('x')])).toEqual([el('b'), text(' '), text('x')]);
+    expect(tidy([el('template'), text(' '), el('b')])).toEqual([el('template'), el('b')]);
+    expect(tidy([el('b'), text(' '), el('rev-a')])).toEqual([el('b'), el('rev-a')]);
+    expect(tidy([text(' '), el('b')])).toEqual([el('b')]);
+    expect(tidy([text('  a  '), el('b'), text(' b  ')])).toEqual([text('a '), el('b'), text(' b')]);
   });
 });
