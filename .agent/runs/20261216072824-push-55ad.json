@@ -107,6 +107,36 @@
       "text": "Push on main: merging approved #81, #95; then maintaining specs/docs"
     }
   ],
+  "steps": [
+    {
+      "at": "2026-12-16T07:29:44.618Z",
+      "verb": "Ran",
+      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
+      "tool": "toolu_01Laa3gQn3rukFALTo6PGgRH",
+      "description": "Start background sync, check time and tree state, notify plan"
+    },
+    {
+      "at": "2026-12-16T07:29:44.619Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for n in 81 95; do gh pr view $n --jso…",
+      "tool": "toolu_01Hc18mM1xEjPHktFZk1bZmo",
+      "description": "Read state, checks and reviews of approved PRs 81 and 95"
+    },
+    {
+      "at": "2026-12-16T07:29:50.849Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git fetch -q origin; git rev-list --le…",
+      "tool": "toolu_01NDjiAkCG4RnF4VpjaoMKvZ",
+      "description": "Check whether #95 is behind main and wait for its checks"
+    },
+    {
+      "at": "2026-12-16T07:31:16.128Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01R9Eg8qgWSLUoRY3eJ9r3wD",
+      "description": "Merge approved, green PR #95"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
@@ -137,21 +167,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T07:28:27.184Z",
-  "updatedAt": "2026-12-16T07:29:45.289Z",
-  "steps": [
-    {
-      "at": "2026-12-16T07:29:44.618Z",
-      "verb": "Ran",
-      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
-      "tool": "toolu_01Laa3gQn3rukFALTo6PGgRH",
-      "description": "Start background sync, check time and tree state, notify plan"
-    },
-    {
-      "at": "2026-12-16T07:29:44.619Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; for n in 81 95; do gh pr view $n --jso…",
-      "tool": "toolu_01Hc18mM1xEjPHktFZk1bZmo",
-      "description": "Read state, checks and reviews of approved PRs 81 and 95"
-    }
-  ]
+  "updatedAt": "2026-12-16T07:31:16.920Z"
 }
