@@ -181,6 +181,27 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent n…",
       "tool": "toolu_016mEHoHK2tj2xzHkkSF9kBo",
       "description": "Notify, confirm DECK_DEFAULTS.wheel, and run the defaults test"
+    },
+    {
+      "at": "2026-12-16T08:05:48.227Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; B=$(git ls…",
+      "tool": "toolu_01RHtBZBSaVNzofUKCcQzvN1",
+      "description": "Describe SPEC-684 with the Deck wheel vocabulary and cover wheel.ts on SPEC-1247"
+    },
+    {
+      "at": "2026-12-16T08:05:54.421Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P specs u…",
+      "tool": "toolu_01WzfZawoLphGA6AeBEkCuny",
+      "description": "Recheck undocumented code and the working tree"
+    },
+    {
+      "at": "2026-12-16T08:06:03.694Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent p…",
+      "tool": "toolu_01596uRdLJS5q6pyqjTBqpPw",
+      "description": "Propose the rebuilt documentation pull request"
     }
   ],
   "messages": [],
@@ -199,5 +220,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T08:03:42.448Z",
-  "updatedAt": "2026-12-16T08:05:42.587Z"
+  "updatedAt": "2026-12-16T08:06:04.503Z"
 }
