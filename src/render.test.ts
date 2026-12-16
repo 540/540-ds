@@ -289,6 +289,20 @@ describe('renderTalk', () => {
     expect(message).toContain('rows[0].value is a number, not "3"');
   });
 
+  it('lists every attribute value it cannot read instead of stopping at the first', async () => {
+    const message = await problems(`
+      <rev-slide id="y">
+        <rev-button disabled="maybe">x</rev-button>
+        <rev-bars label="b" rows='{oops'></rev-bars>
+        <rev-count value></rev-count>
+      </rev-slide>`);
+    expect(message).toContain('3 problems');
+    expect(message).toContain('disabled is true or false, not "maybe"');
+    expect(message).toContain('rows takes JSON');
+    expect(message).toContain('could not read "{oops"');
+    expect(message).toContain('value needs a value');
+  });
+
   it('rejects an unknown character entity with a TagError naming it and its position', async () => {
     const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
     expect(message).toContain('test has 1 problem');
