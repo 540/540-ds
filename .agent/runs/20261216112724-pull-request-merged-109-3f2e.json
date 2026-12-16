@@ -1,0 +1,30 @@
+{
+  "id": "20261216112724-pull-request-merged-109-3f2e",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 109,
+    "title": "Normas de charla: una sola respuesta en normas, guía, plantilla y render",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/109",
+    "ref": "main",
+    "sha": "3495f14343d7eada7fc1d2c33cd5e06db54b5f02",
+    "body": "## Qué cambia\n\nCada punto de la issue tiene ahora una sola respuesta en las normas, la guía de diseño, la plantilla y el render:\n\n- **Qué es una parada:** cada pieza que va directamente en el `Deck`. Cuentan la portada, los títulos de bloque y el cierre; el pie no. Un `Timeline` o un `Statements` entero es una sola parada, aunque la flecha se detenga en cada paso.\n- **Charlas cortas:** valen con uno o dos bloques y cumplen las mismas normas. La guía añade una referencia de minutos por parada.\n- **Regla del 30 %:** se aplica desde cinco paradas de contenido, como ya hacía el render. Se explica qué paradas con imagen cuentan como la misma forma y con qué alternarlas.\n- **Fotos de portada y de bloque:** horizontales; el componente las recorta a 2:1 por el centro. Las horizontales de la biblioteca valen.\n- **Logo de la portada:** el del cliente si la charla va de uno y se puede usar; si no, el de 540, como ya hacía la plantilla.\n- **Fuente de las cifras:** en una `MetricNote` debajo de las `Metric` o de cualquier gráfica, en el `caption` si es un `Schema`, y en el propio texto si la cifra va dentro de un texto o de un hito. Las gráficas de la plantilla ya la llevan.\n- **`/prueba-540-ds`:** las fotos salen de la biblioteca; en `muestras` solo quedan la captura, el retrato y los logos.\n\nNo cambia el comportamiento de ningún componente ni del render.\n\n## Por qué\n\nLas normas, la guía, la plantilla y el render se contradecían, y quien montaba una charla tenía que elegir a quién hacer caso.\n\nCloses #70\n\n## Para revisar\n\n- **Minutos por parada:** de 1 a 1,5 de media (20 minutos, de 13 a 20 paradas). Es una estimación, no un dato medido en charlas reales.\n\n## Dónde verlo\n\n- Storybook → Plantillas → Charla completa, bloque 04 (Datos): la fuente debajo de cada gráfica.\n- `src/docs/normas-charlas.md` (1, 2, 3, 9, 11 y 12) y `src/docs/diseno.md` («Cuánto cabe en una charla»).\n\n## Comprobaciones\n\nEn verde: tipos, lint, render en servidor, pruebas de Storybook, MCP y render. Del script de `/prueba-540-ds` solo se ha comprobado la sintaxis: no se ha lanzado una prueba completa.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-16T11:27:24.440Z",
+  "updatedAt": "2026-12-16T11:27:24.440Z"
+}
