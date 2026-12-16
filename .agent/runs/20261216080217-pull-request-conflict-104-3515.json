@@ -78,6 +78,43 @@
       "text": "PR #104 conflicts with main; merging main into it"
     }
   ],
+  "steps": [
+    {
+      "at": "2026-12-16T08:03:20.914Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; (…/predictable-plugin/bin/predictable …",
+      "tool": "toolu_016UB4a1FxD7F6bfBeRFHukB",
+      "description": "Start background sync, notify, and merge main into the branch"
+    },
+    {
+      "at": "2026-12-16T08:03:24.165Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff specs/piece-rendering.spec.md…",
+      "tool": "toolu_0181CcjQ4fkmMK2ERBzw8CLJ",
+      "description": "Show the conflict and the incoming main commits"
+    },
+    {
+      "at": "2026-12-16T08:03:27.400Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; f=specs/piece-rendering.spec.md; for s…",
+      "tool": "toolu_01WR3Z6w9oVCyDmZmnpBpbSJ",
+      "description": "Compare base and branch versions of the conflicting paragraph"
+    },
+    {
+      "at": "2026-12-16T08:03:36.757Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; f=specs/piece-rendering.spec.md; pytho…",
+      "tool": "toolu_011vgPgMQWuEbAtTLSFuXJM8",
+      "description": "Confirm main's paragraph contains the branch's, take it, and diff the result against main"
+    },
+    {
+      "at": "2026-12-16T08:03:44.054Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git add specs/piece-rendering.spec.md;…",
+      "tool": "toolu_01GY8QqBropixEpNo2jDmHJE",
+      "description": "Stage the resolution and inspect the unrelated lockfile change"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
@@ -90,14 +127,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T08:02:18.638Z",
-  "updatedAt": "2026-12-16T08:03:21.579Z",
-  "steps": [
-    {
-      "at": "2026-12-16T08:03:20.914Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; (…/predictable-plugin/bin/predictable …",
-      "tool": "toolu_016UB4a1FxD7F6bfBeRFHukB",
-      "description": "Start background sync, notify, and merge main into the branch"
-    }
-  ]
+  "updatedAt": "2026-12-16T08:03:47.418Z"
 }
