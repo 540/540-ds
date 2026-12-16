@@ -102,6 +102,41 @@
       "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
       "tool": "toolu_01RgfF8Ms1V9uS3qDouiJR2m",
       "description": "Notify and take PR #89's change into the working tree"
+    },
+    {
+      "at": "2026-12-16T09:27:14.087Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=origin/predictable/agent/20261211170…",
+      "tool": "toolu_01SiecAg5BccyarHDH4MDtqL",
+      "description": "Restore main's CLI and lockfile, three-way merge the test file"
+    },
+    {
+      "at": "2026-12-16T09:27:17.218Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 1,20p tmp/merged.ts; echo .....…",
+      "tool": "toolu_01BGnEknRn8HssZhvHEJhUdA",
+      "description": "Show the two conflict hunks in the test file"
+    },
+    {
+      "at": "2026-12-16T09:27:23.466Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01KQvfprVhQaBucQrb7Fo3NB",
+      "description": "Write the resolved test file and try the CLI on a missing talk"
+    },
+    {
+      "at": "2026-12-16T09:27:26.590Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01XDPozvDHvj92vDwmiUK3qG",
+      "description": "Add the missing-talk test and run the render tests"
+    },
+    {
+      "at": "2026-12-16T09:27:48.474Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_01BHmU2ofnUDp6nWTWvL2291",
+      "description": "Queue the CLI spec's new description stating the writer and uncaught errors"
     }
   ],
   "messages": [],
@@ -116,5 +151,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T09:25:20.288Z",
-  "updatedAt": "2026-12-16T09:27:09.789Z"
+  "updatedAt": "2026-12-16T09:27:49.170Z"
 }
