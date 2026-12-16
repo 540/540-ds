@@ -9,9 +9,15 @@ predictable: spec
 <!-- predictable:module-summary=Parse is the module that reads and decodes raw piece content into structured node data consumed across the markup, talk-preparation, node-resolution, and spelling-check pipelines. -->
 **Areas:** Piece Rendering
 
-`parse.mjs` — Parse. REFUTED: “`parse.tidy` only works when the value of `at`(`out`, -1) is not null.” 7 requirements: 7 violated. 2 stated failures.
+scripts/render/parse.mjs reads a tag document (the <rev-…> markup of a talk) into a tree and tidies its text. It is used by core.mjs, which wraps every TagError it throws into a TagError naming the document, and by spelling.mjs; the render CLI catches TagError and prints its message. Rejecting a malformed document with a TagError is this module's contract, not a crash.
 
-2 findings reachable from current code (1 distinct problems — each counted where it happens and again at the caller that reaches it) produced no requirement — on `tidy`: a value is used as present without a check.
+parse(source, origin = 'document') returns the top-level nodes: elements { type: 'element', name, attrs, children, at } and texts { type: 'text', value }. Tag names are lower-cased; attribute names keep their case. An element's at, and each attribute's at, is "<origin> <line>:<column>" of where it starts. An attribute takes a double-quoted, single-quoted or unquoted value, decoded with decode; an attribute with no value has value null. Comments (<!-- … -->) are skipped. A tag ending in /> is closed at once, and <br> (the VOID set of rules.mjs) never takes children; any other element stays open until its closing tag. Text runs up to the next < and is decoded.
+
+parse throws a TagError whose message starts with "<origin> <line>:<column>: " when: a comment never closes ("comment never closed"); a closing tag is malformed ("malformed closing tag"); a closing tag does not match the open element ("</b> closes <a>, opened at …"); the document starts a <!doctype ("a tag document is a fragment; the renderer writes the page shell"); the input ends inside an opening tag ("<name> never ends", located at the tag's start); two attributes have no space between them; an attribute is malformed; an attribute is repeated; an element is still open at the end ("<name> is never closed", located at that element); or decode meets an unknown entity.
+
+decode(text, where) replaces &name; for the named entities it lists (amp, lt, gt, quot, apos, nbsp, laquo, raquo, mdash, ndash, hellip, iexcl, iquest, euro, copy, middot, thinsp, shy) and decimal (&#65;) or hexadecimal (&#x41; or &#X41;) numeric references; any other &name; throws TagError("<where>: unknown entity &name;").
+
+tidy(nodes) collapses every run of HTML whitespace in a text node to one space. A text that is then a single space and comes first or right after an element is kept, as " ", only when the nodes on both sides of it are inline (a text, or an element that is neither rev-* nor template); otherwise it is dropped. tidy then trims the start of the first node and the end of the last when they are texts, and drops texts left empty.
 
 ### Declarations
 
@@ -49,8 +55,6 @@ The code must be from 0 to 1114111.
 
 <!-- predictable:vc=il1.code-space -->
 
-- **Code locations:** [scripts/render/parse.mjs:8-12](../../../scripts/render/parse.mjs#L8-L12)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0025.md -->
 
 ##### ANL-0026 [implemented, stated-failure]
@@ -63,8 +67,6 @@ Calling `lambda_8_55` can fail with the error `TagError`.
 <!-- predictable:vc=il2.domain-guard -->
 
 <!-- predictable:throws=TagError -->
-
-- **Code locations:** [scripts/render/parse.mjs:8-12](../../../scripts/render/parse.mjs#L8-L12)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0026.md -->
 
@@ -79,8 +81,6 @@ i >= source.length || source.startsWith("<!--", i) || source.startsWith(">=/", i
 
 <!-- predictable:vc=il3.null-dereference -->
 
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0027.md -->
 
 ##### ANL-0028 [implemented, violated]
@@ -93,8 +93,6 @@ i >= source.length || source.startsWith("<!--", i) || source.startsWith(">=/", i
 <!-- predictable:vc=il4.null-dereference -->
 
 <!-- predictable:sibling-vcs=il5.null-dereference -->
-
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0028.md -->
 
@@ -109,8 +107,6 @@ Calling `parse` can fail with the error `TagError` — one of 16 conditions unde
 
 <!-- predictable:throws=TagError -->
 
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0029.md -->
 
 ##### ANL-0030 [implemented, violated]
@@ -122,8 +118,6 @@ i >= source.length || source.startsWith("<!--", i) || source.startsWith("</", i)
 
 <!-- predictable:vc=il12.null-dereference -->
 
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0030.md -->
 
 ##### ANL-0031 [implemented, violated]
@@ -134,8 +128,6 @@ i >= source.length || source.startsWith("<!--", i) || source.startsWith("</", i)
 <!-- predictable:subject=parse.parse -->
 
 <!-- predictable:vc=il13.null-dereference -->
-
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0031.md -->
 
@@ -150,8 +142,6 @@ i < source.length || stack.length <= 1
 
 <!-- predictable:sibling-vcs=il15.null-dereference -->
 
-- **Code locations:** [scripts/render/parse.mjs:19-86](../../../scripts/render/parse.mjs#L19-L86)
-
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0032.md -->
 
 #### parse.tidy <!-- predictable:group -->
@@ -164,7 +154,5 @@ i < source.length || stack.length <= 1
 <!-- predictable:subject=parse.tidy -->
 
 <!-- predictable:vc=il1.null-dereference -->
-
-- **Code locations:** [scripts/render/parse.mjs:89-105](../../../scripts/render/parse.mjs#L89-L105)
 
 <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-026/ANL-0033.md -->
