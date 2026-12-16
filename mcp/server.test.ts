@@ -130,6 +130,13 @@ describe('tools', () => {
     expect(talk.tools).toEqual(['get-rules', 'get-template', 'get-patterns', 'get-template-stops']);
   });
 
+  it('describes a talk as usually 12 to 30 stops, fewer when a short one is asked for', async () => {
+    const result = (await call('list-templates')).json();
+    const talk = result.templates.find((t: { pieceType: string }) => t.pieceType === 'talk');
+    expect(talk.description).toContain('de uno a seis bloques numerados con foto y cierre');
+    expect(talk.description).toContain('normalmente entre 12 y 30 paradas (menos si la piden corta)');
+  });
+
   it('takes the pieceType enum of the template tools from the same source as list-templates', async () => {
     const { tools } = await client.listTools();
     for (const name of ['get-rules', 'get-template', 'get-patterns', 'get-template-stops']) {
