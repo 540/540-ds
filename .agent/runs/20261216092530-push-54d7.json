@@ -84,6 +84,20 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; cd …/work/54…",
       "tool": "toolu_01HY3BBiWRnXb6XyGghy13CR",
       "description": "Tell the watcher the plan; save PR #89's test file; list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-16T09:26:46.503Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_012EUDa7kvT7PfDx5Gr6wvQZ",
+      "description": "Merge PR #89's CLI tests into the current test file and run it"
+    },
+    {
+      "at": "2026-12-16T09:27:01.993Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; head -9 specs/scripts/render/cli.mjs.s…",
+      "tool": "toolu_012MWrjNfo1xEhdT2zvhsP97",
+      "description": "Read the CLI spec's id and the end of the CLI"
     }
   ],
   "messages": [],
@@ -102,5 +116,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T09:25:31.778Z",
-  "updatedAt": "2026-12-16T09:26:46.885Z"
+  "updatedAt": "2026-12-16T09:27:02.768Z"
 }
