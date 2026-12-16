@@ -24,7 +24,7 @@ export const PIECE_TYPES = {
   talk: {
     name: 'Charla',
     description:
-      'Una charla de 540 para proyectar: portada, de uno a seis bloques numerados con foto y cierre, entre 12 y 30 paradas. ' +
+      'Una charla de 540 para proyectar: portada, de uno a seis bloques numerados con foto y cierre, normalmente entre 12 y 30 paradas (menos si la piden corta). ' +
       'Úsala cuando pidan una charla, una presentación o unas slides para contar en público; no para posts, stories, infografías ni .pptx.',
     triggers: ['charla', 'presentación', 'slides', 'diapositivas', 'deck', 'ponencia', 'talk', 'presentation'],
     status: 'stable',

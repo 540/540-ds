@@ -23,7 +23,7 @@ export function Metric({ value, label, delta, className }: MetricProps) {
   );
 }
 
-/** MetricNote is the small note under a row of metrics: where the numbers come from. */
+/** MetricNote is the small note under a row of metrics or under any chart: where the numbers come from. */
 export function MetricNote({ children, className }: MetricNoteProps) {
   return (
     <Text variant="body-s" tone="secondary" align="center" wrap="pretty" className={[styles.note, className ?? ''].filter(Boolean).join(' ')}>

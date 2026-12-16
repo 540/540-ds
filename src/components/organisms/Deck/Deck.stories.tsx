@@ -134,7 +134,7 @@ export const CharlaDeDemostracion: Story = {
     docs: {
       description: {
         story:
-          'Una charla entera: portada, contexto, tres tesis (una parada por frase, con `data-stop`), una historia en banda levantada, cuatro tarjetas, el cierre y el pie. Pulsa dentro y recorre con las flechas o el espacio; el índice de la derecha aparece al pasar la portada y la barra se esconde al navegar (vuelve al llevar el ratón arriba).',
+          'Una charla entera: portada, contexto, tres tesis (la flecha se detiene en cada frase, con `data-stop`), una historia en banda levantada, cuatro tarjetas, el cierre y el pie. Pulsa dentro y recorre con las flechas o el espacio; el índice de la derecha aparece al pasar la portada y la barra se esconde al navegar (vuelve al llevar el ratón arriba).',
       },
     },
   },

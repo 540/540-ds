@@ -61,6 +61,7 @@ El trazo acaba en recto, como las barras de `Bars` y `Share`.
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - Todos los anillos de una fila del mismo tamaño y con el mismo `max`.
 - Pies cortos, de una o dos líneas.
 - Uno en tinta o en amarillo y el resto en gris cuando uno es el protagonista.

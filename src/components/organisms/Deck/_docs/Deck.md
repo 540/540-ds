@@ -21,6 +21,8 @@ El marco de una charla: **las manchas detrás, la barra que se esconde al navega
 
 Son los `Slide` dentro de `main`, a cualquier profundidad: un envoltorio (un `div` con una etiqueta, una isla) no los esconde. Si una Slide tiene descendientes con `data-stop` (las tres frases de tesis, los meses de una cronología, las frases de una pila de `Spotlight`), esos pasan a ser las paradas y la Slide deja de serlo. Si un `data-stop` va dentro de otro, cuenta solo el de fuera: una `Spotlight` en un paso de `Timeline` es la misma parada que su paso. La foto que sigue a un título de bloque (`data-deck-photo`) no es parada: va en el mismo golpe que su título. El pie es siempre la última.
 
+Estas son las paradas **del recorrido**: dónde se detiene la flecha y cuántas rayas tiene el índice. Para la extensión de una charla y la norma del 30 % se cuenta de otra manera: una cronología o una pila de frases es una sola parada, y el pie no cuenta (normas de charlas, 1).
+
 ## Cómo se recorre
 
 | Tecla | Qué hace |

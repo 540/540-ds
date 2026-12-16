@@ -55,6 +55,7 @@ Leer una barra y bajar la vista a un eje cuesta en una sala. La cifra va donde a
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - De tres a ocho filas.
 - `max` fijo cuando se comparan dos gráficas lado a lado.
 - `display` para escribir la cifra como se dice («43,7 %»).
