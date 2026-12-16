@@ -97,6 +97,11 @@ export const PaginasConVariasPorVista: Story = {
 
     await step('6 tarjetas de 2 en 2: 5 puntos', () => waitFor(() => expect(dotsOf(canvasElement)).toHaveLength(5)));
 
+    await step('cada tarjeta se nombra por su posición entre todas', () => {
+      const names = [...track.children].map((slot) => slot.getAttribute('aria-label'));
+      expect(names).toEqual(['1 de 6', '2 de 6', '3 de 6', '4 de 6', '5 de 6', '6 de 6']);
+    });
+
     await step('cada punto lleva a una vista distinta y queda marcado', async () => {
       const slots = [...track.children] as HTMLElement[];
       const expected = [0, 1, 2, 3, 4].map((i) => Math.min(slots[i].offsetLeft - slots[0].offsetLeft, end(track)));
