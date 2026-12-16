@@ -76,6 +76,10 @@
     {
       "at": "2026-12-16T08:05:04.828Z",
       "text": "#105 landed #86's spec; closing #86, then updating conflicting #104"
+    },
+    {
+      "at": "2026-12-16T08:05:42.011Z",
+      "text": "Rebuilding #104's doc change on main via spec verbs (it conflicts; I cannot push to it)"
     }
   ],
   "steps": [
@@ -156,6 +160,27 @@
       "detail": "git checkout -- package-lock.json && B=$(git ls-remote origin p…",
       "tool": "toolu_01WjEAfHnWhh4YwoTBqhtpdd",
       "description": "Reapply #104's change onto main, taking main's piece-rendering spec which already holds #104's text"
+    },
+    {
+      "at": "2026-12-16T08:05:32.701Z",
+      "verb": "Ran",
+      "detail": "git diff --cached --stat; git reset -q; git diff",
+      "tool": "toolu_017M5j2DGvrdv88ZJFRKMVrU",
+      "description": "Show the reapplied change that main does not have yet"
+    },
+    {
+      "at": "2026-12-16T08:05:38.911Z",
+      "verb": "Ran",
+      "detail": "git checkout -- specs/ && grep -n \"DECK_WHEEL_MODES\\",
+      "tool": "toolu_01BAZg1TAUVPYoAxPiNg1psV",
+      "description": "Drop hand spec edits and check the Deck wheel vocabulary in code"
+    },
+    {
+      "at": "2026-12-16T08:05:42.011Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent n…",
+      "tool": "toolu_016mEHoHK2tj2xzHkkSF9kBo",
+      "description": "Notify, confirm DECK_DEFAULTS.wheel, and run the defaults test"
     }
   ],
   "messages": [],
@@ -174,5 +199,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T08:03:42.448Z",
-  "updatedAt": "2026-12-16T08:05:30.323Z"
+  "updatedAt": "2026-12-16T08:05:42.587Z"
 }
