@@ -1,0 +1,30 @@
+{
+  "id": "20261216081915-pull-request-opened-107-282c",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 107,
+    "title": "fix(render): esperar a que se escriba la salida del CLI antes de salir",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/107",
+    "ref": "fix/cli-truncated-output",
+    "sha": "e065da8adcd05afb5cd4c8c586423a07b53aaf07",
+    "body": "## Qué pasaba\n\n`540-ds-render` llamaba a `process.exit()` justo después de escribir. En macOS las tuberías son asíncronas, así que la salida podía llegar cortada y el comando terminaba igualmente con código 0:\n\n- `--tags | …`: 65.536 de 67.651 bytes, con el JSON roto.\n- `--contract` lanzado desde otro proceso de Node: 8.192 de 8.397 bytes.\n\nEn Linux no ocurre, por eso la CI no lo detectaba. Salió al revisar #89, cuyos tests del CLI fallan en Mac por esto.\n\n## Qué cambia\n\n- `cli.mjs` espera a que el texto termine de escribirse antes de salir. Los mensajes y los códigos de salida son los mismos.\n- Si quien lee cierra antes (`| head`), el comando termina sin error.\n- Dos tests nuevos en `src/render.test.ts`: salida completa de `--contract` y `--tags`, y lector que cierra antes.\n\nEl error sin capturar cuando falta un archivo sigue en #99; aquí no se toca.\n\n## Comprobado en macOS\n\n- El test de salida completa falla con el `cli.mjs` anterior y pasa con este.\n- Render y SSR: 802 tests pasan. `tsc` sin errores.\n\nLa CI corre en Linux, así que no puede detectar si este fallo vuelve.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-16T08:19:15.020Z",
+  "updatedAt": "2026-12-16T08:19:15.020Z"
+}
