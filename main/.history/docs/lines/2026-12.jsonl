@@ -7,3 +7,4 @@
 {"v":1,"at":"2026-12-14T09:43:25.000Z","commit":"c5b414d7076cebd05a069239bf0bfdc4e5487d7f","surface":153,"undocumented":1,"stale":[{"specId":"SPEC-544","name":"Piece rendering"},{"specId":"SPEC-684","name":"Component prop vocabularies"},{"specId":"SPEC-826","name":"Page building blocks"},{"specId":"SPEC-965","name":"Talk template"}]}
 {"v":1,"at":"2026-12-14T11:10:39.000Z","commit":"d6d390efaed46c43def92b8ad72d9004ea71442d","surface":153,"undocumented":1,"stale":[{"specId":"SPEC-544","name":"Piece rendering"},{"specId":"SPEC-684","name":"Component prop vocabularies"},{"specId":"SPEC-826","name":"Page building blocks"}]}
 {"v":1,"at":"2026-12-16T07:32:17.000Z","commit":"bb37b00f118d2d5f9b8eb4f55985f9bee8cb6e6f","surface":153,"undocumented":1,"stale":[{"specId":"SPEC-684","name":"Component prop vocabularies"}]}
+{"v":1,"at":"2026-12-16T08:17:52.000Z","commit":"cc4d05e4dfe4a8633d2ad46c1614595b7833dd32","surface":153,"undocumented":0,"stale":[]}
