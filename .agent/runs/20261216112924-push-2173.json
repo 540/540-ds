@@ -38,6 +38,51 @@
       "text": "Push #109 touched Metric, TalkTemplate, piece-types; checking specs and docs"
     }
   ],
+  "steps": [
+    {
+      "at": "2026-12-16T11:30:35.800Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "failed": true,
+      "tool": "toolu_01EziP6t7eSifiAyb9N3Ff3H",
+      "description": "Start background sync, check time and what the push changed"
+    },
+    {
+      "at": "2026-12-16T11:30:39.494Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01KLPuCRcy1Q93dN9TeRwQ83",
+      "description": "Notify, inspect code changes in the push and spec layout"
+    },
+    {
+      "at": "2026-12-16T11:30:42.654Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls specs specs/mcp",
+      "tool": "toolu_01RJAitBp1C5R3hEuyLZcFuJ",
+      "description": "List specs and find ones referencing the changed code"
+    },
+    {
+      "at": "2026-12-16T11:30:45.964Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat specs/talk-template.spec.md; grep …",
+      "tool": "toolu_01BvhPVCHkR6mH1CwGss1dDK",
+      "description": "Read talk template spec and grep stop-count claims"
+    },
+    {
+      "at": "2026-12-16T11:30:49.102Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; F=src/templates/TalkTemplate/TalkTempl…",
+      "tool": "toolu_01DhGr6iz2hk3CbZkU3nTFuG",
+      "description": "Check the talk template spec's claims still hold, then peek at sync"
+    },
+    {
+      "at": "2026-12-16T11:31:56.444Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01VkmdB8iFdZ5gGMkauB7svi",
+      "description": "Summarise sync result and list undocumented capabilities"
+    }
+  ],
   "messages": [],
   "actions": [],
   "title": null,
@@ -54,29 +99,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T11:29:26.127Z",
-  "updatedAt": "2026-12-16T11:30:43.685Z",
-  "steps": [
-    {
-      "at": "2026-12-16T11:30:35.800Z",
-      "verb": "Ran",
-      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
-      "tool": "toolu_01EziP6t7eSifiAyb9N3Ff3H",
-      "description": "Start background sync, check time and what the push changed",
-      "failed": true
-    },
-    {
-      "at": "2026-12-16T11:30:39.494Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_01KLPuCRcy1Q93dN9TeRwQ83",
-      "description": "Notify, inspect code changes in the push and spec layout"
-    },
-    {
-      "at": "2026-12-16T11:30:42.654Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; ls specs specs/mcp",
-      "tool": "toolu_01RJAitBp1C5R3hEuyLZcFuJ",
-      "description": "List specs and find ones referencing the changed code"
-    }
-  ]
+  "updatedAt": "2026-12-16T11:31:57.200Z"
 }
