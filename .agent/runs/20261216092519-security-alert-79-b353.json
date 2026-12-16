@@ -226,5 +226,29 @@
     "model": null
   },
   "startedAt": "2026-12-16T09:25:20.288Z",
-  "updatedAt": "2026-12-16T09:28:54.215Z"
+  "updatedAt": "2026-12-16T09:28:54.215Z",
+  "spend": {
+    "costUsd": 0.5574368000000001,
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 44,
+        "outputTokens": 10149,
+        "cacheReadTokens": 856629,
+        "cacheWriteTokens": 36591,
+        "costUsd": 0.5574368000000001
+      }
+    ],
+    "sessions": 1,
+    "stoppedAtBudget": false,
+    "engines": [
+      "claude"
+    ]
+  },
+  "compute": {
+    "minutes": 4,
+    "jobs": 1,
+    "selfHosted": false,
+    "estimatedUsd": 0.024
+  }
 }
