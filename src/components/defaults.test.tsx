@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { Button } from './atoms/Button';
 import { BUTTON_DEFAULTS, BUTTON_SIZES, BUTTON_VARIANTS } from './atoms/Button/types';
 import { Text } from './atoms/Text';
+import { DECK_DEFAULTS, DECK_WHEEL_MODES } from './organisms/Deck/types';
 import { TEXT_DEFAULTS, TEXT_ELEMENTS, TEXT_MEASURES, TEXT_TONES, TEXT_VARIANTS, TEXT_WRAPS } from './atoms/Text/types';
 
 type TypesModule = Record<string, unknown>;
@@ -53,6 +54,11 @@ describe('component prop vocabularies', () => {
   it('TEXT_DEFAULTS and BUTTON_DEFAULTS hold the documented defaults', () => {
     expect(TEXT_DEFAULTS).toEqual({ variant: 'body-m', tone: 'primary', as: 'p', wrap: 'auto', measure: 'none' });
     expect(BUTTON_DEFAULTS).toEqual({ variant: 'primary', size: 'md', iconOnly: false });
+  });
+
+  it("the Deck's wheel prop takes 'stops' or 'free', and defaults to 'stops'", () => {
+    expect(DECK_WHEEL_MODES).toEqual(['stops', 'free']);
+    expect(DECK_DEFAULTS.wheel).toBe('stops');
   });
 
   it('a component given no value for a prop renders as if given its default', () => {
