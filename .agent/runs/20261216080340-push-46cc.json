@@ -72,7 +72,12 @@
       ]
     }
   ],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-16T08:05:04.828Z",
+      "text": "#105 landed #86's spec; closing #86, then updating conflicting #104"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-16T08:04:38.356Z",
@@ -134,5 +139,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T08:03:42.448Z",
-  "updatedAt": "2026-12-16T08:05:03.722Z"
+  "updatedAt": "2026-12-16T08:05:06.528Z"
 }
