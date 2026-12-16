@@ -81,6 +81,55 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01VkmdB8iFdZ5gGMkauB7svi",
       "description": "Summarise sync result and list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-16T11:32:04.406Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; git show HEAD -- src/template…",
+      "tool": "toolu_01Ghs75tsz4RQgzfiMi3jmYZ",
+      "description": "See the substantive TalkTemplate changes and where MetricNote is used"
+    },
+    {
+      "at": "2026-12-16T11:32:14.730Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 586,840p src/templates/TalkTemp…",
+      "tool": "toolu_014PpE1yCrEZkk16mysazC66",
+      "description": "Map data-block stops to their charts and notes; find template tests"
+    },
+    {
+      "at": "2026-12-16T11:32:14.730Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 675,682p src/templates/TalkTemp…",
+      "tool": "toolu_01SL4nfw3tHLZcqQ19h6Qhbz",
+      "description": "Inspect the 'linea' stop and the existing template test"
+    },
+    {
+      "at": "2026-12-16T11:32:14.731Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls mcp/*.test.ts mcp/**/*.test.ts 2>/d…",
+      "tool": "toolu_01FSvpDDQDu7L2mMmC12ptNc",
+      "description": "Find MCP tests for piece types and MetricNote's rendered markup"
+    },
+    {
+      "at": "2026-12-16T11:32:18.066Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 1,40p mcp/server.test.ts; sed -…",
+      "tool": "toolu_01NMtrLjywRWuDYexzfhuVJF",
+      "description": "Read the MCP server test setup and list-templates tests"
+    },
+    {
+      "at": "2026-12-16T11:32:18.094Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_019cj6RszgkjVj1RdbtYm4VZ",
+      "description": "Add tests for the data-block source notes and talk description, run them"
+    },
+    {
+      "at": "2026-12-16T11:32:42.141Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n '\"test' package.json; npx vite…",
+      "tool": "toolu_01JC3Nf4j1ZytpWZRtagxWyD",
+      "description": "Find which vitest project runs the template test and run it"
     }
   ],
   "messages": [],
@@ -99,5 +148,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T11:29:26.127Z",
-  "updatedAt": "2026-12-16T11:31:57.200Z"
+  "updatedAt": "2026-12-16T11:32:42.942Z"
 }
