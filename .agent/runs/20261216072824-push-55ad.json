@@ -255,6 +255,41 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_011xyd4XqB81K1qTCbkdngXb",
       "description": "Incremental sync on current main, then list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-16T07:33:34.888Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 25,40p src/components/organisms…",
+      "tool": "toolu_01G9wzyFJDUoUU1A7SmEsK3o",
+      "description": "Read DECK_STEP_EVENT, list capability specs and read SPEC-684"
+    },
+    {
+      "at": "2026-12-16T07:33:37.996Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff d6d390e bb37b00 --stat -- src…",
+      "tool": "toolu_01DjbNUXrcaFve2pzkQj7rp3",
+      "description": "See which covered types.ts files changed in the recent commits"
+    },
+    {
+      "at": "2026-12-16T07:33:41.106Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for f in src/components/*/*/types.ts; …",
+      "tool": "toolu_01JL2RzrGfSLJo9kQYrtWsz2",
+      "description": "Check which types.ts export no or empty defaults, and recent types.ts commits"
+    },
+    {
+      "at": "2026-12-16T07:33:47.330Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show 7b6d75b -- src/components/org…",
+      "tool": "toolu_01TpMAXbWtExNdUSaYFJz2Y1",
+      "description": "Inspect the Deck types change and spot-check the spec's quoted values"
+    },
+    {
+      "at": "2026-12-16T07:33:50.438Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"DECK_DEFAULTS\" -A8 src/compon…",
+      "tool": "toolu_01DW2hSCkemqWVAfAueuFYJw",
+      "description": "Verify Deck defaults/wheel use and the wheel spec's coverage of the step event"
     }
   ],
   "messages": [],
@@ -287,5 +322,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T07:28:27.184Z",
-  "updatedAt": "2026-12-16T07:33:29.189Z"
+  "updatedAt": "2026-12-16T07:33:51.164Z"
 }
