@@ -1,3 +1,5 @@
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
@@ -410,5 +412,29 @@ ${tags}
     const files = new Set([manifest.base.css, ...Object.values(manifest.components as Record<string, { css: string[] }>).flatMap((c) => c.css)]);
     for (const file of files) expect(existsSync(path.join(runtime, file.replace(/\.css$/, '.js'))), file).toBe(true);
     expect(readFileSync(path.join(runtime, 'css/base.js'), 'utf8')).toContain('url(data:font/woff2;base64,');
+  });
+});
+
+describe('540-ds-render output through a pipe', () => {
+  const cli = path.join(root, 'scripts/render/cli.mjs');
+  const run = (...args: string[]) => spawnSync(process.execPath, [cli, ...args, '--pieces', pieces], { encoding: 'utf8' });
+
+  // Only macOS can catch a regression here: on Linux, Node writes to pipes synchronously
+  it('prints the whole contract and the props of every tag', () => {
+    const contract = run('--contract');
+    expect(contract.status).toBe(0);
+    expect(contract.stdout).toBe(readFileSync(path.join(root, 'scripts/render/CONTRATO.md'), 'utf8'));
+    const tags = run('--tags');
+    expect(tags.status).toBe(0);
+    expect(JSON.parse(tags.stdout)).toEqual(JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8')).tags);
+  });
+
+  it('ends quietly when the reader closes early', async () => {
+    const child = spawn(process.execPath, [cli, '--tags', '--pieces', pieces], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => (stderr += chunk));
+    child.stdout.destroy();
+    const [code] = await once(child, 'close');
+    expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
   });
 });
