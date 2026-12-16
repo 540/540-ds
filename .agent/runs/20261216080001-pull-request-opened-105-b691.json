@@ -1,0 +1,30 @@
+{
+  "id": "20261216080001-pull-request-opened-105-b691",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 105,
+    "title": "Test that prepareTalk lists every unreadable attribute value (replaces #98)",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/105",
+    "ref": "test/attribute-errors",
+    "sha": "5f19db33026fe899355c4b604a757bf31b7c37db",
+    "body": "Sustituye a #98, que se fusionó en la rama de #82 (cerrada) y no en `main`. Parte del commit aprobado allí (`c68de087`), con `main` fusionado.\n\n## Qué cambia\n- `src/render.test.ts`: dos tests de `prepareTalk`. Uno comprueba los valores JSON de las props campo a campo; el otro, que se listan todos los atributos que no se pueden leer en vez de parar en el primero.\n- `specs/piece-rendering.spec.md`: describe cómo `prepareTalk` lee los atributos y reúne sus errores.\n\nNo cambia código.\n\n## Conflicto con `main`\n#95 cambió el mismo párrafo de `specs/piece-rendering.spec.md`. Se conservan los dos textos sin cambios: primero `prepareTalk` y después `renderBody`.\n\n## Relación con #86\nIncluye su test y su contenido, así que #86 se puede cerrar cuando esta entre.\n\n## Pruebas\n`tsc` sin errores y 799 tests de `render` y `ssr` en verde.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-16T08:00:01.916Z",
+  "updatedAt": "2026-12-16T08:00:01.916Z"
+}
