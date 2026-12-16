@@ -159,6 +159,62 @@
       "detail": "cd …/work/540-ds/540-ds; tail -c 600 tmp/sync.json; echo; jobs;…",
       "tool": "toolu_01KH3GRCKRdisM9f93uAPoyc",
       "description": "Check sync progress and list undocumented capabilities"
+    },
+    {
+      "at": "2026-12-16T11:23:15.431Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_01AUb2bCcBsf9RPLD2znrkBm",
+      "description": "Summarise sync result and list open issues"
+    },
+    {
+      "at": "2026-12-16T11:23:18.548Z",
+      "verb": "Ran",
+      "detail": "gh issue view 99 --json body,comments --jq '.body[0:800], (.com…",
+      "tool": "toolu_01PvNvBzvCB9Kwv72863BTN8",
+      "description": "Read issue #99 and PR #107 description"
+    },
+    {
+      "at": "2026-12-16T11:23:28.012Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short",
+      "tool": "toolu_01QPbbJRrjbkUHivn3aUUJry",
+      "description": "List requirements still owed a linked test"
+    },
+    {
+      "at": "2026-12-16T11:24:25.569Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git pull -q --ff-only 2>&1",
+      "tool": "toolu_01F1JxzqNaTFdP7SjyfKtPWX",
+      "description": "Find existing tests asserting the three owed requirements"
+    },
+    {
+      "at": "2026-12-16T11:24:25.569Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git log --oneline -1; sed -n 300,335p …",
+      "tool": "toolu_0194AC9wZPaG3439Kw9F9mnq",
+      "description": "Read the candidate tests and their describe names"
+    },
+    {
+      "at": "2026-12-16T11:24:25.570Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_0135nENXCRxzGrMrG5uLcF4A",
+      "description": "Link existing render tests to two owed requirements"
+    },
+    {
+      "at": "2026-12-16T11:24:25.570Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01BWnuxT9ZzesEhjcLeyhaW6",
+      "description": "Retry linking with the bare test names"
+    },
+    {
+      "at": "2026-12-16T11:24:25.570Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/tmp.XXV2KSDD/reply.json <<'EOF'",
+      "tool": "toolu_01QNehQpoSS1PiQgJja7hZVf",
+      "description": "Write the session reply file"
     }
   ],
   "messages": [],
@@ -185,5 +241,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T11:18:16.116Z",
-  "updatedAt": "2026-12-16T11:23:12.885Z"
+  "updatedAt": "2026-12-16T11:24:26.202Z"
 }
