@@ -1,0 +1,30 @@
+{
+  "id": "20261216092353-pull-request-merged-107-b321",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 107,
+    "title": "fix(render): esperar a que se escriba la salida del CLI antes de salir",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/107",
+    "ref": "main",
+    "sha": "9c4c794635500533aebe144242451adabc5fc161",
+    "body": "## Qué pasaba\n\n`540-ds-render` llamaba a `process.exit()` justo después de escribir. En macOS las tuberías son asíncronas, así que la salida podía llegar cortada y el comando terminaba igualmente con código 0:\n\n- `--tags | …`: 65.536 de 67.651 bytes, con el JSON roto.\n- `--contract` lanzado desde otro proceso de Node: 8.192 de 8.397 bytes.\n\nEn Linux no ocurre, por eso la CI no lo detectaba. Salió al revisar #89, cuyos tests del CLI fallan en Mac por esto.\n\n## Qué cambia\n\n- `cli.mjs` espera a que el texto termine de escribirse antes de salir. Los mensajes y los códigos de salida son los mismos.\n- Si quien lee cierra antes (`| head`), el comando termina sin error.\n- Dos tests nuevos en `src/render.test.ts`: salida completa de `--contract` y `--tags`, y lector que cierra antes.\n\nEl error sin capturar cuando falta un archivo sigue en #99; aquí no se toca.\n\n## Comprobado en macOS\n\n- El test de salida completa falla con el `cli.mjs` anterior y pasa con este.\n- Render y SSR: 802 tests pasan. `tsc` sin errores.\n\nLa CI corre en Linux, así que no puede detectar si este fallo vuelve.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-16T09:23:53.678Z",
+  "updatedAt": "2026-12-16T09:23:53.678Z"
+}
