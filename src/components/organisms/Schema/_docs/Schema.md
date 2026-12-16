@@ -57,6 +57,7 @@ El SVG no baja de 1200 px: un diagrama con texto de 22 px no se lee más estrech
 
 **Do**
 
+- En una gráfica con cifras, la fuente (qué se midió, cuándo y cómo) en el `caption` del `SchemaFrame`.
 - Escribir la descripción como si se contara por teléfono.
 - Una capa por paso.
 

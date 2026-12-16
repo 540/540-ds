@@ -31,9 +31,12 @@ Una charla es un `Deck` con este orden:
 3. **`Closing`**: el cierre. Uno solo.
 4. **El pie** (`DeckFooter`), que lo pone el `Deck` con `footer`.
 
+**Qué es una parada.** Cada pieza que va directamente en el `Deck`: la portada, cada título de bloque (con su foto), cada `Slide`, `Story`, `Quote`, `Statements` o `Timeline`, y el cierre. El pie no cuenta. Un `Timeline`, un `Statements`, una pila de `Spotlight` o un `Steps` es **una sola parada**, aunque la flecha se detenga en cada paso o en cada frase. Las **paradas de contenido** son todas menos la portada, los títulos de bloque y el cierre. Siempre que estas normas o la guía de diseño hablan de paradas, se cuentan así.
+
 Reglas de estructura:
 
 - **Cada bloque numerado lleva su foto**: un `BlockTitle` sin `photo` no se acepta. El ordinal es `"01"`, `"02"`…, en orden y sin saltos.
+- **Una charla corta es válida** y cumple las mismas normas: con un solo bloque basta, con su `BlockTitle` con foto y al menos una parada con imagen.
 - Los remates (`Statements`, `Quote`, `Punchline`) no van seguidos: entre dos remates hay al menos una parada de contenido.
 - Los `id` de las paradas van en minúsculas, sin acentos, con guiones (`quienes-somos`), únicos, y los de los destinos de la barra (`items` del `Deck`) apuntan a los `BlockTitle`.
 - La barra de arriba lleva **un destino por bloque**, y solo los bloques: no se enlazan paradas sueltas.
@@ -44,10 +47,11 @@ Cuántas paradas lleva la charla, cuántas lleva cada bloque y cuánto texto cab
 
 Una charla combina las piezas del catálogo; no repite la misma parada una y otra vez.
 
-- **Ninguna forma de parada ocupa más del 30 % de las paradas de contenido.** Dos paradas tienen la misma forma cuando usan las mismas piezas (una cabecera con tres tarjetas y otra cabecera con tres tarjetas son la misma forma, aunque cambie el texto). La portada, los títulos de bloque y el cierre no cuentan.
+- **Ninguna forma de parada ocupa más del 30 % de las paradas de contenido, en charlas con cinco o más paradas de contenido.** Con menos, el porcentaje no dice nada y solo se aplica la regla siguiente. Dos paradas tienen la misma forma cuando usan las mismas piezas (una cabecera con tres tarjetas y otra cabecera con tres tarjetas son la misma forma, aunque cambie el texto). La portada, los títulos de bloque y el cierre no cuentan.
+- **La maquetación y el texto no cambian la forma**: un texto con su imagen al lado, una cita con foto y dos pantallas comparadas son la misma (`Image` en una rejilla). Para que las paradas con imagen de cada bloque no se repitan, se alternan con un `Screenshot`, los casos (`CaseItem`) o una imagen con una lista al lado (`SimpleList`, `ArrowList`).
 - **Nunca dos paradas seguidas con la misma forma.**
 - **Se alternan** las paradas densas (tarjetas, listas, gráficos) con las de aire (una frase, una cita, una imagen grande).
-- El render avisa cuando una forma pasa del 30 %. El aviso se corrige: se cambia de pieza o se juntan paradas.
+- El render avisa cuando una forma pasa del 30 % (desde cinco paradas de contenido) y cuando hay dos seguidas iguales. El aviso se corrige: se cambia de pieza o se juntan paradas.
 
 ### Las piezas y para qué parada sirven
 
@@ -95,7 +99,8 @@ La tabla es orientativa: dice qué pieza cuenta mejor cada cosa y qué no se hac
 - `title` corto, en dos o tres líneas.
 - `question` o `lead`, no las dos largas.
 - `event` con el nombre del evento y la fecha («Open space · marzo 2026»).
-- `photo` siempre, 2:1, y `client` solo si hay permiso para usar el logo (ver 11).
+- `photo` siempre, horizontal (ver 3).
+- `client` lleva el **logo del cliente** si la charla va de uno y se puede usar (ver 11: libre en una charla interna, con permiso por escrito en una que sale de 540). Si no va de un cliente o falta el permiso, lleva el **logo de 540**, como en la plantilla.
 
 **`Closing`:**
 
@@ -122,7 +127,7 @@ Una charla de 540 lleva imágenes **sí o sí**. Una charla solo de texto y tarj
 
 **Cómo son:**
 
-- **Fotos de portada y de bloque: 2:1**, de 2000 px de ancho como mínimo, en `.webp` y de menos de 400 KB. Sin texto ni logos dentro. Las de la biblioteca ya cumplen todo esto; para la portada y los bloques, las horizontales.
+- **Fotos de portada y de bloque: horizontales**, de 2000 px de ancho como mínimo, en `.webp` y de menos de 400 KB. Sin texto ni logos dentro. Se ven en 2:1, pero el archivo no tiene que serlo: el componente recorta por arriba y por abajo y se queda con el centro, así que lo importante de la foto va en el centro. Las horizontales de la biblioteca cumplen todo esto.
 - **Fotos de contenido:** en la proporción que pida la pieza (`2:1`, `1:1` o `auto` para capturas), con la misma calidad.
 - **Las fotos de contenido van siempre redondeadas**, al lado del texto o centradas, igual que las capturas. El redondeo lo pone `Image`; solo van a sangre, sin redondeo, las de portada y de título de bloque.
 - **Sin personas reconocibles** salvo con su consentimiento (ver 11). Una mano o una silueta sí.
@@ -214,10 +219,10 @@ Guardarraíles del movimiento:
 
 ## 9. Navegación y paradas
 
-- Las paradas las cuenta el `Deck` por los `data-stop` que ponen `Slide`, `Statements`, `Timeline` y `Spotlight`. No se añade `data-stop` a mano ni se quita.
+- La flecha se detiene en cada parada y, dentro de `Statements`, `Timeline` y `Spotlight`, en cada frase o en cada paso: por eso el índice lateral puede tener más rayas que paradas tiene la charla (ver 1). Lo gestiona el `Deck` con los `data-stop` que ponen las piezas. No se añade `data-stop` a mano ni se quita.
 - Las teclas (flechas, espacio, inicio, fin) y la rueda del ratón las gestiona el `Deck`; `Steps` las coge antes mientras está a la vista. No se añaden atajos.
 - La rueda va por paradas (`wheel="stops"`, lo de siempre). `wheel="free"` solo si quien presenta pide expresamente scroll libre.
-- La foto de un `BlockTitle` no es parada: va con su título.
+- La foto de un `BlockTitle` no es una parada aparte: va con su título, y los dos juntos cuentan como una.
 - `homeHref` del `Deck` apunta a la portada. El logo de la barra siempre vuelve al principio.
 - Un `Dialog` no se usa en una charla. Un formulario (`Form`, `Field`) solo en el pie o en una parada final de contacto, nunca en medio.
 
@@ -236,27 +241,30 @@ Guardarraíles del movimiento:
 - **Logos y nombres de clientes:** en una charla interna de 540, libres. En una charla que sale de 540, solo con permiso por escrito del cliente; sin permiso, la parada dice «un cliente del sector X».
 - Las **capturas** no llevan datos reales de personas ni de clientes: se anonimizan antes o se usan datos de ejemplo.
 - Las **personas** salen con su nombre y su rol, con un retrato con el mismo encuadre para todas, y con su consentimiento.
-- Las **cifras** llevan su fuente en una `MetricNote` (qué se midió, cuándo, cómo).
+- Las **cifras** llevan su fuente: qué se midió, cuándo y cómo. Dónde va depende de la pieza:
+  - Las cifras de `Metric` y de **cualquier gráfica** (`Bars`, `LineChart`, `BarSeries`, `ProgressRing`…), en una `MetricNote` debajo, dentro del mismo `Stack`. Si varias piezas de la parada comparten fuente, basta una nota.
+  - Las de una gráfica dibujada con `Schema`, en el `caption` de su `SchemaFrame`.
+  - Una cifra medida dentro de un texto (un párrafo, un hito de `Timeline`, una tarjeta) no lleva `MetricNote`: la fuente se dice en el propio texto («47 grises distintos en la auditoría de marzo»). Las fechas, los ordinales y lo que se cuenta a simple vista («tres equipos») no necesitan fuente.
 
 ## 12. Lista final antes de dar la charla por buena
 
 Se repasa entera. Un «no» en cualquiera devuelve la charla a revisión.
 
 1. ¿Hay una `Cover`, bloques con `BlockTitle` y foto, y un `Closing`?
-2. ¿Ninguna forma de parada pasa del 30 % de las de contenido y no hay dos seguidas iguales? ¿El render no da avisos?
+2. ¿Ninguna forma de parada pasa del 30 % de las de contenido (si hay cinco o más) y no hay dos seguidas iguales? ¿El render no da avisos?
 3. ¿Sin faltas de ortografía? ¿El render no avisa de ninguna palabra y se ha releído todo, `alt` incluidos?
 4. ¿Imágenes en la portada, en cada título de bloque y en al menos una parada de cada bloque, sin repetir ninguna?
 5. ¿Ningún CSS propio, ningún `style=`, ningún valor escrito a mano, ninguna librería nueva?
 6. ¿Todo el texto en negro o gris, sin colores?
 7. ¿Amarillo solo en manchas, píldoras, un nodo de anillo o una serie, y en tres paradas como máximo?
 8. ¿Rojo y verde solo en círculos y trazos?
-9. ¿Fotos de portada y de bloque en 2:1, con `alt`, sin texto ni logos, menos de 400 KB?
+9. ¿Fotos de portada y de bloque horizontales, con lo importante en el centro, con `alt`, sin texto ni logos, menos de 400 KB?
 10. ¿Cada parada cabe en 1440 × 900 en proyección y se ve bien en 375 y 768?
 11. ¿Revisado en oscuro y en claro?
 12. ¿Un efecto fuerte por parada y las piezas en bucle una vez por charla?
 13. ¿Panel de accesibilidad en verde, una `h2` por parada, todo recorrible con teclado?
 14. ¿Logos, nombres, capturas y retratos con permiso y sin datos reales?
-15. ¿Las cifras con su `MetricNote`?
+15. ¿Las cifras con su fuente: `MetricNote` bajo las `Metric` y las gráficas, `caption` en un `SchemaFrame`, o en el propio texto?
 16. ¿La barra con un destino por bloque y el logo volviendo a la portada?
 
 ## 13. Qué hacer cuando el encargo pide algo fuera de las normas

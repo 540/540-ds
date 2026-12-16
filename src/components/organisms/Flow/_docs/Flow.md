@@ -11,7 +11,7 @@ Una lista ordenada de píldoras: relleno 12 × 24, borde `--color-border-default
 
 ## Cuándo no
 
-- Pasos con explicación: eso es Timeline, con cuerpo y una parada por paso.
+- Pasos con explicación: eso es Timeline, con cuerpo, y la flecha se detiene en cada paso.
 - Un solo paso.
 
 ## Variantes

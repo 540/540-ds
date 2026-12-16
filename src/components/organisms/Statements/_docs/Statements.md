@@ -1,10 +1,10 @@
-Las frases del recorrido: **una pila de sentencias en statement, cada una una parada.** Es la pieza de las «tres tesis» de la charla y de las paradas 0° a 540° del manifiesto.
+Las frases del recorrido: **una pila de sentencias en statement, y la flecha se detiene en cada una.** Es la pieza de las «tres tesis» de la charla y de las paradas 0° a 540° del manifiesto.
 
 ## Anatomía
 
 Una Slide sin alto mínimo con una pila a sangre. Cada frase va en `statement`, centrada, a tres cuartos (900 px), con el ordinal («01 ») delante en un `span` oculto al lector. Entre frases, 1,5 veces el tamaño del statement; por encima de la primera, media pantalla.
 
-Cada frase lleva `data-stop`, así que **Deck la cuenta como parada**: la flecha salta de frase en frase, y el índice lateral tiene una raya por frase.
+Cada frase lleva `data-stop`, así que la flecha salta de frase en frase y el índice lateral tiene una raya por frase. Para la extensión de la charla y la norma del 30 %, el `Statements` entero es **una parada** (normas de charlas, 1).
 
 ## Cuándo usarlo
 
@@ -48,7 +48,7 @@ El contenedor de las frases se sale de la columna (`margin-inline: calc(50% - 50
 ## Accesibilidad
 
 - Cada frase es un párrafo; el ordinal no se lee.
-- Cada frase es una parada con su nombre en el índice.
+- Cada frase tiene su raya, con su nombre, en el índice.
 
 ## Uso
 

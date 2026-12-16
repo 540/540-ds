@@ -25,7 +25,7 @@ Esta guía dice qué hace buena una pieza de 540. Las normas de cada tipo de pie
 - No repitas la misma estructura en dos secciones seguidas. Una cabecera con rejilla de tarjetas es una opción, no la forma por defecto: en una pieza, como mucho una vez.
 - Alterna secciones densas con secciones de aire: una frase, una cita, una imagen grande.
 - En cada pieza, al menos una sección visual (cifras, diagrama, flujo, cronología o imagen), no solo texto.
-- Combina: antes de repetir una pieza, mira si hay otra en el catálogo que cuente lo mismo. En una charla, ninguna forma de parada pasa del 30 % (es norma, y el render avisa).
+- Combina: antes de repetir una pieza, mira si hay otra en el catálogo que cuente lo mismo. En una charla, con cinco o más paradas de contenido, ninguna forma pasa del 30 % (es norma, y el render avisa).
 
 ## Imágenes
 
@@ -41,8 +41,10 @@ Esta guía dice qué hace buena una pieza de 540. Las normas de cada tipo de pie
 
 Son orientaciones, no normas: si una parada pide más, que sea porque lo necesita.
 
-- **Paradas:** entre 12 y 30. Menos de 12 suele ser un artículo; más de 30 no se cuenta en una sesión.
-- **Bloques:** de tres a seis, cada uno con de dos a seis paradas.
+- **Paradas:** entre 12 y 30, contando la portada, los títulos de bloque y el cierre. Un `Timeline` o un `Statements` cuenta como una, tenga los pasos que tenga (la definición está en las normas, 1): no los evites por extensión. Más de 30 no se cuenta en una sesión.
+- **Minutos:** entre uno y minuto y medio por parada, de media. Unos 20 minutos son de 13 a 20 paradas; media hora, de 20 a 30. La portada y los títulos de bloque se pasan rápido; una cronología o una parada por pasos lleva más: si hay varias, quédate en la parte baja.
+- **Bloques:** de tres a seis, cada uno con de dos a seis paradas de contenido.
+- **Charla corta:** si piden menos de 12 paradas o menos de un cuarto de hora, uno o dos bloques, cada uno con dos paradas de contenido como mínimo. No la alargues para llegar a 12.
 - **Una idea por parada.** Si una parada necesita dos títulos, suelen ser dos paradas.
 - **Portada:** el título en dos o tres líneas cortas; la pregunta, una frase; el lead, dos.
 - **Títulos:** dos líneas como mucho en proyección (unos 60 caracteres).

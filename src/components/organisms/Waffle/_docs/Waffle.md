@@ -64,6 +64,7 @@ Con más partes los cuadros dejan de contarse y pasan a ser manchas de color: pa
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - Escribir la cifra como se dice en voz alta cuando ayuda: «37 de cada 100».
 - Un pie corto que diga qué se cuenta.
 
