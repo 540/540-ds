@@ -84,6 +84,27 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_01H8sBDkSXffVC14jYeJVRFx",
       "description": "Notify the plan and read how the spec and tests describe exits"
+    },
+    {
+      "at": "2026-12-16T08:18:45.211Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'EOF'",
+      "tool": "toolu_01Ftu8EeDs5sNoHJ9qsY5SXj",
+      "description": "Wrap the CLI in main() returning exit codes instead of process.exit"
+    },
+    {
+      "at": "2026-12-16T08:18:48.373Z",
+      "verb": "Ran",
+      "detail": "sed -i -E 's/return \\(([0-9])\\);/return \\1;/' scripts/render/cl…",
+      "tool": "toolu_01KhMFkwHDcqt8X2UVfX2yJ6",
+      "description": "Tidy the returns and run the render tests including the CLI block"
+    },
+    {
+      "at": "2026-12-16T08:19:07.376Z",
+      "verb": "Ran",
+      "detail": "git checkout package-lock.json && git status --short; tail -c 6…",
+      "tool": "toolu_014KeFngg387Y6iKu1QZHs4r",
+      "description": "Drop the hook's lockfile change, check the sync and fix-check usage"
     }
   ],
   "messages": [],
@@ -98,5 +119,5 @@
     "model": null
   },
   "startedAt": "2026-12-16T08:17:03.034Z",
-  "updatedAt": "2026-12-16T08:18:42.742Z"
+  "updatedAt": "2026-12-16T08:19:10.067Z"
 }
