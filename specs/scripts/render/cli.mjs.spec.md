@@ -21,7 +21,9 @@ Otherwise exactly one positional, the talk, is required; with none or more the u
 
 It reads the talk as UTF-8 and calls renderTalk with the pieces folder, the talk's folder as baseDir, --lang and the talk's file name as origin; writes the HTML to the output; prints every warning prefixed with 'warning: ' on stderr; and prints on stderr a summary line with the output path relative to the current directory, its size in KB, the version, the number of components, and the islands or 'no JS'. When rendering throws a TagError it prints only the error's message on stderr and exits 1 without writing the output.
 
-Every early exit goes through one helper that writes its text, ended by a newline, to stdout when the exit status is 0 and to stderr otherwise, and ends the process with that status only once the write has completed, so output sent through a pipe is never cut short. When the reader closes the stream early (an EPIPE error, as with | head) the process still exits with the intended status and prints nothing more; any other error on the stream exits 1.
+Every message and exit goes through one writer: it writes the text (to stdout for status 0, to stderr otherwise) and exits with the status only once the write has completed, so output through a pipe is never cut short. When the stream fails with EPIPE (the reader closed early, as with | head) it still exits with the intended status and prints nothing more; any other stream error exits 1.
+
+Only TagError is caught while rendering. Any other error escapes uncaught and Node ends the process with status 1 and the error's stack trace on stderr, writing no output: a talk that does not exist or cannot be read (ENOENT and the like), an output that cannot be written, or any other failure of renderTalk. The same holds before rendering: a missing or unreadable manifest.json for --version or --tags, or invalid JSON in it, and an unreadable CONTRATO.md for --contract, escape uncaught.
 
 ### Declarations
 
