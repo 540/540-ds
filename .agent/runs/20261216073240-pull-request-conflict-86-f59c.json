@@ -80,24 +80,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "causedBy": {
-    "run": "20261216072824-push-55ad",
-    "how": "merged"
-  },
-  "startedAt": "2026-12-16T07:32:42.575Z",
-  "updatedAt": "2026-12-16T07:33:58.301Z",
+  "notices": [
+    {
+      "at": "2026-12-16T07:34:29.250Z",
+      "text": "Merged main into #86; resolved piece-rendering spec conflict, pushing"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-16T07:33:41.595Z",
@@ -126,6 +114,30 @@
       "detail": "cd …/work/540-ds/540-ds; git add specs/piece-rendering.spec.md;…",
       "tool": "toolu_01LgoxDhMGZxyCgzDyEBU79r",
       "description": "Typecheck the project and run the renderer tests"
+    },
+    {
+      "at": "2026-12-16T07:34:29.250Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_013Tx6YvsunRP6aHtmZGyEH5",
+      "description": "Notify, commit the merge, and wait for the sync verdict"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "causedBy": {
+    "run": "20261216072824-push-55ad",
+    "how": "merged"
+  },
+  "startedAt": "2026-12-16T07:32:42.575Z",
+  "updatedAt": "2026-12-16T07:34:29.989Z"
 }
