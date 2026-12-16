@@ -317,6 +317,13 @@ describe('renderTalk', () => {
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
   });
 
+  it('lists an image path with a malformed % escape next to the other problems', async () => {
+    const message = await problems(`<rev-image src="100%.png" alt="a"></rev-image>\n<rev-slyde></rev-slyde>`);
+    expect(message).toContain('test has 2 problems');
+    expect(message).toMatch(/test 1:12: .*invalid image path: 100%\.png/);
+    expect(message).toContain('test 2:1: unknown tag <rev-slyde>');
+  });
+
   it('rejects a page whose styles would load a file from outside', async () => {
     const cache = path.join(root, 'node_modules/.cache');
     mkdirSync(cache, { recursive: true });

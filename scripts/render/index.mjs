@@ -48,7 +48,13 @@ export async function renderTalk(source, { pieces, baseDir = process.cwd(), lang
 }
 
 function readImage(baseDir, file, label) {
-  const full = path.resolve(baseDir, decodeURIComponent(file));
+  let decoded;
+  try {
+    decoded = decodeURIComponent(file);
+  } catch {
+    throw new TagError(`${label}: invalid image path: ${file} (a literal % is written %25)`);
+  }
+  const full = path.resolve(baseDir, decoded);
   let bytes;
   try {
     bytes = readFileSync(full);
