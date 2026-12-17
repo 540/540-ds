@@ -48,6 +48,55 @@
     {
       "at": "2026-12-17T07:16:36.412Z",
       "text": "Push #114 on render: checking specs, docs and issues"
+    },
+    {
+      "at": "2026-12-17T07:16:52.076Z",
+      "text": "Stacking SPEC-544 update for #114's new TagErrors on #116"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-17T07:16:30.135Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "failed": true,
+      "tool": "toolu_01782NDqy3jTKVsVWC38x1ZH",
+      "description": "Start background sync, check time, and view the pushed commit"
+    },
+    {
+      "at": "2026-12-17T07:16:33.269Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01V1BYRXyye2asidYughYwEH",
+      "description": "Notify start and view the commit's code and spec diff"
+    },
+    {
+      "at": "2026-12-17T07:16:36.412Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_017Jj2VVfsz9odPnySP9oHrY",
+      "description": "List undocumented capabilities and open issues"
+    },
+    {
+      "at": "2026-12-17T07:16:39.534Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh pr view 116 --json state,mergeable,…",
+      "tool": "toolu_01StDb4yfN51kGZLGKGCf6de",
+      "description": "Check my open PR #116 and read the Piece rendering spec"
+    },
+    {
+      "at": "2026-12-17T07:16:45.803Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git fetch -q origin predictable/agent/…",
+      "tool": "toolu_01134e56WM78W9znDG4jrqWo",
+      "description": "Fetch PR #116's branch and compare its spec change"
+    },
+    {
+      "at": "2026-12-17T07:16:48.944Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01W5V4tcMrTLLdKysQo2gXDF",
+      "description": "Take PR #116's change into the tree and extract the spec prose"
     }
   ],
   "messages": [],
@@ -66,29 +115,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:15:03.751Z",
-  "updatedAt": "2026-12-17T07:16:38.405Z",
-  "steps": [
-    {
-      "at": "2026-12-17T07:16:30.135Z",
-      "verb": "Ran",
-      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
-      "tool": "toolu_01782NDqy3jTKVsVWC38x1ZH",
-      "description": "Start background sync, check time, and view the pushed commit",
-      "failed": true
-    },
-    {
-      "at": "2026-12-17T07:16:33.269Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_01V1BYRXyye2asidYughYwEH",
-      "description": "Notify start and view the commit's code and spec diff"
-    },
-    {
-      "at": "2026-12-17T07:16:36.412Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_017Jj2VVfsz9odPnySP9oHrY",
-      "description": "List undocumented capabilities and open issues"
-    }
-  ]
+  "updatedAt": "2026-12-17T07:16:52.829Z"
 }
