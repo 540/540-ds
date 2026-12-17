@@ -56,6 +56,10 @@
     {
       "at": "2026-12-17T06:54:33.125Z",
       "text": "Link-test failed on render test; checking whether it passes locally"
+    },
+    {
+      "at": "2026-12-17T06:54:57.849Z",
+      "text": "Engine can't run render tests for link-test; checking which tests it has linked before"
     }
   ],
   "steps": [
@@ -191,5 +195,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T06:53:06.505Z",
-  "updatedAt": "2026-12-17T06:55:01.609Z"
+  "updatedAt": "2026-12-17T06:55:04.557Z"
 }
