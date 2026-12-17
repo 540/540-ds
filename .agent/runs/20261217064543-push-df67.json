@@ -45,28 +45,20 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T06:45:44.529Z",
-  "updatedAt": "2026-12-17T06:46:57.306Z",
+  "notices": [
+    {
+      "at": "2026-12-17T06:46:56.583Z",
+      "text": "Push on main: 3 render requirements owe a test; existing tests cover them — linking. Not fixing defects (Maintainer role)."
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-17T06:46:40.972Z",
       "verb": "Ran",
       "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "failed": true,
       "tool": "toolu_01VhhpVeWJMUPbSzEAcFSoHj",
-      "description": "Start background sync, check time and recent changes",
-      "failed": true
+      "description": "Start background sync, check time and recent changes"
     },
     {
       "at": "2026-12-17T06:46:44.217Z",
@@ -103,5 +95,18 @@
       "tool": "toolu_01Fa2puACAbf5WAp9oQASdn2",
       "description": "Notify the person and check deps and test describe names"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T06:45:44.529Z",
+  "updatedAt": "2026-12-17T06:46:59.746Z"
 }
