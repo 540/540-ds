@@ -48,21 +48,12 @@
     {
       "at": "2026-12-17T06:54:08.380Z",
       "text": "Push on main: checking specs against code (Metric, TalkTemplate, render CLI tests); not fixing defects"
+    },
+    {
+      "at": "2026-12-17T06:54:17.663Z",
+      "text": "Specs current after #113; linking tests for 3 untested render requirements"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T06:53:06.505Z",
-  "updatedAt": "2026-12-17T06:54:09.209Z",
   "steps": [
     {
       "at": "2026-12-17T06:53:59.094Z",
@@ -91,6 +82,33 @@
       "detail": "cd …/work/540-ds/540-ds; ls specs/src/components/molecules/Metr…",
       "tool": "toolu_014Pj4HAQxutiHt6b3G4HKwr",
       "description": "Check Metric/MCP specs for statements changed by #109"
+    },
+    {
+      "at": "2026-12-17T06:54:11.479Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_014cWC2HjNjqTtPCxwzUs26a",
+      "description": "List requirements owed a test and stale test links"
+    },
+    {
+      "at": "2026-12-17T06:54:14.571Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_015UQYF8YJuLgVBXZm4fqnh1",
+      "description": "Notify, find existing tests for the 3 untested requirements"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T06:53:06.505Z",
+  "updatedAt": "2026-12-17T06:54:18.391Z"
 }
