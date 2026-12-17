@@ -83,19 +83,6 @@
     }
   ],
   "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": "#116 approved, nothing to change",
-  "summary": "Checked #116 after the LGTM: approved, up to date with main, MCP checks passed, PR checks still running.",
-  "runUrl": "https://github.com/540/540-ds/actions/runs/50000501553",
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:24:53.785Z",
-  "updatedAt": "2026-12-17T07:26:33.488Z",
   "steps": [
     {
       "at": "2026-12-17T07:26:15.339Z",
@@ -118,5 +105,42 @@
       "tool": "toolu_015qxoqfd6b1cjEvMP7AYchu",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": "#116 approved, nothing to change",
+  "summary": "Checked #116 after the LGTM: approved, up to date with main, MCP checks passed, PR checks still running.",
+  "runUrl": "https://github.com/540/540-ds/actions/runs/50000501553",
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:24:53.785Z",
+  "updatedAt": "2026-12-17T07:26:33.488Z",
+  "spend": {
+    "costUsd": 0.1300742,
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 8,
+        "outputTokens": 968,
+        "cacheReadTokens": 97961,
+        "cacheWriteTokens": 18218,
+        "costUsd": 0.1300742
+      }
+    ],
+    "sessions": 1,
+    "stoppedAtBudget": false,
+    "engines": [
+      "claude"
+    ]
+  },
+  "compute": {
+    "minutes": 2,
+    "jobs": 1,
+    "selfHosted": false,
+    "estimatedUsd": 0.012
+  }
 }
