@@ -95,19 +95,6 @@
       "text": "PR #121 conflicts with main's Storybook 11 bump; merging main and regenerating the lockfile"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T12:14:00.347Z",
-  "updatedAt": "2026-12-17T12:15:11.334Z",
   "steps": [
     {
       "at": "2026-12-17T12:15:05.603Z",
@@ -129,6 +116,47 @@
       "detail": "git merge origin/main 2>&1",
       "tool": "toolu_01YQ5UpeSHH2iWZ2HvHeUN9d",
       "description": "Merge main, take its lockfile, list remaining semver 6.3.1 entries"
+    },
+    {
+      "at": "2026-12-17T12:15:12.995Z",
+      "verb": "Ran",
+      "detail": "grep -n 'semver-6\\.3\\.\\",
+      "tool": "toolu_01YGvJ1CwWdJE4JAEiANHqLF",
+      "description": "Find semver entries in main's lockfile"
+    },
+    {
+      "at": "2026-12-17T12:15:16.176Z",
+      "verb": "Ran",
+      "detail": "sed -n 7569,7575p package-lock.json; git diff origin/main -- pa…",
+      "tool": "toolu_014ZCKi7t8jeAQH6quzKa2ex",
+      "description": "Check remaining semver version, confirm lockfile equals main's"
+    },
+    {
+      "at": "2026-12-17T12:15:19.373Z",
+      "verb": "Ran",
+      "detail": "git add package-lock.json && npm ci --no-audit --no-fund 2>&1",
+      "tool": "toolu_01PVB2wqQsyzLTYfKUNke68h",
+      "description": "Install from merged lockfile, typecheck, confirm no semver 6.3.1"
+    },
+    {
+      "at": "2026-12-17T12:15:35.232Z",
+      "verb": "Ran",
+      "detail": "npm run test:ssr 2>&1",
+      "tool": "toolu_01Fbgvs9wyFAdbN7ips2Fo8Y",
+      "description": "Run SSR tests and look at sync result"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T12:14:00.347Z",
+  "updatedAt": "2026-12-17T12:15:35.975Z"
 }
