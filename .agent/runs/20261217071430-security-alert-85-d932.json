@@ -48,6 +48,10 @@
     {
       "at": "2026-12-17T07:15:45.047Z",
       "text": "Reviewing alert #85: throw in scripts/render/parse.mjs"
+    },
+    {
+      "at": "2026-12-17T07:18:42.078Z",
+      "text": "#85 is not a defect: an intentional TagError the callers catch; leaving the code as is"
     }
   ],
   "steps": [
@@ -234,6 +238,20 @@
       "detail": "cd …/work/540-ds/540-ds; sed -n 1105,1165p tmp/sync.json",
       "tool": "toolu_016YosyBXVxVU1ZTRwmq22uj",
       "description": "Show the parse findings in the finished sync output"
+    },
+    {
+      "at": "2026-12-17T07:18:42.078Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01FkKgswFa6ujHxffqDUsM3L",
+      "description": "Notify and comment on alert #85 with why it is not a defect"
+    },
+    {
+      "at": "2026-12-17T07:18:45.204Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short",
+      "tool": "toolu_01E4WwrK4AaDe7oNMWVxTZ27",
+      "description": "Confirm the working tree is clean and write the reply"
     }
   ],
   "messages": [],
@@ -248,5 +266,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:31.172Z",
-  "updatedAt": "2026-12-17T07:18:40.903Z"
+  "updatedAt": "2026-12-17T07:18:48.194Z"
 }
