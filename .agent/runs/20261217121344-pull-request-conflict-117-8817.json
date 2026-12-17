@@ -95,19 +95,6 @@
       "text": "#117 conflicts with main; merging origin/main into it"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T12:13:46.611Z",
-  "updatedAt": "2026-12-17T12:14:55.213Z",
   "steps": [
     {
       "at": "2026-12-17T12:14:47.846Z",
@@ -129,6 +116,54 @@
       "detail": "cd …/work/540-ds/540-ds; git config --get remote.origin.promiso…",
       "tool": "toolu_011TA1NtC4mWB5hmSYCF6yG8",
       "description": "Inspect clone type and refetch full objects for main"
+    },
+    {
+      "at": "2026-12-17T12:14:57.729Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git fetch origin main -q; git merge or…",
+      "tool": "toolu_01GNtF49gqkzykRNtY7evEfq",
+      "description": "Retry merging main and list conflicted files"
+    },
+    {
+      "at": "2026-12-17T12:15:00.889Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=$(git merge-base HEAD origin/main); …",
+      "tool": "toolu_01McpTknXZWRJhG7Yp2NB9ym",
+      "description": "Show what this branch changed in the lockfile since the merge base"
+    },
+    {
+      "at": "2026-12-17T12:15:07.227Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show origin/main:package.json",
+      "tool": "toolu_01CgEaMwFadyVwcbzpvL32J4",
+      "description": "Compare package.json dev ranges on both sides with main's lockfile"
+    },
+    {
+      "at": "2026-12-17T12:15:10.354Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git checkout --theirs package-lock.jso…",
+      "tool": "toolu_019tMKh2uPgMp6Q8btUhGhEY",
+      "description": "Resolve lockfile to main's version, install, typecheck and run SSR test"
+    },
+    {
+      "at": "2026-12-17T12:15:29.130Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; npx vitest run --project=unit 2>&1",
+      "tool": "toolu_01Gt3WPXc71KiLPuRtjZWwwj",
+      "description": "Run unit and MCP tests on the merged tree"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T12:13:46.611Z",
+  "updatedAt": "2026-12-17T12:15:32.220Z"
 }
