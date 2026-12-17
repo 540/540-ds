@@ -90,9 +90,9 @@
       "at": "2026-12-17T07:16:09.541Z",
       "verb": "Ran",
       "detail": "cd /tmp; python3 -c \"",
+      "failed": true,
       "tool": "toolu_01AfDx6CVhqDQN7kTnuiqBum",
-      "description": "Extract the decode finding from the sync output",
-      "failed": true
+      "description": "Extract the decode finding from the sync output"
     },
     {
       "at": "2026-12-17T07:16:12.649Z",
@@ -114,6 +114,41 @@
       "detail": "D=$(mktemp -d); echo $D; cd $D; cat > package.json <<'EOF'",
       "tool": "toolu_012DLFEzP4Nh2VD9XXW8QmBg",
       "description": "Create a minimal anonymised reproduction project and run its test"
+    },
+    {
+      "at": "2026-12-17T07:16:28.194Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_014WjD29HDSPKNsbua8Nh3et",
+      "description": "Report the finding to Predictable as a false positive with the reproduction"
+    },
+    {
+      "at": "2026-12-17T07:16:31.299Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --help 2…",
+      "tool": "toolu_01CL7GLmcwW5xsSkc8WSoaS3",
+      "description": "Look up the report command's language option"
+    },
+    {
+      "at": "2026-12-17T07:16:34.410Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.sKqitcTATM && mv refs.mjs refs.js && mv refs.test.mj…",
+      "tool": "toolu_017pLtkEPgm2wC8docTqPGWn",
+      "description": "Rename the reproduction to .js and report the false positive again"
+    },
+    {
+      "at": "2026-12-17T07:16:40.621Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_011zCVvRwRfaoVGNzVEANqwQ",
+      "description": "Report the false positive from the repository directory"
+    },
+    {
+      "at": "2026-12-17T07:16:43.741Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01MaTcf5HCEVXkMSt8TQ7gDQ",
+      "description": "Report the false positive naming JavaScript as the language"
     }
   ],
   "messages": [],
@@ -128,5 +163,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:36.294Z",
-  "updatedAt": "2026-12-17T07:16:22.520Z"
+  "updatedAt": "2026-12-17T07:16:44.307Z"
 }
