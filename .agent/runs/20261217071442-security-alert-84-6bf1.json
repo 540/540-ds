@@ -44,20 +44,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:43.406Z",
-  "updatedAt": "2026-12-17T07:16:11.910Z",
+  "notices": [
+    {
+      "at": "2026-12-17T07:16:12.856Z",
+      "text": "Alert #84: fromCodePoint range is guarded by regex + >0x10ffff check; reporting false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-17T07:15:54.080Z",
@@ -79,6 +71,26 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_0179D1VTULvvjaPRRqtcCMUk",
       "description": "Notify, then build an anonymised reproduction of the guarded fromCodePoint call and run its test"
+    },
+    {
+      "at": "2026-12-17T07:16:15.990Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P report --…",
+      "tool": "toolu_01V6S5gB4UC92jDsqidR5iK8",
+      "description": "Report the false positive to Predictable with the reproduction"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:43.406Z",
+  "updatedAt": "2026-12-17T07:16:16.588Z"
 }
