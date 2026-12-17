@@ -152,5 +152,13 @@
    "src/components/organisms/Deck/wheel.ts|wheel.ownsWheel|il1.null-dereference",
    "id": "ANL-0060"},
   {"key": "scripts/render/parse.mjs|parse.parse|il15.null-dereference",
-   "id": "ANL-0061"}],
- "next": 62}
+   "id": "ANL-0061"},
+  {"key": "scripts/render/parse.mjs|decode.lambda_8_55|il1.domain-guard",
+   "id": "ANL-0062"},
+  {"key": "scripts/render/parse.mjs|decode.lambda_8_55|il2.code-space",
+   "id": "ANL-0063"},
+  {"key": "scripts/render/parse.mjs|parse.parse|il12.domain-guard",
+   "id": "ANL-0064"},
+  {"key": "scripts/render/parse.mjs|parse.parse|il16.null-dereference",
+   "id": "ANL-0065"}],
+ "next": 66}
