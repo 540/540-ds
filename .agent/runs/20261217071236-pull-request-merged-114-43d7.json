@@ -1,0 +1,30 @@
+{
+  "id": "20261217071236-pull-request-merged-114-43d7",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 114,
+    "title": "fix(render): tres errores de escritura salen con su línea y columna, no con una traza",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/114",
+    "ref": "main",
+    "sha": "11edd146eefdb5cdd4b439627715f504c7cab6b0",
+    "body": "Closes #77\nCloses #88\nCloses #103\n\n## Qué pasa\n\nTres errores de quien escribe una charla con etiquetas salían del render como una traza de Node, sin decir dónde estaban.\n\n## Qué cambia\n\n| Entrada | Antes | Ahora (`TagError`) |\n|---|---|---|\n| `&#1114112;` (#77) | `RangeError` | `doc 1:4: invalid character reference &#1114112;` |\n| `<!x>`, `<![CDATA[` (#103) | `TypeError` | `doc 1:1: malformed tag; only a comment (<!-- … -->) starts with <!` |\n| `src=\"100%.png\"` (#88) | `URIError` | `… invalid image path: 100%.png (a literal % is written %25)`, con línea y columna |\n\nEl de la imagen se suma a la lista de problemas del documento, así que ya no oculta los demás. Los otros dos detienen la lectura en el primero, como el resto de errores del parser.\n\nLas specs de `parse.mjs` e `index.mjs` recogen el comportamiento nuevo. No he tocado los bloques que genera Predictable Code.\n\n## Pruebas\n\n- Tests nuevos en `src/components/tagParser.test.tsx` y `src/render.test.ts`.\n- En verde en local: `tsc`, `lint` (con tres avisos en archivos que esta PR no toca), `test:render` y el test del parser.\n- Sin ejecutar en local: storybook, ssr, islands y mcp. No se toca ningún componente.\n\nFuera de alcance: los errores de lectura del CLI (#99).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-17T07:12:36.789Z",
+  "updatedAt": "2026-12-17T07:12:36.789Z"
+}
