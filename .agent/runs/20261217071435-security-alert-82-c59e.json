@@ -50,19 +50,6 @@
       "text": "Alert #82 (decode code point range): checking; looks like a false positive"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:36.294Z",
-  "updatedAt": "2026-12-17T07:16:04.105Z",
   "steps": [
     {
       "at": "2026-12-17T07:15:50.799Z",
@@ -91,6 +78,55 @@
       "detail": "cd …/work/540-ds/540-ds; grep -rl \"decode\" .predictable-code/sp…",
       "tool": "toolu_01DJTQ3TiiSyxQmoPeW3bymj",
       "description": "Find the stored defect record for decode to get its descriptor"
+    },
+    {
+      "at": "2026-12-17T07:16:06.435Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls -a .predictable-code 2>&1",
+      "tool": "toolu_01VPUpLvFNiBXFLkNNXZfK1r",
+      "description": "Check state directory and sync progress"
+    },
+    {
+      "at": "2026-12-17T07:16:09.541Z",
+      "verb": "Ran",
+      "detail": "cd /tmp; python3 -c \"",
+      "tool": "toolu_01AfDx6CVhqDQN7kTnuiqBum",
+      "description": "Extract the decode finding from the sync output",
+      "failed": true
+    },
+    {
+      "at": "2026-12-17T07:16:12.649Z",
+      "verb": "Ran",
+      "detail": "grep -n -B3 -A8 \"parse.decode\" tmp/sync.json",
+      "tool": "toolu_01J25LpRRkg747yjA3LgfZyu",
+      "description": "Find the decode finding in the sync output"
+    },
+    {
+      "at": "2026-12-17T07:16:15.761Z",
+      "verb": "Ran",
+      "detail": "sed -n 1100,1116p tmp/sync.json",
+      "tool": "toolu_01CAr6uKM9eF5zqPkxU733C9",
+      "description": "Show the full decode finding record"
+    },
+    {
+      "at": "2026-12-17T07:16:21.978Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); echo $D; cd $D; cat > package.json <<'EOF'",
+      "tool": "toolu_012DLFEzP4Nh2VD9XXW8QmBg",
+      "description": "Create a minimal anonymised reproduction project and run its test"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:36.294Z",
+  "updatedAt": "2026-12-17T07:16:22.520Z"
 }
