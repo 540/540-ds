@@ -44,20 +44,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:16:40.713Z",
+  "notices": [
+    {
+      "at": "2026-12-17T07:16:44.537Z",
+      "text": "Alert #83: decode's throw is the documented TagError guard for &#x110000;-style refs; checking it as a false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-17T07:16:19.389Z",
@@ -93,6 +85,34 @@
       "detail": "cd …/work/540-ds/540-ds; grep -rln \"invalid character reference\\",
       "tool": "toolu_01HKqJkYA3EUQSJQpgmvDoxg",
       "description": "Look for a test of the invalid character reference case and check sync progress"
+    },
+    {
+      "at": "2026-12-17T07:16:44.537Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01FiEnotVuf7DdY9eoCe3Jca",
+      "description": "Tell the watcher what I'm checking, and pull the decode finding from the sync result",
+      "failed": true
+    },
+    {
+      "at": "2026-12-17T07:16:44.537Z",
+      "verb": "Ran",
+      "detail": "grep -n \"decode\" tmp/sync.json",
+      "tool": "toolu_01KzMEoeiisbfW8bN9Wtaacd",
+      "description": "Find the decode finding and its descriptor in the sync output"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:58.918Z",
+  "updatedAt": "2026-12-17T07:16:46.704Z"
 }
