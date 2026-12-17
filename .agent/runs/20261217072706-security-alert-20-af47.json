@@ -77,19 +77,6 @@
       "text": "Dependabot #20: bumping nested semver 6.3.1→6.3.2 in the lockfile"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:27:07.349Z",
-  "updatedAt": "2026-12-17T07:28:31.351Z",
   "steps": [
     {
       "at": "2026-12-17T07:28:17.924Z",
@@ -111,6 +98,40 @@
       "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
       "tool": "toolu_01WRohCVrsDS1V2UyPRY5Ywo",
       "description": "Notify, then update semver within its ranges and show the lockfile change"
+    },
+    {
+      "at": "2026-12-17T07:28:33.755Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff package-lock.json",
+      "tool": "toolu_014tFAJDiBhNoAZZEgS8U9dG",
+      "description": "Inspect the exact lockfile lines that changed"
+    },
+    {
+      "at": "2026-12-17T07:28:36.869Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; npx tsc -p tsconfig.app.json --noEmit …",
+      "tool": "toolu_01Y6MxA5ycjqEDHfYbWNKj9S",
+      "description": "Typecheck, server-render stories and run the Storybook tests with the bumped lockfile"
+    },
+    {
+      "at": "2026-12-17T07:29:09.551Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; npx playwright install chromium >/dev/…",
+      "tool": "toolu_017kYp7pv1cJM1sgbce96ATu",
+      "description": "Install the Playwright browser and rerun the Storybook tests"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:27:07.349Z",
+  "updatedAt": "2026-12-17T07:29:10.418Z"
 }
