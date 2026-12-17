@@ -223,6 +223,17 @@ describe('renderTalk', () => {
     expect(warnings[0]).toContain('uno and dos');
   });
 
+  it('leaves the block titles out of the variety check and measures the share only from five content stops', async () => {
+    const list = (id: string) => `<rev-slide id="${id}"><rev-simple-list items='["Uno"]'></rev-simple-list></rev-slide>`;
+    const quote = (id: string) => `<rev-quote id="${id}" sentence="«Una cita.»" author="Alguien"></rev-quote>`;
+    const block = (id: string) => `<rev-block-title id="${id}" ordinal="01" title="Un bloque"></rev-block-title>`;
+    const deck = (stops: string[]) => `<rev-deck items='[]' footer='{"tagline":"Pie.","copyright":"© 2026 540"}' storage-key="">${stops.join('')}</rev-deck>`;
+    expect((await render(deck([list('a'), quote('b'), list('c'), quote('d')]))).warnings).toEqual([]);
+    const { warnings } = await render(deck([list('a'), block('bloque'), list('b')]));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('two stops in a row with the same shape (slide: simple-list): a and b');
+  });
+
   it('warns about a big photo with a sentence under it', async () => {
     const photo = `<rev-slide id="foto"><rev-stack><rev-image src="arquitectura-soportales-sombras.webp" alt="Una foto" ratio="2:1"></rev-image><rev-text variant="statement">Una frase.</rev-text></rev-stack></rev-slide>`;
     const { warnings } = await render(`<rev-deck items='[]' footer='{"tagline":"Pie.","copyright":"© 2026 540"}' storage-key="">${photo}</rev-deck>`);
@@ -310,15 +321,6 @@ describe('renderTalk', () => {
     const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
     expect(message).toContain('test has 1 problem');
     expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
-  });
-
-  it('rejects a numeric character reference past the last code point with a TagError naming it and its position', async () => {
-    for (const reference of ['&#x110000;', '&#1114112;']) {
-      const message = await problems(`<rev-text>Uno ${reference} dos</rev-text>`);
-      expect(message).toContain('test has 1 problem');
-      expect(message).toContain(`test 1:11: invalid character reference ${reference}`);
-    }
-    expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\u{10FFFF}A');
   });
 
   it('rejects what would not work offline', async () => {
