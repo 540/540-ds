@@ -89,6 +89,9 @@ Calling `renderTalk` can be rejected with the error "the page would need files f
 ##### REQ-0004
 `renderTalk` is rejected with a `TagError` reading "the page would need files from outside: …", naming each address, when the page's styles hold a `url(…)` that is not a `data:` URI or a `#` fragment, or its body has an `img`, `source` or `image` whose `src`, `srcset` or `href` is not one.
 
+##### REQ-0005
+An image path with a malformed percent escape (`foto%zz.webp`, `100%.png`) is reported as a problem of its tag, "invalid image path: …", with its line and column, together with the other problems of the document; it never escapes as a `URIError`.
+
 ### Analysis
 
 #### index.renderTalk <!-- predictable:group -->
