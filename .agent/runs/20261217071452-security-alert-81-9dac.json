@@ -113,6 +113,34 @@
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
       "tool": "toolu_016xt5wz8bdARQK4Pv8MP8NH",
       "description": "Extract the decode finding and its descriptor"
+    },
+    {
+      "at": "2026-12-17T07:17:25.574Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rho '\"descriptor\"[^,]*decode[^,]…",
+      "tool": "toolu_01KVxjFbRY8wH6P2iArS8dvq",
+      "description": "Look for the finding's descriptor string"
+    },
+    {
+      "at": "2026-12-17T07:17:28.658Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'E'",
+      "tool": "toolu_01UxczcxEBB9u9wmCBgmUZFz",
+      "description": "Show the context of the decode throw finding"
+    },
+    {
+      "at": "2026-12-17T07:17:36.072Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); cd $D; cat > package.json <<'E'",
+      "tool": "toolu_01HTPmiV9DY3gYEHbKidTHVk",
+      "description": "Write and test an anonymised reproduction project"
+    },
+    {
+      "at": "2026-12-17T07:17:43.549Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; …/predictable-runtime-install…",
+      "tool": "toolu_0135A67WczrpwVcmJMt5t8ak",
+      "description": "Report the finding to Predictable as a false positive"
     }
   ],
   "messages": [],
@@ -127,5 +155,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:53.844Z",
-  "updatedAt": "2026-12-17T07:17:23.257Z"
+  "updatedAt": "2026-12-17T07:17:44.087Z"
 }
