@@ -1,0 +1,30 @@
+{
+  "id": "20261217113312-pull-request-opened-122-60e3",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 122,
+    "title": "chore(deps): Storybook 11 y Vite 8.4 para poder instalar Redy Studio 0.2.x",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/122",
+    "ref": "chore/storybook-vite-redy",
+    "sha": "e5a466905ac8d52bacee74f8852407031f3cc774",
+    "body": "## Por qué\n\nRedy Studio 0.2.1 y 0.2.2 piden `@storybook/react-vite ^10.6.9 || ^11.0.0` y `vite ^8.4.0`. El lockfile tenía Storybook 10.6.3 y Vite 8.3.5, así que `npm install --no-save @540/redy-studio` (el paso del README) fallaba con `ERESOLVE`, no instalaba nada y luego salía `redy-studio: command not found`.\n\n## Por qué Storybook 11 y no 10.6.10\n\nLo primero que probé fue subir a 10.6.10, y npm no lo resuelve junto con Vitest 5. Storybook 10.6.x declara `vite-plus ^0.1.15 || ^0.2.0` como peer opcional, y `vite-plus` 0.2.x fija `@vitest/browser-playwright` 4.1.10. Hay dos salidas:\n- Con `vitest: \"latest\"`, npm baja Vitest de 5.0.5 a 4.1.10.\n- Con `vitest: ^5`, falla con `ERESOLVE`.\n\nStorybook 11 ya no declara ese peer, y Redy lo acepta (`^11.0.0`).\n\n## Cambios\n\n- `storybook` y `@storybook/*` de `^10.6.3` a `^11.0.7`\n- `vite` de `^8.3.4` a `^8.4.4`\n- `.storybook/storybook.lock`: fichero nuevo que crea Storybook 11 y pide que se versione\n- Vitest se queda en 5.0.5 y React en 19.3.1\n\n## Comprobado en local\n\n- `npx tsc -p tsconfig.app.json --noEmit`: OK\n- `npx vitest run --project=storybook`: 236 tests en verde\n- `npm run test:ssr`: 773 tests en verde\n- `npm run build-mcp-metadata -- --strict` y `npm run test:mcp`: OK, sin cambios en `mcp/metadata.json`\n- `npm run build-storybook`: OK\n- `npm ci` con el lockfile nuevo: OK\n- `npm install --no-save --dry-run @540/redy-studio@0.2.2`: ya no da `ERESOLVE`\n\n## Pendiente de revisar\n\nEs un salto mayor de Storybook: conviene abrir `npm run storybook` y echar un ojo a la UI y a los docs. No he probado Redy de verdad porque pide Node 26 y aquí tengo el 24.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-17T11:33:12.616Z",
+  "updatedAt": "2026-12-17T11:33:12.616Z"
+}
