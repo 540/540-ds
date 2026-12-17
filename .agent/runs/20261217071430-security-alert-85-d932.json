@@ -50,27 +50,14 @@
       "text": "Reviewing alert #85: throw in scripts/render/parse.mjs"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:31.172Z",
-  "updatedAt": "2026-12-17T07:15:45.795Z",
   "steps": [
     {
       "at": "2026-12-17T07:15:38.794Z",
       "verb": "Ran",
       "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "failed": true,
       "tool": "toolu_01CQG91eqnmSuLtp7Zv469Rp",
-      "description": "Run the Predictable sync in the background",
-      "failed": true
+      "description": "Run the Predictable sync in the background"
     },
     {
       "at": "2026-12-17T07:15:38.794Z",
@@ -85,6 +72,47 @@
       "detail": "cd …/work/540-ds/540-ds; (nohup …/predictable-plugin/bin/predic…",
       "tool": "toolu_01Qk6KhCLS6zyyR8g7axBxJH",
       "description": "Start sync in background, notify, and read the flagged parser"
+    },
+    {
+      "at": "2026-12-17T07:15:48.185Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rn \"TagError\\",
+      "tool": "toolu_01Qp2ArbmLdbZ4y9b9UfhPzG",
+      "description": "Find callers of parse and how TagError is handled, and related specs"
+    },
+    {
+      "at": "2026-12-17T07:15:51.336Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"<!\\",
+      "tool": "toolu_01Y4PmUYZswfr26e5MdQAti8",
+      "description": "Check whether specs and tests cover the malformed &lt;! tag error"
+    },
+    {
+      "at": "2026-12-17T07:15:57.734Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat specs/scripts/render/parse.mjs.spe…",
+      "tool": "toolu_019qgd4a6HJ1eF3Fqs7kiHnA",
+      "description": "Read the parse per-file spec and the test covering the malformed tag throw"
+    },
+    {
+      "at": "2026-12-17T07:16:03.978Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls scripts/render; grep -n \"TagError\\",
+      "tool": "toolu_018KfScSZFbPHhF3MLgBY6yu",
+      "description": "Confirm the CLI catches TagError and how spelling calls parse"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:31.172Z",
+  "updatedAt": "2026-12-17T07:16:06.909Z"
 }
