@@ -48,6 +48,10 @@
     {
       "at": "2026-12-17T07:16:44.537Z",
       "text": "Alert #83: decode's throw is the documented TagError guard for &#x110000;-style refs; checking it as a false positive"
+    },
+    {
+      "at": "2026-12-17T07:17:46.944Z",
+      "text": "Current analysis rates decode's throw safe (report refused: no such finding). Adding the missing test + spec sentence for &#x110000; on top of #116"
     }
   ],
   "steps": [
@@ -163,6 +167,27 @@
       "detail": "D=$(cat tmp/repro_dir); …/predictable-runtime-installed/bin/pre…",
       "tool": "toolu_01FXFyoPY6B9dThXR9rh3oED",
       "description": "Report the guarded-throw finding as a false positive using its descriptor"
+    },
+    {
+      "at": "2026-12-17T07:17:36.132Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); …/predictable-runtime-installed/bin/pre…",
+      "tool": "toolu_01SyfNTCV5renHM2oZzZ7rUk",
+      "description": "Retry the false-positive report with the Code-prefixed descriptor"
+    },
+    {
+      "at": "2026-12-17T07:17:40.512Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; gh api repos/540/540-ds/code-scanning/…",
+      "tool": "toolu_01NwckyH4age1C69hufNfvnh",
+      "description": "Compare the alert's commit with the current main and parse.mjs history"
+    },
+    {
+      "at": "2026-12-17T07:17:46.944Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; P=…/predictable-runtime-insta…",
+      "tool": "toolu_01PqPPCuBXeSKJobSFJsH5RN",
+      "description": "Notify progress and take #116's change into the working tree to stack on it"
     }
   ],
   "messages": [],
@@ -177,5 +202,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:17:32.807Z"
+  "updatedAt": "2026-12-17T07:17:49.986Z"
 }
