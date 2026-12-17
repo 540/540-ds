@@ -188,6 +188,27 @@
       "detail": "cd …/work/540-ds/540-ds; date -u; P=…/predictable-runtime-insta…",
       "tool": "toolu_01PqPPCuBXeSKJobSFJsH5RN",
       "description": "Notify progress and take #116's change into the working tree to stack on it"
+    },
+    {
+      "at": "2026-12-17T07:17:53.222Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short",
+      "tool": "toolu_01NyWTrWDn25vtjimPWcnGrj",
+      "description": "Inspect what build-on staged, and whether #116 is behind main"
+    },
+    {
+      "at": "2026-12-17T07:17:56.354Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short",
+      "tool": "toolu_01LY7vJjGouSQYpSU8ZHRBJr",
+      "description": "See which other working-tree entries exist besides build-on's staged files"
+    },
+    {
+      "at": "2026-12-17T07:18:08.967Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff --cached --name-only > tmp/bo…",
+      "tool": "toolu_01Qb8wD7KHi8rLE1NuygXGmr",
+      "description": "Undo build-on (it reverted main's newer changes) and list the parse spec's requirements"
     }
   ],
   "messages": [],
@@ -202,5 +223,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:17:49.986Z"
+  "updatedAt": "2026-12-17T07:18:15.460Z"
 }
