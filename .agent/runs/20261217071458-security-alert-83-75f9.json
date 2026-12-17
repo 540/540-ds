@@ -128,6 +128,41 @@
       "detail": "D=$(mktemp -d); echo $D > tmp/repro_dir; mkdir -p $D/lib; cd $D",
       "tool": "toolu_013q8Mfz2MDpTEcETXCp9122",
       "description": "Write an anonymised minimal reproduction of the guarded throw and run its test"
+    },
+    {
+      "at": "2026-12-17T07:17:12.766Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); date -u; …/predictable-runtime-installe…",
+      "tool": "toolu_0124NLSUuBG2ZLvs3De9WMtR",
+      "description": "Report the guarded-throw finding to Predictable as a false positive with the reproduction"
+    },
+    {
+      "at": "2026-12-17T07:17:21.714Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rho \"[A-Za-z.]*lambda_8_55",
+      "tool": "toolu_01PYroNtKzqB4AbmZfHA1kEm",
+      "description": "Look up the exact descriptor tag format for the decode finding"
+    },
+    {
+      "at": "2026-12-17T07:17:21.714Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rho \"scripts.render.parse.decode…",
+      "tool": "toolu_0119akqBQekz2xD8qKQd5Zc5",
+      "description": "Find the full descriptor string with its tag"
+    },
+    {
+      "at": "2026-12-17T07:17:25.632Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '.\\{300\\}no_throw_refuted.\\{30…",
+      "tool": "toolu_016xWw9tUupkvwt34VMEU5Sm",
+      "description": "Read the stored no-throw record to get its defect class"
+    },
+    {
+      "at": "2026-12-17T07:17:28.783Z",
+      "verb": "Ran",
+      "detail": "D=$(cat tmp/repro_dir); …/predictable-runtime-installed/bin/pre…",
+      "tool": "toolu_01FXFyoPY6B9dThXR9rh3oED",
+      "description": "Report the guarded-throw finding as a false positive using its descriptor"
     }
   ],
   "messages": [],
@@ -142,5 +177,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:17:07.984Z"
+  "updatedAt": "2026-12-17T07:17:32.807Z"
 }
