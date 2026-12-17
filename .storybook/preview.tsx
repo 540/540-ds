@@ -51,12 +51,6 @@ const preview: Preview = {
         white: { name: 'Blanco', value: '#ffffff' },
       },
     },
-    options: {
-      // Sidebar order: top-level sections first, then alphabetical inside each
-      storySort: {
-        order: ['Introducción', ['Bienvenida', 'Normas para charlas'], 'Fundamentos', ['Color', 'Tipografía', 'Espaciado', 'Tamaños', 'Radios', 'Anchos de pantalla', 'Biblioteca de imágenes'], 'Átomos', 'Moléculas', 'Organismos', 'Plantillas'],
-      },
-    },
   },
   ...renderAnnotations,
 };
