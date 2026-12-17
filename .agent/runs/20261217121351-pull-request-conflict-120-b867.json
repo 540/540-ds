@@ -95,19 +95,6 @@
       "text": "#120 conflicts with main (#122); merging main into it"
     }
   ],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T12:13:53.563Z",
-  "updatedAt": "2026-12-17T12:15:08.745Z",
   "steps": [
     {
       "at": "2026-12-17T12:14:59.933Z",
@@ -129,6 +116,33 @@
       "detail": "cd …/work/540-ds/540-ds; grep -n '^<<<<<<<\\",
       "tool": "toolu_01FXATLNiUdXifmmQWYbYn3J",
       "description": "Locate conflict hunks and main's semver entries"
+    },
+    {
+      "at": "2026-12-17T12:15:12.977Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git checkout --theirs package-lock.jso…",
+      "tool": "toolu_01UnfpMQvXugDVYYFtxV7cWm",
+      "description": "Take main's lockfile, re-apply the semver 7.8.6 bump, install and check the tree"
+    },
+    {
+      "at": "2026-12-17T12:15:28.878Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; npx tsc -p tsconfig.app.json --noEmit …",
+      "tool": "toolu_01RBoUQpzYUFwnHNYEUnvsdL",
+      "description": "Typecheck and run the SSR and MCP tests after the merge"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T12:13:53.563Z",
+  "updatedAt": "2026-12-17T12:15:29.607Z"
 }
