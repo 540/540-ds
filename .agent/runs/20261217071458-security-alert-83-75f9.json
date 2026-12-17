@@ -251,6 +251,13 @@
       "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
       "tool": "toolu_01RdJv9CtZrV3srEaBYn4y8n",
       "description": "Retry the link now that the pieces folder is built"
+    },
+    {
+      "at": "2026-12-17T07:18:48.518Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_017JRV8vbrY8xbRbDNECiqm8",
+      "description": "Retry the link with vitest's describe-prefixed test name"
     }
   ],
   "messages": [],
@@ -265,5 +272,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:18:43.210Z"
+  "updatedAt": "2026-12-17T07:18:52.252Z"
 }
