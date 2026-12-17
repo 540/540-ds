@@ -7,6 +7,10 @@ describe('tag document parser', () => {
     expect(decode('a &amp; b &lt;&gt; &laquo;x&raquo; &#65;&#x42;&#X43;', 'here')).toBe('a & b <> «x» ABC');
     expect(() => decode('&bogus;', 'doc 1:1')).toThrow(TagError);
     expect(() => decode('&bogus;', 'doc 1:1')).toThrow('doc 1:1: unknown entity &bogus;');
+    expect(decode('&#1114111;&#x10FFFF;', 'here')).toBe('\u{10ffff}\u{10ffff}');
+    for (const ref of ['&#1114112;', '&#xFFFFFFFF;']) {
+      expect(() => decode(ref, 'doc 1:1'), ref).toThrow(new TagError(`doc 1:1: invalid character reference ${ref}`));
+    }
   });
 
   it('parses elements, attributes and text into a tree with positions', () => {
@@ -48,6 +52,9 @@ describe('tag document parser', () => {
       ['<p><q></q>', 'doc 1:1: <p> is never closed'],
       ['<p>a &nope; b</p>', 'doc 1:4: unknown entity &nope;'],
       ['<p t="&nope;"></p>', 'doc 1:4: unknown entity &nope;'],
+      ['<p>a &#1114112; b</p>', 'doc 1:4: invalid character reference &#1114112;'],
+      ['<p>\n  <!x></p>', 'doc 2:3: malformed tag; only a comment (<!-- … -->) starts with <!'],
+      ['<![CDATA[x]]>', 'doc 1:1: malformed tag; only a comment (<!-- … -->) starts with <!'],
     ];
     for (const [source, message] of cases) {
       expect(() => parse(source, 'doc'), source).toThrow(TagError);
