@@ -100,6 +100,27 @@
       "detail": "cd …/work/540-ds/540-ds; ls scripts/render; grep -n \"TagError\\",
       "tool": "toolu_018KfScSZFbPHhF3MLgBY6yu",
       "description": "Confirm the CLI catches TagError and how spelling calls parse"
+    },
+    {
+      "at": "2026-12-17T07:16:07.145Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 85,105p scripts/render/cli.mjs;…",
+      "tool": "toolu_01KuofDMiRLGgqWzQwy4814a",
+      "description": "Read how the CLI handles a TagError and who imports the spelling check"
+    },
+    {
+      "at": "2026-12-17T07:16:16.520Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); cd $D; cat > package.json <<'EOF'",
+      "tool": "toolu_018SZYwEf8ymm7rVcL7eRnye",
+      "description": "Build an anonymised minimal reproduction of the intentional input-refusal throw and run its test"
+    },
+    {
+      "at": "2026-12-17T07:16:22.729Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01KT5RTX37ykCHfGLyzFXhum",
+      "description": "Report the finding to Predictable as a false positive with the anonymised reproduction"
     }
   ],
   "messages": [],
@@ -114,5 +135,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:31.172Z",
-  "updatedAt": "2026-12-17T07:16:06.909Z"
+  "updatedAt": "2026-12-17T07:16:24.827Z"
 }
