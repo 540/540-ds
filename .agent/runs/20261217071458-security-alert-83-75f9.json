@@ -90,9 +90,9 @@
       "at": "2026-12-17T07:16:44.537Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "failed": true,
       "tool": "toolu_01FiEnotVuf7DdY9eoCe3Jca",
-      "description": "Tell the watcher what I'm checking, and pull the decode finding from the sync result",
-      "failed": true
+      "description": "Tell the watcher what I'm checking, and pull the decode finding from the sync result"
     },
     {
       "at": "2026-12-17T07:16:44.537Z",
@@ -100,6 +100,34 @@
       "detail": "grep -n \"decode\" tmp/sync.json",
       "tool": "toolu_01KzMEoeiisbfW8bN9Wtaacd",
       "description": "Find the decode finding and its descriptor in the sync output"
+    },
+    {
+      "at": "2026-12-17T07:16:47.669Z",
+      "verb": "Ran",
+      "detail": "sed -n 780,810p tmp/sync.json; grep -rl \"lambda_8_55\" …/specs/.…",
+      "tool": "toolu_01H2xeDuUjzWvenSGpg4vuxX",
+      "description": "Read the decode lambda obligations and locate its defect file"
+    },
+    {
+      "at": "2026-12-17T07:16:53.946Z",
+      "verb": "Ran",
+      "detail": "cd …/540-ds/540-ds/.predictable-code; ls specs/.data/defects 2>…",
+      "tool": "toolu_016EwrEtSWUT1PMKpYByinKs",
+      "description": "Locate the stored defect record for the decode throw"
+    },
+    {
+      "at": "2026-12-17T07:16:57.089Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"lambda_8_55\" .predictable-co…",
+      "tool": "toolu_01YE3GHpvCcYxBYQGJob1fL1",
+      "description": "Find the no-throw finding descriptor in the analysis state"
+    },
+    {
+      "at": "2026-12-17T07:17:06.496Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); echo $D > tmp/repro_dir; mkdir -p $D/lib; cd $D",
+      "tool": "toolu_013q8Mfz2MDpTEcETXCp9122",
+      "description": "Write an anonymised minimal reproduction of the guarded throw and run its test"
     }
   ],
   "messages": [],
@@ -114,5 +142,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:16:46.704Z"
+  "updatedAt": "2026-12-17T07:17:07.984Z"
 }
