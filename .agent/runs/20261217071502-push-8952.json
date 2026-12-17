@@ -125,6 +125,27 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01BwoRA9g3eEpnVDZFjE6jgG",
       "description": "Queue the new SPEC-544 description and find the tests that cover the new cases"
+    },
+    {
+      "at": "2026-12-17T07:17:25.620Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=$(git rev-parse FETCH_HEAD); git log…",
+      "tool": "toolu_0133x4WuNAHhscVzqBYxtqys",
+      "description": "Compute the merge of main and PR #116 to bring the stacked branch up to date"
+    },
+    {
+      "at": "2026-12-17T07:17:28.746Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git read-tree -u --reset b9212fa1ab2bd…",
+      "tool": "toolu_01HWkfWWqf9vKc2cpNSg85fC",
+      "description": "Put the merged tree in place and run the render and parser tests"
+    },
+    {
+      "at": "2026-12-17T07:17:50.020Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; P=…/predictable-runtime-insta…",
+      "tool": "toolu_01FjeuPjVxQv3bkbHZRtVey9",
+      "description": "Propose the spec update stacked on PR #116"
     }
   ],
   "messages": [],
@@ -143,5 +164,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:15:03.751Z",
-  "updatedAt": "2026-12-17T07:17:20.865Z"
+  "updatedAt": "2026-12-17T07:17:52.459Z"
 }
