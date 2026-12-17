@@ -511,7 +511,7 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
       <Timeline
         id="recorrido"
         title="Una cronología de cuatro pasos"
-        description="Cada paso es una parada. El aviso pone el punto en rojo."
+        description="Un hito por paso, en orden. El aviso pone el punto en rojo."
         steps={[
           { kicker: 'Mes uno', title: 'Primer hito', body: 'Lo que pasó en el primer mes, en una frase.' },
           { kicker: 'El problema', title: 'Algo que no funcionaba como debía.', alert: true },
@@ -612,32 +612,35 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
         <Steps total={1}>
           <Stack>
             <SectionHeader title="Dos rankings lado a lado" description="Con el mismo máximo, para que se comparen. En el paso siguiente, el reparto." align="center" />
-            <Grid>
-              <GridItem span={6}>
-                <Bars
-                  label="Primera medida por categoría"
-                  max={500}
-                  rows={[
-                    { label: 'Categoría uno', value: 412 },
-                    { label: 'Categoría dos', value: 268 },
-                    { label: 'Categoría tres', value: 154 },
-                    { label: 'El resto', value: 61, tone: 'context' },
-                  ]}
-                />
-              </GridItem>
-              <GridItem span={6}>
-                <Bars
-                  label="Segunda medida por categoría"
-                  max={500}
-                  rows={[
-                    { label: 'Categoría uno', value: 330 },
-                    { label: 'Categoría dos', value: 295 },
-                    { label: 'Categoría tres', value: 120 },
-                    { label: 'El resto', value: 84, tone: 'context' },
-                  ]}
-                />
-              </GridItem>
-            </Grid>
+            <Stack gap="s">
+              <Grid>
+                <GridItem span={6}>
+                  <Bars
+                    label="Primera medida por categoría"
+                    max={500}
+                    rows={[
+                      { label: 'Categoría uno', value: 412 },
+                      { label: 'Categoría dos', value: 268 },
+                      { label: 'Categoría tres', value: 154 },
+                      { label: 'El resto', value: 61, tone: 'context' },
+                    ]}
+                  />
+                </GridItem>
+                <GridItem span={6}>
+                  <Bars
+                    label="Segunda medida por categoría"
+                    max={500}
+                    rows={[
+                      { label: 'Categoría uno', value: 330 },
+                      { label: 'Categoría dos', value: 295 },
+                      { label: 'Categoría tres', value: 120 },
+                      { label: 'El resto', value: 84, tone: 'context' },
+                    ]}
+                  />
+                </GridItem>
+              </Grid>
+              <MetricNote>Qué se midió, cuándo y cómo: la fuente de los dos rankings y del reparto.</MetricNote>
+            </Stack>
             <Step from={1}>
               <Stack gap="m">
                 <Share label="Reparto entre la categoría uno y el resto" segments={[{ label: 'Categoría uno', value: 64 }, { label: 'El resto', value: 36 }]} />
@@ -653,22 +656,25 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
       <Slide id="tabla">
         <Stack>
           <SectionHeader title="Una tabla de barras con detalle" description="La fila que importa va en amarillo; es la única de la gráfica." align="center" />
-          <Bars
-            label="Piezas por vistas"
-            header={{ label: 'Pieza', value: 'Vistas', detail: 'Interacción · Altas' }}
-            rows={[
-              { label: '#1 Título de la primera pieza', value: 2310, detail: '43,7 % · 14 altas', tone: 'accent' },
-              { label: '#2 Título de la segunda', value: 1580, detail: '36,5 % · 9 altas' },
-              { label: '#3 Título de la tercera', value: 1140, detail: '39,8 % · 6 altas' },
-              { label: '#4 Título de la cuarta', value: 790, detail: '27,1 % · 3 altas', tone: 'context' },
-            ]}
-          />
+          <Stack gap="s">
+            <Bars
+              label="Piezas por vistas"
+              header={{ label: 'Pieza', value: 'Vistas', detail: 'Interacción · Altas' }}
+              rows={[
+                { label: '#1 Título de la primera pieza', value: 2310, detail: '43,7 % · 14 altas', tone: 'accent' },
+                { label: '#2 Título de la segunda', value: 1580, detail: '36,5 % · 9 altas' },
+                { label: '#3 Título de la tercera', value: 1140, detail: '39,8 % · 6 altas' },
+                { label: '#4 Título de la cuarta', value: 790, detail: '27,1 % · 3 altas', tone: 'context' },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="linea">
         <SectionHeader title="Una evolución en el tiempo" description="La línea de contexto en gris y la que cuenta la historia en amarillo." align="center" />
-        <SchemaFrame caption="Porcentaje por entrega, de la primera a la octava.">
+        <SchemaFrame caption="Porcentaje por entrega, de la primera a la octava. Qué se midió, cuándo y cómo.">
           <SchemaLine />
         </SchemaFrame>
       </Slide>
@@ -676,133 +682,157 @@ export function TalkTemplate({ defaultTheme = 'dark' }: TalkTemplateProps) {
       <Slide id="lineas">
         <Stack>
           <SectionHeader title="Dos tendencias en el tiempo" description="La serie que cuenta la historia en tinta y la que la acompaña en gris. Señala la línea para ver cada cifra." align="center" />
-          <LineChart
-            label="Altas y bajas por mes"
-            categories={['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']}
-            series={[
-              { label: 'Altas', values: [120, 135, 150, 148, 172, 190, 185, 210, 236, 251, 270, 302] },
-              { label: 'Bajas', values: [40, 42, 38, 45, 44, 50, 61, 58, 55, 52, 49, 47] },
-            ]}
-          />
+          <Stack gap="s">
+            <LineChart
+              label="Altas y bajas por mes"
+              categories={['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']}
+              series={[
+                { label: 'Altas', values: [120, 135, 150, 148, 172, 190, 185, 210, 236, 251, 270, 302] },
+                { label: 'Bajas', values: [40, 42, 38, 45, 44, 50, 61, 58, 55, 52, 49, 47] },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="series-apiladas">
         <Stack>
           <SectionHeader title="De qué se compone cada total" description="Una barra por fila, partida en sus dos canales, con el total en la punta." align="center" />
-          <BarSeries
-            label="Personas por categoría y canal"
-            mode="stacked"
-            series={[{ label: 'Web' }, { label: 'App' }]}
-            rows={[
-              { label: 'Primera categoría', values: [210, 140] },
-              { label: 'Segunda categoría', values: [120, 98] },
-              { label: 'Tercera categoría', values: [64, 60] },
-            ]}
-          />
+          <Stack gap="s">
+            <BarSeries
+              label="Personas por categoría y canal"
+              mode="stacked"
+              series={[{ label: 'Web' }, { label: 'App' }]}
+              rows={[
+                { label: 'Primera categoría', values: [210, 140] },
+                { label: 'Segunda categoría', values: [120, 98] },
+                { label: 'Tercera categoría', values: [64, 60] },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="antes-despues">
         <Stack>
           <SectionHeader title="Cuánto cambió cada cosa" description="Antes en gris y después en tinta, con la diferencia al final de cada fila." align="center" />
-          <Dumbbell
-            label="Satisfacción por categoría, antes y después"
-            labels={{ before: 'Antes', after: 'Ahora' }}
-            rows={[
-              { label: 'Primera categoría', before: 52, after: 71 },
-              { label: 'Segunda categoría', before: 64, after: 78 },
-              { label: 'Tercera categoría', before: 70, after: 74 },
-              { label: 'Cuarta categoría', before: 58, after: 49 },
-            ]}
-          />
+          <Stack gap="s">
+            <Dumbbell
+              label="Satisfacción por categoría, antes y después"
+              labels={{ before: 'Antes', after: 'Ahora' }}
+              rows={[
+                { label: 'Primera categoría', before: 52, after: 71 },
+                { label: 'Segunda categoría', before: 64, after: 78 },
+                { label: 'Tercera categoría', before: 70, after: 74 },
+                { label: 'Cuarta categoría', before: 58, after: 49 },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="embudo">
         <Stack>
           <SectionHeader title="Dónde se queda la gente" description="Cada paso con su cifra y lo que pasa al siguiente." align="center" />
-          <Funnel
-            label="De la visita a la compra"
-            steps={[
-              { label: 'Visitas', value: 12400 },
-              { label: 'Ficha vista', value: 7690 },
-              { label: 'Carrito', value: 2310 },
-              { label: 'Compra', value: 1120 },
-            ]}
-          />
+          <Stack gap="s">
+            <Funnel
+              label="De la visita a la compra"
+              steps={[
+                { label: 'Visitas', value: 12400 },
+                { label: 'Ficha vista', value: 7690 },
+                { label: 'Carrito', value: 2310 },
+                { label: 'Compra', value: 1120 },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="anillos">
         <Stack>
           <SectionHeader title="Tres avances hacia su meta" description="Un anillo por medida; la que importa, en tinta, y las demás en gris." align="center" />
-          <Grid align="center">
-            <GridItem span={4}>
-              <ProgressRing value={64} label="Primera medida" caption="Primera medida" tone="context" />
-            </GridItem>
-            <GridItem span={4}>
-              <ProgressRing value={91} label="Segunda medida" caption="Segunda medida" />
-            </GridItem>
-            <GridItem span={4}>
-              <ProgressRing value={38} label="Tercera medida" caption="Tercera medida" tone="context" />
-            </GridItem>
-          </Grid>
+          <Stack gap="s">
+            <Grid align="center">
+              <GridItem span={4}>
+                <ProgressRing value={64} label="Primera medida" caption="Primera medida" tone="context" />
+              </GridItem>
+              <GridItem span={4}>
+                <ProgressRing value={91} label="Segunda medida" caption="Segunda medida" />
+              </GridItem>
+              <GridItem span={4}>
+                <ProgressRing value={38} label="Tercera medida" caption="Tercera medida" tone="context" />
+              </GridItem>
+            </Grid>
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de los tres anillos.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="gofre">
         <Stack>
           <SectionHeader title="Una proporción que se cuenta" description="Cien cuadros: los que cumplen, encendidos." align="center" />
-          <Waffle value={37} display="37 de cada 100" label="Personas que lo usan cada semana" caption="Personas que lo usan cada semana" />
+          <Stack gap="s">
+            <Waffle value={37} display="37 de cada 100" label="Personas que lo usan cada semana" caption="Personas que lo usan cada semana" />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="mapa-calor">
         <Stack>
           <SectionHeader title="Cuándo pasa más" description="Más oscuro, más actividad. Señala una celda para ver su cifra." align="center" />
-          <Heatmap
-            label="Actividad por día y franja"
-            rows={['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes']}
-            columns={['8 h', '10 h', '12 h', '14 h', '16 h', '18 h', '20 h']}
-            values={[
-              [12, 40, 52, 30, 44, 61, 20],
-              [10, 38, 49, 33, 47, 66, 24],
-              [14, 42, 55, 35, 50, 70, 28],
-              [11, 36, 47, 29, 41, 58, 22],
-              [8, 30, 41, 26, 35, 44, 15],
-            ]}
-            scale={{ low: 'Menos', high: 'Más' }}
-          />
+          <Stack gap="s">
+            <Heatmap
+              label="Actividad por día y franja"
+              rows={['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes']}
+              columns={['8 h', '10 h', '12 h', '14 h', '16 h', '18 h', '20 h']}
+              values={[
+                [12, 40, 52, 30, 44, 61, 20],
+                [10, 38, 49, 33, 47, 66, 24],
+                [14, 42, 55, 35, 50, 70, 28],
+                [11, 36, 47, 29, 41, 58, 22],
+                [8, 30, 41, 26, 35, 44, 15],
+              ]}
+              scale={{ low: 'Menos', high: 'Más' }}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 
       <Slide id="dispersion">
         <Stack>
           <SectionHeader title="Dos medidas a la vez" description="Cada punto es una tienda; la que importa, en amarillo y con su nombre." align="center" />
-          <Scatter
-            label="Ticket medio frente a ventas por tienda"
-            xLabel="Ticket medio"
-            yLabel="Ventas al mes"
-            xUnit=" €"
-            yUnit=" k"
-            highlight="Tienda F"
-            groups={[
-              {
-                label: 'Tiendas',
-                points: [
-                  { label: 'Tienda A', x: 24, y: 38 },
-                  { label: 'Tienda B', x: 31, y: 52 },
-                  { label: 'Tienda C', x: 28, y: 41 },
-                  { label: 'Tienda D', x: 42, y: 66 },
-                  { label: 'Tienda E', x: 36, y: 49 },
-                  { label: 'Tienda F', x: 47, y: 88 },
-                  { label: 'Tienda G', x: 19, y: 30 },
-                  { label: 'Tienda H', x: 33, y: 58 },
-                ],
-              },
-            ]}
-          />
+          <Stack gap="s">
+            <Scatter
+              label="Ticket medio frente a ventas por tienda"
+              xLabel="Ticket medio"
+              yLabel="Ventas al mes"
+              xUnit=" €"
+              yUnit=" k"
+              highlight="Tienda F"
+              groups={[
+                {
+                  label: 'Tiendas',
+                  points: [
+                    { label: 'Tienda A', x: 24, y: 38 },
+                    { label: 'Tienda B', x: 31, y: 52 },
+                    { label: 'Tienda C', x: 28, y: 41 },
+                    { label: 'Tienda D', x: 42, y: 66 },
+                    { label: 'Tienda E', x: 36, y: 49 },
+                    { label: 'Tienda F', x: 47, y: 88 },
+                    { label: 'Tienda G', x: 19, y: 30 },
+                    { label: 'Tienda H', x: 33, y: 58 },
+                  ],
+                },
+              ]}
+            />
+            <MetricNote>Qué se midió, cuándo y cómo: la fuente de la gráfica.</MetricNote>
+          </Stack>
         </Stack>
       </Slide>
 

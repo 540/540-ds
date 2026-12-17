@@ -66,6 +66,7 @@ El tamaño no lleva una tercera medida: una burbuja grande se lee como más impo
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - Títulos cortos en los ejes («Precio», «Ventas»), con la unidad en `xUnit` e `yUnit`.
 - Un `label` en cada punto, para que la ficha y la tabla digan de qué se habla.
 - `highlight` para el punto que da sentido a la parada.

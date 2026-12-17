@@ -56,6 +56,7 @@ Una cifra en cada punto llena la parada. La línea cuenta la forma; quien quiere
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - De 4 a 12 categorías.
 - Etiquetas cortas en el eje horizontal («Ene», «T1», «2026»).
 - `min` y `max` fijos cuando dos gráficas se comparan.

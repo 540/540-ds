@@ -22,7 +22,7 @@ const meta = {
     id: { control: 'text', table: { type: { summary: 'string' } } },
     title: { control: 'text', table: { type: { summary: 'ReactNode' } } },
     description: { control: 'text', table: { type: { summary: 'ReactNode' } } },
-    steps: { control: 'object', description: 'Los pasos, en orden. Cada uno es una parada.', table: { type: { summary: 'TimelineStep[]' } } },
+    steps: { control: 'object', description: 'Los pasos, en orden. La flecha se detiene en cada uno.', table: { type: { summary: 'TimelineStep[]' } } },
     className: { control: false, table: { disable: true } },
   },
 } satisfies Meta<typeof Timeline>;
