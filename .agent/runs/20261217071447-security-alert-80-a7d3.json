@@ -44,20 +44,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:48.580Z",
-  "updatedAt": "2026-12-17T07:16:19.194Z",
+  "notices": [
+    {
+      "at": "2026-12-17T07:17:21.687Z",
+      "text": "Alert #80 (readImage throws): deliberate TagError, caught by callers — checking as false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-17T07:15:59.263Z",
@@ -93,6 +85,34 @@
       "detail": "cd …/work/540-ds/540-ds; sleep 60; tail -c 600 tmp/sync.json; l…",
       "tool": "toolu_01Mu7R32KSSuHJoN2f9RzmRS",
       "description": "Check sync progress and locate the readImage finding record"
+    },
+    {
+      "at": "2026-12-17T07:17:21.686Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01FCmk5fMFBGuzLPynp4k8Y1",
+      "description": "Notify the watcher and find the readImage finding in the sync result",
+      "failed": true
+    },
+    {
+      "at": "2026-12-17T07:17:21.687Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"readImage\" tmp/sync.json",
+      "tool": "toolu_01JqxGaY2xNF7sh9TAZQ83iF",
+      "description": "Find the readImage finding's record in the sync output"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:48.580Z",
+  "updatedAt": "2026-12-17T07:17:25.700Z"
 }
