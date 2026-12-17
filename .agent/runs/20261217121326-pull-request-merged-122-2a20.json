@@ -1,0 +1,30 @@
+{
+  "id": "20261217121326-pull-request-merged-122-2a20",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 122,
+    "title": "chore(deps): Storybook 11 y Vite 8.4 para poder instalar Redy Studio 0.2.x",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/122",
+    "ref": "main",
+    "sha": "0674290bf41239b666b56220f3f041520ee80b97",
+    "body": "## Por qué\n\nRedy Studio 0.2.1 y 0.2.2 piden `@storybook/react-vite ^10.6.9 || ^11.0.0` y `vite ^8.4.0`. El lockfile tenía Storybook 10.6.3 y Vite 8.3.5, así que `npm install --no-save @540/redy-studio` (el paso del README) fallaba con `ERESOLVE`, no instalaba nada y luego salía `redy-studio: command not found`.\n\n## Por qué Storybook 11 y no 10.6.10\n\nLo primero que probé fue subir a 10.6.10, y npm no lo resuelve junto con Vitest 5. Storybook 10.6.x declara `vite-plus ^0.1.15 || ^0.2.0` como peer opcional, y `vite-plus` 0.2.x fija `@vitest/browser-playwright` 4.1.10. Hay dos salidas:\n- Con `vitest: \"latest\"`, npm baja Vitest de 5.0.5 a 4.1.10.\n- Con `vitest: ^5`, falla con `ERESOLVE`.\n\nStorybook 11 ya no declara ese peer, y Redy lo acepta (`^11.0.0`).\n\n## Cambios\n\n- `storybook` y `@storybook/*` de `^10.6.3` a `^11.0.7`\n- `vite` de `^8.3.4` a `^8.4.4`\n- `.storybook/storybook.lock`: fichero nuevo que crea Storybook 11 y pide que se versione\n- Vitest se queda en 5.0.5 y React en 19.3.1\n\n## Comprobado en local\n\n- `npx tsc -p tsconfig.app.json --noEmit`: OK\n- `npx vitest run --project=storybook`: 236 tests en verde\n- `npm run test:ssr`: 773 tests en verde\n- `npm run build-mcp-metadata -- --strict` y `npm run test:mcp`: OK, sin cambios en `mcp/metadata.json`\n- `npm run build-storybook`: OK\n- `npm ci` con el lockfile nuevo: OK\n- `npm install --no-save --dry-run @540/redy-studio@0.2.2`: ya no da `ERESOLVE`\n\n## Pendiente de revisar\n\nEs un salto mayor de Storybook: conviene abrir `npm run storybook` y echar un ojo a la UI y a los docs. No he probado Redy de verdad porque pide Node 26 y aquí tengo el 24.\n\n## Comparación completa con `main` (10.6.3 → 11.0.7)\n\nGeneré el Storybook estático de `main` y el de esta rama y comparé las 307 entradas (236 historias y 71 páginas de docs) con capturas pixel a pixel, errores de consola y peticiones que fallan. También comparé la interfaz de Storybook y el addon MCP en `storybook dev`.\n\n**Roto y arreglado en esta PR**\n- Orden del índice lateral: Storybook 11 ya no lee `parameters.options.storySort` de `preview.tsx` (lo ignora sin avisar) y el índice salía alfabético. Lo he pasado a `storySorts` en `main.ts`. El índice queda idéntico al de `main`.\n\n**Cambia, pero no está roto** (es el aspecto nuevo de Storybook 11)\n- Las secciones del índice (Introducción, Fundamentos…) siguen siendo secciones, pero ya no van en mayúsculas.\n- En los docs, el encabezado «STORIES» pasa a ser «Stories», con una línea debajo. Por eso cada página de docs mide 17 px más.\n- Tablas de props: siguen el orden de `types.ts`, marcan bien las props obligatorias (p. ej. `children*` en Button) y muestran los tipos literales (`\"center\" \"end\"` en vez de `unknown[number]` en Form). Ya no salen los atributos heredados de HTML sin documentar, como `loading` en Screenshot.\n- Hay una pestaña «Code» nueva en el panel de addons.\n\n**Igual en las dos versiones**\n- Las 236 historias se ven igual, salvo `Carousel / Páginas con varias por vista`: su captura cambia en cada pasada también en `main`, porque depende del momento de su interacción.\n- Los cuatro `play` que fallan al abrir la historia suelta a 1280 px (Carousel, Grid y dos de LogoCarousel) fallan igual en `main`. Dependen del viewport que les pone el runner de tests, y ahí pasan.\n- Sin errores de consola nuevos en ninguna entrada.\n- `storybook dev` arranca con las 307 entradas y el addon MCP responde en `/mcp` con sus herramientas.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-17T12:13:26.549Z",
+  "updatedAt": "2026-12-17T12:13:26.549Z"
+}
