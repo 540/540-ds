@@ -140,9 +140,51 @@
       "at": "2026-12-17T07:17:46.887Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_0165AYapAfcMGmq8SRU8AZLx",
-      "description": "List the sync's findings for the parse module to get the descriptor",
-      "failed": true
+      "description": "List the sync's findings for the parse module to get the descriptor"
+    },
+    {
+      "at": "2026-12-17T07:17:50.002Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n -B2 -A6 '\"fqn\": \"scripts.rende…",
+      "tool": "toolu_01TbFrGT7iu98phju5R7pv4F",
+      "description": "Grep the sync output for parse-module findings"
+    },
+    {
+      "at": "2026-12-17T07:17:53.123Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_0182nTVHYxz4FTh2ihVWNciA",
+      "description": "Extract the parse throw finding entry from the defects store"
+    },
+    {
+      "at": "2026-12-17T07:17:56.240Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; f=.predictable-code/main/.predictable-…",
+      "tool": "toolu_01Bu8WPDcuup5aSGvxnu2esM",
+      "description": "Inspect the defects store around the parse entries"
+    },
+    {
+      "at": "2026-12-17T07:17:59.352Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; for f in .predictable-code/main/.predi…",
+      "tool": "toolu_01XNm6n6KDSPzqA7p2A62Zqu",
+      "description": "List every parse-function finding with its vc tag across the defect pages"
+    },
+    {
+      "at": "2026-12-17T07:18:02.493Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01Wpi66XvGXu78xpyNjvrW1d",
+      "description": "Read report's help for the descriptor format and search for the throw finding"
+    },
+    {
+      "at": "2026-12-17T07:18:05.609Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rho '[^\"]*scripts\\.render\\.parse…",
+      "tool": "toolu_01DUrYseirktMqnHgAEVHbtt",
+      "description": "Search the finding index for parse descriptors and check the by-design page"
     }
   ],
   "messages": [],
@@ -157,5 +199,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:31.172Z",
-  "updatedAt": "2026-12-17T07:17:47.534Z"
+  "updatedAt": "2026-12-17T07:18:10.263Z"
 }
