@@ -1,26 +1,26 @@
-{"runId": "2635-451485",
+{"runId": "2584-765317",
  "response":
  {"mechanical":
-  {"specsChecked": 265,
-   "requirementsViolated": 18,
-   "requirementsVerified": 34,
-   "requirementsInferred": 102,
+  {"specsChecked": 125,
+   "requirementsViolated": 21,
+   "requirementsVerified": 32,
+   "requirementsInferred": 103,
    "requirementCensus":
    {"witnessUnexercised": 0,
     "witnessHeld": 0,
-    "violated": 18,
-    "verified": 34,
+    "violated": 21,
+    "verified": 32,
     "untested": 3,
     "tested": 0,
-    "statedFailure": 59,
-    "requirements": 55,
+    "statedFailure": 58,
+    "requirements": 57,
     "observed": 0,
-    "notDecided": 3,
-    "modules": 265,
+    "notDecided": 4,
+    "modules": 125,
     "documented": 112,
     "agentVerified": 0},
    "functionsWithIssues": 18,
    "findingsTotal": 27,
    "findingClaims":
    {"undecided": 13, "defect": 13, "byDesign": 1, "advice": 0}}},
- "inputsDigest": "1775181161307174767:prove="}
+ "inputsDigest": "4146260382669911286:prove="}
