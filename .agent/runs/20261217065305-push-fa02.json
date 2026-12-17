@@ -170,6 +170,13 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01MQf1XzwdwxKoY775gog39D",
       "description": "See how existing linked tests are recorded; check pieces is gitignored"
+    },
+    {
+      "at": "2026-12-17T06:55:00.938Z",
+      "verb": "Ran",
+      "detail": "sleep 60; date -u; tail -c 3000 tmp/sync.json",
+      "tool": "toolu_01XNbaq47yTdZgcKuq1z9dCw",
+      "description": "Wait briefly and check background sync output"
     }
   ],
   "messages": [],
@@ -184,5 +191,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T06:53:06.505Z",
-  "updatedAt": "2026-12-17T06:54:58.580Z"
+  "updatedAt": "2026-12-17T06:55:01.609Z"
 }
