@@ -313,6 +313,27 @@
       "detail": "cd …/work/540-ds/540-ds; sed -i \"s",
       "tool": "toolu_019iMZ14T9gTJZXagMB62qrA",
       "description": "Use the html field of the render result, then run the character-reference tests"
+    },
+    {
+      "at": "2026-12-17T07:19:49.412Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; npx tsc -p tsconfig.app.json …",
+      "tool": "toolu_01LU9CPekXwJ6AxmfZftnbkZ",
+      "description": "Typecheck the project and confirm only the test file changed"
+    },
+    {
+      "at": "2026-12-17T07:20:01.978Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01HuAtxuAYy1LCEnpJCGfK6D",
+      "description": "Propose the test-only pull request covering the out-of-range character reference guard"
+    },
+    {
+      "at": "2026-12-17T07:20:09.790Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git fetch -q origin predictable/agent/…",
+      "tool": "toolu_01MBCYMHKLpzdaHMETkW4H9h",
+      "description": "Check whether #116's branch has the test my addition sits next to"
     }
   ],
   "messages": [],
@@ -327,5 +348,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:19:40.620Z"
+  "updatedAt": "2026-12-17T07:20:10.518Z"
 }
