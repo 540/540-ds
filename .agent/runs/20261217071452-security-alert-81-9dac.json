@@ -44,20 +44,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T07:14:53.844Z",
-  "updatedAt": "2026-12-17T07:16:09.475Z",
+  "notices": [
+    {
+      "at": "2026-12-17T07:16:11.153Z",
+      "text": "Alert #81: decode's TagError throw is its intended input check, caught by callers; reporting as false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-17T07:15:49.447Z",
@@ -86,6 +78,26 @@
       "detail": "cd …/work/540-ds/540-ds; sed -n 240,260p scripts/render/core.mj…",
       "tool": "toolu_01HtmAmtWu3YQd2y6cJhbLrt",
       "description": "Check that callers catch TagError from parse/decode"
+    },
+    {
+      "at": "2026-12-17T07:16:11.153Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01U6W1Y8Asz1mzJNuZKDDL14",
+      "description": "Notify and look up the finding descriptor"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T07:14:53.844Z",
+  "updatedAt": "2026-12-17T07:16:14.290Z"
 }
