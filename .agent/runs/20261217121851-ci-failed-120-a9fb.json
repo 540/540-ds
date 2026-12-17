@@ -1,0 +1,142 @@
+{
+  "id": "20261217121851-ci-failed-120-a9fb",
+  "event": {
+    "kind": "ci-failed",
+    "number": 120,
+    "title": "PR checks",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/actions/runs/50050811876",
+    "ref": "predictable/agent/20261217072711-security-alert-21-9852/semver-7-8-6",
+    "sha": "296167c833b70dfc4e82c4a82f569158e8ead69c",
+    "body": "Failed job 154296464770: PR checks (failed steps: Storybook tests (interactions and a11y))\n… (the first 70503 characters left out)\nm)  src/templates/TalkTemplate/TalkTemplate.stories.tsx (3 tests) 3843ms\n2026-12-17T12:18:45.7564696Z    ✓ Playground 2036ms\n2026-12-17T12:18:45.7565465Z    ✓ En oscuro 989ms\n2026-12-17T12:18:45.7566414Z    ✓ En claro 816ms\n2026-12-17T12:18:45.7689528Z \n2026-12-17T12:18:45.7691024Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n2026-12-17T12:18:45.7691772Z \n2026-12-17T12:18:45.7693547Z  FAIL   storybook (chromium)  src/components/organisms/Deck/Deck.stories.tsx > Barra con teclado\n2026-12-17T12:18:45.7700213Z AssertionError: \n2026-12-17T12:18:45.7702018Z Click to debug the error directly in Storybook: http://localhost:6006/?path=/story/organismos-deck--barra-con-teclado&addonPanel=storybook/interactions/panel\n2026-12-17T12:18:45.7703101Z \n2026-12-17T12:18:45.7703575Z expected true to be false // Object.is equality\n2026-12-17T12:18:45.7703933Z \n2026-12-17T12:18:45.7704244Z Expected: \"false\"\n2026-12-17T12:18:45.7704841Z Received: \"true\"\n2026-12-17T12:18:45.7705128Z \n2026-12-17T12:18:45.7707940Z  ❯ Instrumenter.invoke node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2254:20\n2026-12-17T12:18:45.7715292Z  ❯ Instrumenter.intercept node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2157:138\n2026-12-17T12:18:45.7719492Z  ❯ Instrumenter.track node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2148:83\n2026-12-17T12:18:45.7723377Z  ❯ Proxy.toBe node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2126:151\n2026-12-17T12:18:45.7725825Z  ❯ src/components/organisms/Deck/Deck.stories.tsx:343:30\n2026-12-17T12:18:45.7782264Z     341|     await step('las flechas ocultan la barra al navegar', async () => {\n2026-12-17T12:18:45.7783479Z     342|       await waitFor(() => expect(canvasElement.querySelector(`[aria-la…\n2026-12-17T12:18:45.7784422Z     343|       await expect(hidden()).toBe(false);\n2026-12-17T12:18:45.7785166Z        |                              ^\n2026-12-17T12:18:45.7786975Z     344|       await userEvent.keyboard('{ArrowDown}');\n2026-12-17T12:18:45.7787792Z     345|       await waitFor(() => expect(hidden()).toBe(true), { timeout: 3000…\n2026-12-17T12:18:45.7790039Z  ❯ node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10016:3\n2026-12-17T12:18:45.7793356Z  ❯ Object.runStep node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10016:3\n2026-12-17T12:18:45.7795143Z  ❯ play src/components/organisms/Deck/Deck.stories.tsx:341:5\n2026-12-17T12:18:45.7797573Z  ❯ runStory node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10197:6\n2026-12-17T12:18:45.7798821Z \n2026-12-17T12:18:45.7799254Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n2026-12-17T12:18:45.7799559Z \n2026-12-17T12:18:45.7799587Z \n2026-12-17T12:18:45.7800277Z  Test Files  1 failed | 61 passed (62)\n2026-12-17T12:18:45.7818456Z       Tests  1 failed | 235 passed (236)\n2026-12-17T12:18:45.7846560Z    Start at  12:18:12\n2026-12-17T12:18:45.7848813Z    Duration  33.37s (worker 94%, tests 4%, setup 1%)\n2026-12-17T12:18:45.7849300Z \n2026-12-17T12:18:45.7865132Z \n2026-12-17T12:18:45.7893549Z ##[error]AssertionError: \nClick to debug the error directly in Storybook: http://localhost:6006/?path=/story/organismos-deck--barra-con-teclado&addonPanel=storybook/interactions/panel\n\nexpected true to be false // Object.is equality\n\nExpected: \"false\"\nReceived: \"true\"\n\n ❯ Instrumenter.invoke node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2254:20\n ❯ Instrumenter.intercept node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2157:138\n ❯ Instrumenter.track node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2148:83\n ❯ Proxy.toBe node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/test-BooN7wTN.js?v=845e1a9f:2126:151\n ❯ src/components/organisms/Deck/Deck.stories.tsx:343:30\n ❯ node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10016:3\n ❯ Object.runStep node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10016:3\n ❯ play src/components/organisms/Deck/Deck.stories.tsx:341:5\n ❯ runStory node_modules/.cache/storybook/11.0.7/7a880dfb0640d5277142f354963d24b2e5561c9ea665d707e754d5f759630fbe/sb-vitest/vitest/f8437193862b78daa12ee0660971b8b868a1e776/deps/csf-zb8SAydh.js?v=845e1a9f:10197:6\n\n\n2026-12-17T12:18:45.9735849Z ##[error]Process completed with exit code 1.\n2026-12-17T12:18:45.9868018Z Post job cleanup.\n2026-12-17T12:18:46.0690862Z [command]/usr/bin/git version\n2026-12-17T12:18:46.0726074Z git version 2.56.1\n2026-12-17T12:18:46.0762900Z Temporarily overriding HOME='/home/runner/work/_temp/aa558d9e-bcb1-4f89-acbd-35673fe426e6' before making global git config changes\n2026-12-17T12:18:46.0764816Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-17T12:18:46.0769375Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/540-ds/540-ds\n2026-12-17T12:18:46.0805997Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-17T12:18:46.0837873Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-17T12:18:46.1064669Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-17T12:18:46.1084696Z http.https://github.com/.extraheader\n2026-12-17T12:18:46.1093344Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader\n2026-12-17T12:18:46.1123949Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-17T12:18:46.1344068Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-17T12:18:46.1373543Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-17T12:18:46.1723924Z Cleaning up orphan processes\n2026-12-17T12:18:46.2022025Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n",
+    "defaultBranch": "main"
+  },
+  "state": "running",
+  "reason": null,
+  "instructions": {
+    "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never merge. A check failed on one of your own pull requests. Read the failed jobs and their logs (below, and `gh run view --log-failed`), find why, fix it in the working tree, check that the project still builds and that Predictable Code reports nothing new, and push the fix to this same branch with `predictable agent push`. Never force-push, never rebase, and change nothing the failure does not need. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
+    "person": ""
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "labels": [
+    "bug",
+    "dependencies",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "javascript",
+    "merging",
+    "question",
+    "wontfix"
+  ],
+  "openPullRequests": [
+    {
+      "number": 124,
+      "title": "docs(specs): state #114's three new TagErrors in the Piece rendering spec",
+      "branch": "predictable/agent/20261217121513-push-5989/piece-rendering-tagerrors-v2",
+      "sha": "5ef5d9d0a0b30ce128d835843925b2cbac39ebf9",
+      "files": [
+        "mcp/server.test.ts",
+        "scripts/render/index.mjs",
+        "scripts/render/parse.mjs",
+        "specs/mcp-tools.spec.md",
+        "specs/piece-rendering.spec.md",
+        "specs/scripts/render/index.mjs.spec.md",
+        "specs/scripts/render/parse.mjs.spec.md",
+        "specs/talk-template.spec.md",
+        "src/components/tagParser.test.tsx",
+        "src/components/talkTemplate.test.tsx",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 123,
+      "title": "build(deps): bump semver to 7.8.6 on the Storybook 11 lockfile (Dependabot #21)",
+      "branch": "predictable/agent/20261217121513-push-5989/semver-7-8-6-sb11",
+      "sha": "e3273ac3a231ad7c3e9512f76e1ba5ef57d10b35",
+      "files": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "number": 121,
+      "title": "chore(deps): bump nested semver 6.3.1 → 6.3.2 (Dependabot #20)",
+      "branch": "predictable/agent/20261217072706-security-alert-20-af47/semver-6-3-2",
+      "sha": "f799adb49e1c7ee1a2311e63c6722315fd7b4817",
+      "files": [
+        ".storybook/main.ts",
+        ".storybook/preview.tsx",
+        ".storybook/storybook.lock",
+        "package-lock.json",
+        "package.json"
+      ]
+    },
+    {
+      "number": 120,
+      "title": "build(deps): bump transitive semver to 7.8.6 (Dependabot #21)",
+      "branch": "predictable/agent/20261217072711-security-alert-21-9852/semver-7-8-6",
+      "sha": "296167c833b70dfc4e82c4a82f569158e8ead69c",
+      "files": [
+        "package-lock.json"
+      ]
+    },
+    {
+      "number": 118,
+      "title": "test(render): cover the TagError for character references past U+10FFFF",
+      "branch": "predictable/agent/20261217071458-security-alert-83-75f9/char-ref-range-test",
+      "sha": "c3f768eef144afc142881664f50858b961982b6f",
+      "files": [
+        "mcp/server.test.ts",
+        "scripts/render/index.mjs",
+        "scripts/render/parse.mjs",
+        "specs/mcp-tools.spec.md",
+        "specs/scripts/render/index.mjs.spec.md",
+        "specs/scripts/render/parse.mjs.spec.md",
+        "specs/talk-template.spec.md",
+        "src/components/tagParser.test.tsx",
+        "src/components/talkTemplate.test.tsx",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 117,
+      "title": "docs(specs): state #114's three new TagErrors in the Piece rendering spec",
+      "branch": "predictable/agent/20261217071502-push-8952/piece-rendering-tagerrors",
+      "sha": "b2d4aa63036180a661c440686a4276bc83225c24",
+      "files": [
+        ".storybook/main.ts",
+        ".storybook/preview.tsx",
+        ".storybook/storybook.lock",
+        "mcp/server.test.ts",
+        "package-lock.json",
+        "package.json",
+        "scripts/render/index.mjs",
+        "scripts/render/parse.mjs",
+        "specs/mcp-tools.spec.md",
+        "specs/piece-rendering.spec.md",
+        "specs/scripts/render/index.mjs.spec.md",
+        "specs/scripts/render/parse.mjs.spec.md",
+        "specs/talk-template.spec.md",
+        "src/components/tagParser.test.tsx",
+        "src/components/talkTemplate.test.tsx",
+        "src/render.test.ts"
+      ]
+    }
+  ],
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "startedAt": "2026-12-17T12:18:54.395Z",
+  "updatedAt": "2026-12-17T12:18:54.395Z"
+}
