@@ -126,19 +126,6 @@
     }
   ],
   "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": "CI failure on closed #120",
-  "summary": "Checked the failed Deck keyboard Storybook test on #120; the PR is closed as superseded by #123, whose PR checks pass.",
-  "runUrl": "https://github.com/540/540-ds/actions/runs/50051176933",
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-17T12:18:54.395Z",
-  "updatedAt": "2026-12-17T12:20:18.149Z",
   "steps": [
     {
       "at": "2026-12-17T12:19:57.549Z",
@@ -161,5 +148,42 @@
       "tool": "toolu_013Z2y3596xhVmoW7RDhDXVg",
       "description": "Write the session reply file"
     }
-  ]
+  ],
+  "messages": [],
+  "actions": [],
+  "title": "CI failure on closed #120",
+  "summary": "Checked the failed Deck keyboard Storybook test on #120; the PR is closed as superseded by #123, whose PR checks pass.",
+  "runUrl": "https://github.com/540/540-ds/actions/runs/50051176933",
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-17T12:18:54.395Z",
+  "updatedAt": "2026-12-17T12:20:18.149Z",
+  "spend": {
+    "costUsd": 0.1554018,
+    "models": [
+      {
+        "model": "claude-opus-5-5",
+        "inputTokens": 8,
+        "outputTokens": 1136,
+        "cacheReadTokens": 115349,
+        "cacheWriteTokens": 21916,
+        "costUsd": 0.1554018
+      }
+    ],
+    "sessions": 1,
+    "stoppedAtBudget": false,
+    "engines": [
+      "claude"
+    ]
+  },
+  "compute": {
+    "minutes": 2,
+    "jobs": 1,
+    "selfHosted": false,
+    "estimatedUsd": 0.012
+  }
 }
