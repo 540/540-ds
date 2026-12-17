@@ -97,6 +97,34 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01W5V4tcMrTLLdKysQo2gXDF",
       "description": "Take PR #116's change into the tree and extract the spec prose"
+    },
+    {
+      "at": "2026-12-17T07:17:01.462Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '[^.]*image[^.]*\\.' tmp/prose.…",
+      "tool": "toolu_01RFuZ8P2W6cZuftTt1NH53Z",
+      "description": "Find image and entity sentences in the prose and see how readImage errors are reported"
+    },
+    {
+      "at": "2026-12-17T07:17:04.758Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show HEAD:scripts/render/index.mjs",
+      "tool": "toolu_01Vg6y4NvA1rd8FJvh1tuyX8",
+      "description": "Read renderTalk and how core calls the image resolvers"
+    },
+    {
+      "at": "2026-12-17T07:17:10.996Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed '1d;$d' tmp/prose.txt",
+      "tool": "toolu_01YVCxEi5LKmxbgLo2yneQXB",
+      "description": "Write the new SPEC-544 description with the three new TagError cases"
+    },
+    {
+      "at": "2026-12-17T07:17:17.245Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01BwoRA9g3eEpnVDZFjE6jgG",
+      "description": "Queue the new SPEC-544 description and find the tests that cover the new cases"
     }
   ],
   "messages": [],
@@ -115,5 +143,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:15:03.751Z",
-  "updatedAt": "2026-12-17T07:16:52.829Z"
+  "updatedAt": "2026-12-17T07:17:20.865Z"
 }
