@@ -209,6 +209,48 @@
       "detail": "cd …/work/540-ds/540-ds; git diff --cached --name-only > tmp/bo…",
       "tool": "toolu_01Qb8wD7KHi8rLE1NuygXGmr",
       "description": "Undo build-on (it reverted main's newer changes) and list the parse spec's requirements"
+    },
+    {
+      "at": "2026-12-17T07:18:15.249Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01WRDnrSUvW5J54U2XUeLAeP",
+      "description": "List requirements owed a test that concern decode or character references"
+    },
+    {
+      "at": "2026-12-17T07:18:18.399Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"describe(\" src/render.test.ts",
+      "tool": "toolu_0148rfRDXamSaK2khck9zx5r",
+      "description": "Find the test's describe name, vitest project and the SPEC-544 file"
+    },
+    {
+      "at": "2026-12-17T07:18:21.538Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; …/predictable-runtime-install…",
+      "tool": "toolu_01J7eFeNUyiBVrfgvM6Nhot4",
+      "description": "Link the existing unknown-entity test to the piece rendering requirement as proof"
+    },
+    {
+      "at": "2026-12-17T07:18:24.700Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_015xVD5mHYf9kqJBQtncLYxn",
+      "description": "Retry linking the test by its own name without the describe prefix"
+    },
+    {
+      "at": "2026-12-17T07:18:31.937Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls node_modules",
+      "tool": "toolu_01A2zsMENgqwuMPXBADo9CcD",
+      "description": "Run the unknown-entity test directly to see why it fails"
+    },
+    {
+      "at": "2026-12-17T07:18:42.167Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01RdJv9CtZrV3srEaBYn4y8n",
+      "description": "Retry the link now that the pieces folder is built"
     }
   ],
   "messages": [],
@@ -223,5 +265,5 @@
     "model": null
   },
   "startedAt": "2026-12-17T07:14:58.918Z",
-  "updatedAt": "2026-12-17T07:18:15.460Z"
+  "updatedAt": "2026-12-17T07:18:43.210Z"
 }
