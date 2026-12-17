@@ -223,6 +223,17 @@ describe('renderTalk', () => {
     expect(warnings[0]).toContain('uno and dos');
   });
 
+  it('leaves the block titles out of the variety check and measures the share only from five content stops', async () => {
+    const list = (id: string) => `<rev-slide id="${id}"><rev-simple-list items='["Uno"]'></rev-simple-list></rev-slide>`;
+    const quote = (id: string) => `<rev-quote id="${id}" sentence="«Una cita.»" author="Alguien"></rev-quote>`;
+    const block = (id: string) => `<rev-block-title id="${id}" ordinal="01" title="Un bloque"></rev-block-title>`;
+    const deck = (stops: string[]) => `<rev-deck items='[]' footer='{"tagline":"Pie.","copyright":"© 2026 540"}' storage-key="">${stops.join('')}</rev-deck>`;
+    expect((await render(deck([list('a'), quote('b'), list('c'), quote('d')]))).warnings).toEqual([]);
+    const { warnings } = await render(deck([list('a'), block('bloque'), list('b')]));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('two stops in a row with the same shape (slide: simple-list): a and b');
+  });
+
   it('warns about a big photo with a sentence under it', async () => {
     const photo = `<rev-slide id="foto"><rev-stack><rev-image src="arquitectura-soportales-sombras.webp" alt="Una foto" ratio="2:1"></rev-image><rev-text variant="statement">Una frase.</rev-text></rev-stack></rev-slide>`;
     const { warnings } = await render(`<rev-deck items='[]' footer='{"tagline":"Pie.","copyright":"© 2026 540"}' storage-key="">${photo}</rev-deck>`);
