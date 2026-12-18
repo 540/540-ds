@@ -162,27 +162,19 @@
   "title": "Reported alert #63 as false positive",
   "summary": "Reviewed parse.mjs:84 null-dereference (alert #63): top() is read only when stack.length > 1, so it is never null; left code unchanged; filed an anonymised false-positive report to Predictable.",
   "runUrl": "https://github.com/540/540-ds/actions/runs/48830599906",
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:16.194Z",
-  "updatedAt": "2026-12-11T17:07:48.397Z",
   "spend": {
-    "costUsd": 0.34162040000000005,
+    "costUsd": 0.6832408000000001,
     "models": [
       {
         "model": "claude-opus-5-5",
-        "inputTokens": 30,
-        "outputTokens": 5447,
-        "cacheReadTokens": 498552,
-        "cacheWriteTokens": 26570,
-        "costUsd": 0.34162040000000005
+        "inputTokens": 60,
+        "outputTokens": 10894,
+        "cacheReadTokens": 997104,
+        "cacheWriteTokens": 53140,
+        "costUsd": 0.6832408000000001
       }
     ],
-    "sessions": 1,
+    "sessions": 2,
     "stoppedAtBudget": false,
     "engines": [
       "claude"
@@ -193,5 +185,13 @@
     "jobs": 1,
     "selfHosted": false,
     "estimatedUsd": 0.024
-  }
+  },
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:16.194Z",
+  "updatedAt": "2026-12-11T17:07:48.397Z"
 }
