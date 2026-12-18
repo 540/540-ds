@@ -204,27 +204,19 @@
   "title": "Alert #32 reviewed: by design",
   "summary": "Reviewed code-scanning alert #32 (render core markup throw); no change, no report.",
   "runUrl": "https://github.com/540/540-ds/actions/runs/48830615360",
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-11T16:56:21.784Z",
-  "updatedAt": "2026-12-11T17:06:17.082Z",
   "spend": {
-    "costUsd": 0.5066016000000001,
+    "costUsd": 1.0132032000000002,
     "models": [
       {
         "model": "claude-opus-5-5",
-        "inputTokens": 46,
-        "outputTokens": 7943,
-        "cacheReadTokens": 873413,
-        "cacheWriteTokens": 34575,
-        "costUsd": 0.5066016000000001
+        "inputTokens": 92,
+        "outputTokens": 15886,
+        "cacheReadTokens": 1746826,
+        "cacheWriteTokens": 69150,
+        "costUsd": 1.0132032000000002
       }
     ],
-    "sessions": 1,
+    "sessions": 2,
     "stoppedAtBudget": false,
     "engines": [
       "claude"
@@ -235,5 +227,13 @@
     "jobs": 1,
     "selfHosted": false,
     "estimatedUsd": 0.024
-  }
+  },
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-11T16:56:21.784Z",
+  "updatedAt": "2026-12-11T17:06:17.082Z"
 }
