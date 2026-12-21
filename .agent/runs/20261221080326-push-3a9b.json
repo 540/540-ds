@@ -304,6 +304,20 @@
       "detail": "python3 - <<'EOF'",
       "tool": "toolu_01BdkysKgGpTmJSufiRUg9ts",
       "description": "Add tests for the render rule constants and run them"
+    },
+    {
+      "at": "2026-12-21T08:09:07.848Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable",
+      "tool": "toolu_01MDbJMKYSiJ4cNDCEzJkt9J",
+      "description": "Describe the rules spec and propose it stacked on the spelling PR"
+    },
+    {
+      "at": "2026-12-21T08:09:14.458Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable",
+      "tool": "toolu_01PEnaqPCezLxYQP3hjyA5wm",
+      "description": "Propose the rules spec and note its conflict with #136"
     }
   ],
   "commands": [
@@ -364,7 +378,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:08:48.282Z",
+    "at": "2026-12-21T08:09:07.850Z",
     "base": "f65f99f6b2b060af6ebef825e11e5cb63e63c535",
     "files": [
       {
@@ -496,6 +510,14 @@
         "patchTruncated": false
       },
       {
+        "filename": "specs/scripts/render/rules.mjs.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,4 +9,4 @@ predictable: spec\n <!-- predictable:module-summary=A constants module defining the allowed HTML phrasing tags, SVG elements and attributes, void tags, and image file patterns used to validate and render content within the piece rendering pipeline. -->\n **Areas:** Piece Rendering\n \n-`rules.mjs` — Rules. No requirements recorded yet.\n+The constants the renderer checks a tag document against. PHRASING maps the plain HTML tags allowed inside text to the attributes each takes: strong, em, b, i, code, small, sub, sup and br take none, and a takes href. SVG lists the elements a Schema may draw with (g, defs, marker, rect, circle, ellipse, line, polyline, polygon, path, text and tspan) and the 33 attributes they may carry: class, id, positions and sizes (x, y, dx, dy, x1, y1, x2, y2, cx, cy, r, rx, ry, width, height), d, points, transform, text-anchor, dominant-baseline, marker-start, marker-mid, marker-end, viewBox, refX, refY, markerWidth, markerHeight, markerUnits, orient and pathLength; no style, fill, stroke, event or href attribute. VOID is the set of tags with no content, {br}. IMAGE matches a file name ending in .png, .jpg, .jpeg, .gif, .webp, .avif or .svg, case-insensitively, and MIME maps each of those extensions to its media type (jpg and jpeg to image/jpeg, svg to image/svg+xml). SVG_CONTAINERS names the tags whose content is SVG: rev-schema and rev-schema-layer.",
+        "patchTruncated": false
+      },
+      {
         "filename": "specs/scripts/render/spelling.mjs.spec.md",
         "status": "modified",
         "additions": 1,
@@ -506,9 +528,9 @@
       {
         "filename": "src/render.test.ts",
         "status": "modified",
-        "additions": 35,
+        "additions": 57,
         "deletions": 0,
-        "patch": "@@ -6,6 +6,7 @@ import path from 'node:path';\n import { JSDOM, VirtualConsole } from 'jsdom';\n import { afterEach, describe, expect, it } from 'vitest';\n import { TagError, renderTalk } from '../scripts/render/index.mjs';\n+import { checkSpelling } from '../scripts/render/spelling.mjs';\n \n const root = path.resolve(import.meta.dirname, '..');\n const pieces = path.join(root, 'pieces');\n@@ -562,3 +563,37 @@ describe('540-ds-render output through a pipe', () => {\n     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });\n   });\n });\n+\n+describe('checkSpelling', () => {\n+  const words = (lines: string) => {\n+    const file = path.join(mkdtempSync(path.join(tmpdir(), 'words-')), 'words.txt');\n+    writeFileSync(file, lines);\n+    return file;\n+  };\n+  const noWords = path.join(tmpdir(), 'no-such-words-file.txt');\n+\n+  it('reports each unknown word once, where it first appears, with how many times and suggestions', async () => {\n+    const warnings = await checkSpelling('<p>el proyceto\\n<b>otro proyceto</b></p>', { origin: 'doc', wordsFile: noWords });\n+    expect(warnings).toHaveLength(1);\n+    expect(warnings[0]).toMatch(/^doc 1:1: \"proyceto\" is not in the Spanish or English dictionary, 2 times \\(did you mean \"proyecto\"/);\n+    expect(warnings[0]).toMatch(/; fix it, or add it to render\\/palabras-540\\.txt if it is right$/);\n+  });\n+\n+  it('skips short, capitalized, acronym and code-like words, code elements and words of either dictionary', async () => {\n+    const source = '<p>xq Zubiarte NPMX mainQueue card sorting casa <code>rendr</code></p>';\n+    expect(await checkSpelling(source, { wordsFile: noWords })).toEqual([]);\n+  });\n+\n+  it('checks copy attributes and JSON strings, but not code attributes or JSON keys for paths and options', async () => {\n+    const skipped = `<x id=\"chalra\" src=\"chalra\" items='[{\"src\":\"chalra\",\"label\":\"bien\"}]'></x>`;\n+    expect(await checkSpelling(skipped, { wordsFile: noWords })).toEqual([]);\n+    const checked = await checkSpelling(`<x title=\"una chalra\" items='[{\"label\":\"otra frase\",\"note\":\"proyceto\"}]'></x>`, { wordsFile: noWords });\n+    expect(checked.map((w) => w.match(/\"([^\"]+)\"/)?.[1])).toEqual(['chalra', 'proyceto']);\n+  });\n+\n+  it('takes the words of the 540 list, lowercased, ignoring comments', async () => {\n+    const file = words('# a comment\\nChalra # ours\\n\\n');\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: file })).toEqual([]);\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: noWords })).toHaveLength(1);\n+  });\n+});",
+        "patch": "@@ -6,6 +6,8 @@ import path from 'node:path';\n import { JSDOM, VirtualConsole } from 'jsdom';\n import { afterEach, describe, expect, it } from 'vitest';\n import { TagError, renderTalk } from '../scripts/render/index.mjs';\n+import { IMAGE, MIME, PHRASING, SVG, SVG_CONTAINERS, VOID } from '../scripts/render/rules.mjs';\n+import { checkSpelling } from '../scripts/render/spelling.mjs';\n \n const root = path.resolve(import.meta.dirname, '..');\n const pieces = path.join(root, 'pieces');\n@@ -562,3 +564,58 @@ describe('540-ds-render output through a pipe', () => {\n     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });\n   });\n });\n+\n+describe('checkSpelling', () => {\n+  const words = (lines: string) => {\n+    const file = path.join(mkdtempSync(path.join(tmpdir(), 'words-')), 'words.txt');\n+    writeFileSync(file, lines);\n+    return file;\n+  };\n+  const noWords = path.join(tmpdir(), 'no-such-words-file.txt');\n+\n+  it('reports each unknown word once, where it first appears, with how many times and suggestions', async () => {\n+    const warnings = await checkSpelling('<p>el proyceto\\n<b>otro proyceto</b></p>', { origin: 'doc', wordsFile: noWords });\n+    expect(warnings).toHaveLength(1);\n+    expect(warnings[0]).toMatch(/^doc 1:1: \"proyceto\" is not in the Spanish or English dictionary, 2 times \\(did you mean \"proyecto\"/);\n+    expect(warnings[0]).toMatch(/; fix it, or add it to render\\/palabras-540\\.txt if it is right$/);\n+  });\n+\n+  it('skips short, capitalized, acronym and code-like words, code elements and words of either dictionary', async () => {\n+    const source = '<p>xq Zubiarte NPMX mainQueue card sorting casa <code>rendr</code></p>';\n+    expect(await checkSpelling(source, { wordsFile: noWords })).toEqual([]);\n+  });\n+\n+  it('checks copy attributes and JSON strings, but not code attributes or JSON keys for paths and options', async () => {\n+    const skipped = `<x id=\"chalra\" src=\"chalra\" items='[{\"src\":\"chalra\",\"label\":\"bien\"}]'></x>`;\n+    expect(await checkSpelling(skipped, { wordsFile: noWords })).toEqual([]);\n+    const checked = await checkSpelling(`<x title=\"una chalra\" items='[{\"label\":\"otra frase\",\"note\":\"proyceto\"}]'></x>`, { wordsFile: noWords });\n+    expect(checked.map((w) => w.match(/\"([^\"]+)\"/)?.[1])).toEqual(['chalra', 'proyceto']);\n+  });\n+\n+  it('takes the words of the 540 list, lowercased, ignoring comments', async () => {\n+    const file = words('# a comment\\nChalra # ours\\n\\n');\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: file })).toEqual([]);\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: noWords })).toHaveLength(1);\n+  });\n+});\n+\n+describe('render rules', () => {\n+  it('lists the phrasing tags with their attributes, the void tags and the SVG containers', () => {\n+    expect(PHRASING).toEqual({ strong: [], em: [], b: [], i: [], code: [], small: [], sub: [], sup: [], br: [], a: ['href'] });\n+    expect([...VOID]).toEqual(['br']);\n+    expect(SVG_CONTAINERS).toEqual(['rev-schema', 'rev-schema-layer']);\n+  });\n+\n+  it('lists the SVG elements and attributes a Schema may draw with, with no style or fill', () => {\n+    expect(SVG.elements).toEqual(['g', 'defs', 'marker', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'path', 'text', 'tspan']);\n+    expect(SVG.attributes).toHaveLength(33);\n+    for (const a of ['class', 'd', 'viewBox', 'refX', 'markerWidth', 'pathLength', 'text-anchor', 'marker-end']) expect(SVG.attributes, a).toContain(a);\n+    for (const a of ['style', 'fill', 'stroke', 'onclick', 'href']) expect(SVG.attributes, a).not.toContain(a);\n+  });\n+\n+  it('recognises image files by extension, case-insensitively, with their MIME types', () => {\n+    for (const f of ['a.png', 'a.JPG', 'a.jpeg', 'a.gif', 'a.webp', 'a.avif', 'a.svg']) expect(IMAGE.test(f), f).toBe(true);\n+    for (const f of ['a.png.txt', 'a.bmp', 'png']) expect(IMAGE.test(f), f).toBe(false);\n+    expect(MIME).toEqual({ png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', avif: 'image/avif', svg: 'image/svg+xml' });\n+  });\n+});",
         "patchTruncated": false
       },
       {
@@ -542,5 +564,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T08:03:27.332Z",
-  "updatedAt": "2026-12-21T08:08:52.030Z"
+  "updatedAt": "2026-12-21T08:09:15.147Z"
 }
