@@ -125,6 +125,27 @@
       "detail": "cd …/work/540-ds/540-ds; cat -n src/runtime/islands.ts src/hook…",
       "tool": "toolu_01AuKDLB4bf3EB5xjxJpHKAC",
       "description": "Read the islands codec, a hook and the key-target helper"
+    },
+    {
+      "at": "2026-12-21T07:50:21.478Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat -n mcp/http.ts mcp/node-adapter.ts…",
+      "tool": "toolu_019BgdTJYsvVFD1mALmngVhT",
+      "description": "Read the MCP HTTP transport and adapters"
+    },
+    {
+      "at": "2026-12-21T07:50:24.604Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat -n mcp/serve.ts scripts/render/cli…",
+      "tool": "toolu_01JyBBKgUHmS1bv1PyXXicda",
+      "description": "Read the local MCP server, render CLI and Node renderer"
+    },
+    {
+      "at": "2026-12-21T07:50:37.055Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"record\" scripts/lib/tag-contr…",
+      "tool": "toolu_01XTNBhwUBV8Jk3hSvVA8Ac4",
+      "description": "Check whether record-typed props exist in the tag contract"
     }
   ],
   "commands": [
@@ -228,5 +249,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:48:19.119Z",
-  "updatedAt": "2026-12-21T07:50:19.015Z"
+  "updatedAt": "2026-12-21T07:50:37.729Z"
 }
