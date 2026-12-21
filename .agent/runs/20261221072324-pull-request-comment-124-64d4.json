@@ -70,20 +70,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-21T07:23:26.425Z",
-  "updatedAt": "2026-12-21T07:24:29.765Z",
+  "notices": [
+    {
+      "at": "2026-12-21T07:24:32.283Z",
+      "text": "Rebuilding #124: spec-only change of SPEC-544 on top of main"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-21T07:24:29.123Z",
@@ -91,6 +83,13 @@
       "detail": "cd …/work/540-ds/540-ds; (…/predictable-plugin/bin/predictable …",
       "tool": "toolu_012sxViMTGqD4cFZ35FQsfz6",
       "description": "Start sync in background, inspect branch vs main and PRs 118/124"
+    },
+    {
+      "at": "2026-12-21T07:24:32.283Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01GZPJyCEyoKUiFTpXdfFbAN",
+      "description": "Notify, then list branch commits and its diff against current main"
     }
   ],
   "commands": [
@@ -172,5 +171,18 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-21T07:23:26.425Z",
+  "updatedAt": "2026-12-21T07:24:32.846Z"
 }
