@@ -118,6 +118,10 @@
     {
       "at": "2026-12-21T09:37:40.193Z",
       "text": "#140 CI failed installing Chromium (apt 403 from packages.microsoft.com); checking whether it is infra"
+    },
+    {
+      "at": "2026-12-21T09:41:49.590Z",
+      "text": "Seen: rerun now fails Deck 'Barra con teclado' story; checking if #140 causes it"
     }
   ],
   "steps": [
@@ -250,5 +254,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:36:33.674Z",
-  "updatedAt": "2026-12-21T09:41:50.348Z"
+  "updatedAt": "2026-12-21T09:41:52.958Z"
 }
