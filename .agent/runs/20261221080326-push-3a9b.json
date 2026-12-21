@@ -283,6 +283,27 @@
       "detail": "cat scripts/render/rules.mjs; grep -rn \"from './rules.mjs'\\",
       "tool": "toolu_016rW2kWW6ho9hYzZcSjprWU",
       "description": "Read rules.mjs and where it is used"
+    },
+    {
+      "at": "2026-12-21T08:08:33.775Z",
+      "verb": "Ran",
+      "detail": "cat > mcp/piece-types.test.ts <<'EOF'",
+      "tool": "toolu_01QYuAQCdHYxuoXDQpXsjn6W",
+      "description": "Test, describe and propose the piece-types spec"
+    },
+    {
+      "at": "2026-12-21T08:08:40.069Z",
+      "verb": "Ran",
+      "detail": "gh pr list --author \"@me\" --state open --json number,title,head…",
+      "tool": "toolu_015Jypc1fe7jJnuY8vtgmWsA",
+      "description": "List open pull requests to find this run's numbers"
+    },
+    {
+      "at": "2026-12-21T08:08:51.395Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'EOF'",
+      "tool": "toolu_01BdkysKgGpTmJSufiRUg9ts",
+      "description": "Add tests for the render rule constants and run them"
     }
   ],
   "commands": [
@@ -343,9 +364,17 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:08:20.365Z",
+    "at": "2026-12-21T08:08:48.282Z",
     "base": "f65f99f6b2b060af6ebef825e11e5cb63e63c535",
     "files": [
+      {
+        "filename": "mcp/piece-types.test.ts",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,17 @@\n+import { describe, expect, it } from 'vitest';\n+import { PIECE_TYPE_IDS, PIECE_TYPES } from './piece-types.js';\n+\n+describe('PIECE_TYPES', () => {\n+  it('declares the talk as the only piece type, with its rules file and template folder', () => {\n+    expect(PIECE_TYPE_IDS).toEqual(['talk']);\n+    expect(PIECE_TYPE_IDS).toEqual(Object.keys(PIECE_TYPES));\n+    expect(PIECE_TYPES.talk).toMatchObject({\n+      name: 'Charla',\n+      status: 'stable',\n+      rulesFile: 'normas-charlas.md',\n+      templateDir: 'TalkTemplate',\n+      triggers: ['charla', 'presentación', 'slides', 'diapositivas', 'deck', 'ponencia', 'talk', 'presentation'],\n+    });\n+    expect(PIECE_TYPES.talk.description).toMatch(/^Una charla de 540 para proyectar/);\n+  });\n+});",
+        "patchTruncated": false
+      },
       {
         "filename": "mcp/tools/handlers.test.ts",
         "status": "added",
@@ -368,6 +397,14 @@
         "additions": 1,
         "deletions": 1,
         "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=The Http module provides the HTTP server entry point used to expose the system over a web interface, invoked from the Firebase and serve startup paths. -->\n **Areas:** MCP Transports\n \n-`http.ts` — Http. No requirements recorded yet.\n+handleMcpRequest(request, metadata) serves the MCP over Streamable HTTP as a Web-standard handler. An OPTIONS request is answered 204 with no body and the CORS headers: Access-Control-Allow-Origin '*', Access-Control-Allow-Methods 'POST, OPTIONS', Access-Control-Allow-Headers 'Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID' and Access-Control-Expose-Headers 'Mcp-Session-Id, Mcp-Protocol-Version'. Any other method but POST is answered 405 with the header Allow 'POST, OPTIONS', the CORS headers and the JSON-RPC body {jsonrpc: '2.0', error: {code: -32000, message: 'Method not allowed: this MCP server is stateless and only accepts POST.'}, id: null}. A POST gets its own server from createServer(metadata) and a stateless transport (no session id, plain JSON responses); the transport's response is read whole and returned with its status, status text and headers plus the CORS headers, and the server is closed afterwards, whether the request succeeded or threw.\n \n ### Declarations\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/piece-types.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,4 +9,4 @@ predictable: spec\n <!-- predictable:module-summary=Module defining the registry of supported piece types (currently talk decks) with their names, triggers, status, rules file, and template folder, serving as the single source of truth used by the MCP tools and metadata build. -->\n **Areas:** MCP Metadata, MCP Tools\n \n-`piece-types.ts` — Piece-types. No requirements recorded yet.\n+The piece types the MCP serves. PIECE_TYPES holds one entry, talk: name 'Charla', status 'stable', rulesFile 'normas-charlas.md', templateDir 'TalkTemplate', the triggers charla, presentación, slides, diapositivas, deck, ponencia, talk and presentation, and a Spanish description starting 'Una charla de 540 para proyectar'. PIECE_TYPE_IDS lists the keys of PIECE_TYPES in order, so it is ['talk'].",
         "patchTruncated": false
       },
       {
@@ -505,5 +542,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T08:03:27.332Z",
-  "updatedAt": "2026-12-21T08:08:28.514Z"
+  "updatedAt": "2026-12-21T08:08:52.030Z"
 }
