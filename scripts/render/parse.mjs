@@ -8,7 +8,8 @@ export function decode(text, where) {
   return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, ref) => {
     if (ref[0] === '#') {
       const code = ref[1] === 'x' || ref[1] === 'X' ? parseInt(ref.slice(2), 16) : Number(ref.slice(1));
-      if (code > 0x10ffff) throw new TagError(`${where}: invalid character reference ${whole}`);
+      // Past U+10FFFF or a UTF-16 surrogate (U+D800–U+DFFF): not a character
+      if (code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)) throw new TagError(`${where}: invalid character reference ${whole}`);
       return String.fromCodePoint(code);
     }
     if (Object.hasOwn(ENTITIES, ref)) return ENTITIES[ref];
