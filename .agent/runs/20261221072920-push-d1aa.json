@@ -11,7 +11,7 @@
     "sha": "5c69ad481bcae291d952a929af3d6b8df106f9a5",
     "body": "The analysis of main at 5c69ad481bcae291d952a929af3d6b8df106f9a5 has settled. Hunt for the defects it did not report."
   },
-  "state": "running",
+  "state": "acted",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. To verify part of the code with an external tool (a model checker, a prover, a property checker), read `predictable tools guide` and hold the tool to the repository with `predictable tools check` before proposing it. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never open a pull request as a draft and never turn one into a draft, unless the person who started this session asked for a draft in it. Unfinished work is pushed with `predictable agent push` and continued; it is proposed when it is done. A red — a reproduction or catalogue case that fails until its fix exists — is never proposed alone: it travels in the same pull request as the fix that turns it green, and a defect-catalogue case travels with the IL its front end generates for it (`make gen-defect-catalogue LANGS=<language>`). Never merge. This push is your cue to hunt for defects the analysis did not report: read the code the analysis covers (never its tests) with the lenses the opening message names, and record each candidate as it says. A candidate is nothing until the driver has failed to refute it and its test has run red: report a proved one to Predictable as a missed defect first, then fix it in the working tree and propose the fix with its test, one pull request per candidate. Never change a finding the analysis reported, never weaken a test, and say what you left out and why. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
@@ -462,7 +462,7 @@
       "description": "Add the c1 test, fix the own-prop check, run the render suite"
     }
   ],
-  "stepsDropped": 19,
+  "stepsDropped": 21,
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -521,7 +521,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:37:28.085Z",
+    "at": "2026-12-21T07:44:42.622Z",
     "base": "309f72820ac5ef91141345dc933efd0c6b3900f9",
     "files": [
       {
@@ -530,22 +530,6 @@
         "additions": 0,
         "deletions": 42,
         "patch": "@@ -1430,9 +1430,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1450,9 +1447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1470,9 +1464,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1490,9 +1481,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1510,9 +1498,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1530,9 +1515,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1550,9 +1532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1570,9 +1549,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2471,9 +2447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2491,9 +2464,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2511,9 +2481,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2531,9 +2498,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2551,9 +2515,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2571,9 +2532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [",
-        "patchTruncated": false
-      },
-      {
-        "filename": "scripts/render/core.mjs",
-        "status": "modified",
-        "additions": 3,
-        "deletions": 2,
-        "patch": "@@ -240,8 +240,9 @@ function resolveComponent(node, ctx, env) {\n \n   for (const attr of node.attrs) {\n     const prop = camel(attr.name);\n-    if (attr.name !== kebab(prop) || !(prop in spec.props) || prop === 'children') {\n-      const hint = kebab(attr.name) in spec.props || camel(kebab(attr.name)) in spec.props ? ` (write it as ${kebab(attr.name)})` : '';\n+    // Own props only: a name every object inherits (constructor, to-string, __proto__) is not a prop\n+    if (attr.name !== kebab(prop) || !Object.hasOwn(spec.props, prop) || prop === 'children') {\n+      const hint = Object.hasOwn(spec.props, kebab(attr.name)) || Object.hasOwn(spec.props, camel(kebab(attr.name))) ? ` (write it as ${kebab(attr.name)})` : '';\n       errors.push(`${attr.at}: ${label} has no attribute \"${attr.name}\"${hint}; it takes: ${attrNames()}`);\n       continue;\n     }",
-        "patchTruncated": false
-      },
-      {
-        "filename": "src/render.test.ts",
-        "status": "modified",
-        "additions": 8,
-        "deletions": 0,
-        "patch": "@@ -332,6 +332,14 @@ describe('renderTalk', () => {\n     expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\\u{10FFFF}A');\n   });\n \n+  it('rejects an attribute named like a property every object inherits as an unknown attribute', async () => {\n+    for (const name of ['constructor', 'to-string', '__proto__']) {\n+      const message = await problems(`<rev-text ${name}=\"a\">Uno</rev-text>`);\n+      expect(message).toContain('test has 1 problem');\n+      expect(message).toContain(`<rev-text> has no attribute \"${name}\"`);\n+    }\n+  });\n+\n   it('rejects what would not work offline', async () => {\n     expect(await problems(`<rev-image src=\"https://example.com/a.webp\" alt=\"a\"></rev-image>`)).toContain('remote image');\n     expect(await problems(`<rev-image src=\"no-such-photo.webp\" alt=\"a\"></rev-image>`)).toContain('image not found');",
         "patchTruncated": false
       },
       {
@@ -712,10 +696,187 @@
     "truncated": false
   },
   "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
+  "actions": [
+    {
+      "kind": "issue",
+      "number": 132,
+      "url": "https://github.com/540/540-ds/issues/132",
+      "title": "Render: inherited-property names crash or mis-report, stray-content location points to 1:1"
+    },
+    {
+      "kind": "engine-report",
+      "reportKind": "missed",
+      "title": "Inherited property name passes an 'in' membership check and crashes on undefined",
+      "language": "typescript",
+      "files": 3,
+      "number": 4325,
+      "url": "https://github.com/predictable-machines/predictable-code/issues/4325"
+    },
+    {
+      "kind": "engine-report",
+      "reportKind": "missed",
+      "title": "Inherited key passes an 'in' check meant to refuse unknown keys",
+      "language": "typescript",
+      "files": 3,
+      "number": 4326,
+      "url": "https://github.com/predictable-machines/predictable-code/issues/4326"
+    },
+    {
+      "kind": "engine-report",
+      "reportKind": "missed",
+      "title": "indexOf of text with removed parts returns -1, clamped place reports 1:1",
+      "language": "typescript",
+      "files": 3,
+      "number": 4327,
+      "url": "https://github.com/predictable-machines/predictable-code/issues/4327"
+    },
+    {
+      "kind": "hunt-lenses",
+      "lenses": [
+        {
+          "lens": "boundary",
+          "candidates": 2
+        },
+        {
+          "lens": "nullability",
+          "candidates": 1
+        },
+        {
+          "lens": "async",
+          "candidates": 0
+        },
+        {
+          "lens": "resource",
+          "candidates": 0
+        },
+        {
+          "lens": "error-shape",
+          "candidates": 0
+        },
+        {
+          "lens": "contract",
+          "candidates": 2
+        },
+        {
+          "lens": "arithmetic",
+          "candidates": 0
+        }
+      ],
+      "candidates": 5,
+      "corroborated": 0
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c1",
+        "file": "scripts/render/core.mjs",
+        "line": 243,
+        "symbol": "resolveComponent",
+        "lens": "contract",
+        "alsoFoundBy": [],
+        "outcome": "reported",
+        "why": null,
+        "cites": null,
+        "test": "src/render.test.ts › renderTalk rejects an attribute named like a property every object inherits as an unknown attribute",
+        "report": "indexOf of text with removed parts returns -1, clamped place reports 1:1",
+        "pullRequest": null
+      },
+      "base": null
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c1",
+        "file": "scripts/render/core.mjs",
+        "line": 243,
+        "symbol": "resolveComponent",
+        "lens": "contract",
+        "alsoFoundBy": [],
+        "outcome": "refused",
+        "why": "its test fails on the fix: const err = new Error(message);",
+        "cites": null,
+        "test": "src/render.test.ts › renderTalk rejects an attribute named like a property every object inherits as an unknown attribute",
+        "report": "indexOf of text with removed parts returns -1, clamped place reports 1:1",
+        "pullRequest": null
+      },
+      "base": null
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c2",
+        "file": "scripts/render/core.mjs",
+        "line": 309,
+        "symbol": "fromAttr",
+        "lens": "nullability",
+        "alsoFoundBy": [],
+        "outcome": "not-proved",
+        "why": "its test ran red, but no report was filed and no fix was proposed",
+        "cites": null,
+        "test": "src/render.test.ts › renderTalk refuses an attribute whose prop has no type in the manifest with a TagError, never a TypeError",
+        "report": null,
+        "pullRequest": null
+      },
+      "base": null
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c3",
+        "file": "scripts/render/core.mjs",
+        "line": 354,
+        "symbol": "fromJson",
+        "lens": "contract",
+        "alsoFoundBy": [],
+        "outcome": "not-proved",
+        "why": "its test ran red, but no report was filed and no fix was proposed",
+        "cites": null,
+        "test": "src/render.test.ts › renderTalk rejects a JSON field named like a property every object inherits as a field the type does not have",
+        "report": null,
+        "pullRequest": null
+      },
+      "base": null
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c4",
+        "file": "scripts/render/core.mjs",
+        "line": 27,
+        "symbol": "extractTalk",
+        "lens": "boundary",
+        "alsoFoundBy": [],
+        "outcome": "not-proved",
+        "why": "its test ran red, but no report was filed and no fix was proposed",
+        "cites": null,
+        "test": "src/render.test.ts › renderTalk with a talk written for the browser runtime points to the stray content outside the runtime block even when a comment sits inside it",
+        "report": null,
+        "pullRequest": null
+      },
+      "base": null
+    },
+    {
+      "kind": "hunt-candidate",
+      "candidate": {
+        "id": "c5",
+        "file": "mcp/tools/shared.ts",
+        "line": 135,
+        "symbol": "notFound",
+        "lens": "boundary",
+        "alsoFoundBy": [],
+        "outcome": "not-proved",
+        "why": "its test passed",
+        "cites": null,
+        "test": "mcp/server.test.ts › tools get-component suggests no names for a query with nothing to match",
+        "report": null,
+        "pullRequest": null
+      },
+      "base": null
+    }
+  ],
+  "title": "Reported 4 missed render defects",
+  "summary": "Reported 3 missed defects to Predictable (c1/c2 inherited-name crash, c3 inherited JSON field, c4 stray-content location); opened a bug issue with the four defects, their red tests and fixes; proposed no fix (Maintainer role, and the proposal runner cannot run render-project tests whose globalSetup spawns build-pieces); c5 not a defect per the run.",
+  "runUrl": "https://github.com/540/540-ds/actions/runs/50751646008",
   "reportMistakes": true,
   "hunt": "defects",
   "ranAs": {
@@ -724,5 +885,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:39:24.368Z"
+  "updatedAt": "2026-12-21T07:45:03.544Z"
 }
