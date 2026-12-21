@@ -42,7 +42,56 @@
       ]
     }
   ],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-21T07:33:23.912Z",
+      "text": "main CI red on Deck 'Barra con teclado' story; commit ffd295d touched only specs — rerunning failed job"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-21T07:33:08.250Z",
+      "verb": "Ran",
+      "detail": "(nohup …/predictable-plugin/bin/predictable sync --json > tmp/s…",
+      "tool": "toolu_01EnzpJRZ9iz6uU9QYPuSPfp",
+      "description": "Start background sync, check time, recent commits and main CI runs"
+    },
+    {
+      "at": "2026-12-21T07:33:14.549Z",
+      "verb": "Ran",
+      "detail": "git show --stat ffd295d",
+      "tool": "toolu_01KZNEJZUPYXgEkaJbNxaHqp",
+      "description": "See files the failing commit changed and read the failing story"
+    },
+    {
+      "at": "2026-12-21T07:33:17.677Z",
+      "verb": "Ran",
+      "detail": "git show --name-only --format= ffd295d",
+      "tool": "toolu_01DrguT8exPdKswXx5XHtTEf",
+      "description": "Confirm the commit touched only specs and see how Deck hides its bar"
+    },
+    {
+      "at": "2026-12-21T07:33:17.677Z",
+      "verb": "Ran",
+      "detail": "sed -n 40,125p src/components/organisms/Deck/Deck.tsx",
+      "tool": "toolu_01XZjBtf3wkWEvt5WhRphVXr",
+      "description": "Read Deck's bar show/hide logic"
+    },
+    {
+      "at": "2026-12-21T07:33:23.912Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
+      "tool": "toolu_01BRKgKitSzifYmGPGrkJeL5",
+      "description": "Notify, rerun the failed job once, and search for an existing flaky-test issue"
+    },
+    {
+      "at": "2026-12-21T07:33:27.030Z",
+      "verb": "Ran",
+      "detail": "gh run view 50751694076 --json status,conclusion,attempt,jobs -…",
+      "tool": "toolu_01J9K59ozX6EJZTEaVACXynr",
+      "description": "Check the run's current status and attempt number"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -143,42 +192,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:32:02.628Z",
-  "updatedAt": "2026-12-21T07:33:26.872Z",
-  "steps": [
-    {
-      "at": "2026-12-21T07:33:08.250Z",
-      "verb": "Ran",
-      "detail": "(nohup …/predictable-plugin/bin/predictable sync --json > tmp/s…",
-      "tool": "toolu_01EnzpJRZ9iz6uU9QYPuSPfp",
-      "description": "Start background sync, check time, recent commits and main CI runs"
-    },
-    {
-      "at": "2026-12-21T07:33:14.549Z",
-      "verb": "Ran",
-      "detail": "git show --stat ffd295d",
-      "tool": "toolu_01KZNEJZUPYXgEkaJbNxaHqp",
-      "description": "See files the failing commit changed and read the failing story"
-    },
-    {
-      "at": "2026-12-21T07:33:17.677Z",
-      "verb": "Ran",
-      "detail": "git show --name-only --format= ffd295d",
-      "tool": "toolu_01DrguT8exPdKswXx5XHtTEf",
-      "description": "Confirm the commit touched only specs and see how Deck hides its bar"
-    },
-    {
-      "at": "2026-12-21T07:33:17.677Z",
-      "verb": "Ran",
-      "detail": "sed -n 40,125p src/components/organisms/Deck/Deck.tsx",
-      "tool": "toolu_01XZjBtf3wkWEvt5WhRphVXr",
-      "description": "Read Deck's bar show/hide logic"
-    },
-    {
-      "at": "2026-12-21T07:33:23.912Z",
-      "verb": "Ran",
-      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
-      "tool": "toolu_01BRKgKitSzifYmGPGrkJeL5",
-      "description": "Notify, rerun the failed job once, and search for an existing flaky-test issue"
-    }
-  ]
+  "updatedAt": "2026-12-21T07:33:29.199Z"
 }
