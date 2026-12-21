@@ -90,6 +90,20 @@
       "detail": "gh run view 50751694076 --json status,conclusion,attempt,jobs -…",
       "tool": "toolu_01J9K59ozX6EJZTEaVACXynr",
       "description": "Check the run's current status and attempt number"
+    },
+    {
+      "at": "2026-12-21T07:33:30.178Z",
+      "verb": "Ran",
+      "detail": "timeout 900 gh run watch 50751694076 --exit-status >/dev/null 2…",
+      "tool": "toolu_01Jso4LJP3paCz1bok49Z7ad",
+      "description": "Wait for the rerun attempt to finish and show its verdict"
+    },
+    {
+      "at": "2026-12-21T07:35:02.231Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/issue.md <<'EOF'",
+      "tool": "toolu_018Q9JCHUzkekYTnXDdoDGeH",
+      "description": "Record an issue for the flaky Deck keyboard-bar story test"
     }
   ],
   "commands": [
@@ -192,5 +206,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:32:02.628Z",
-  "updatedAt": "2026-12-21T07:33:29.199Z"
+  "updatedAt": "2026-12-21T07:35:02.997Z"
 }
