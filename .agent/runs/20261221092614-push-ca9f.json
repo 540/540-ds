@@ -253,6 +253,30 @@
       "verb": "Searched",
       "detail": "…/scripts/render/CONTRATO.md",
       "tool": "toolu_01Ue8hXsPjxkTbh5eeLsMzYe"
+    },
+    {
+      "at": "2026-12-21T09:29:48.122Z",
+      "verb": "Read",
+      "detail": "…/mcp/tools/shared.ts",
+      "tool": "toolu_01Ugm4c9MrJDMwsr1e2iFoKj"
+    },
+    {
+      "at": "2026-12-21T09:29:48.123Z",
+      "verb": "Searched",
+      "detail": "…/540-ds/540-ds/mcp",
+      "tool": "toolu_01EqByW8vYVNAkrpjYz37ywm"
+    },
+    {
+      "at": "2026-12-21T09:29:51.240Z",
+      "verb": "Read",
+      "detail": "…/mcp/tools/get-component.ts",
+      "tool": "toolu_014i7wtAfgnqGrzea28Uov3Q"
+    },
+    {
+      "at": "2026-12-21T09:29:54.365Z",
+      "verb": "Searched",
+      "detail": "…/540-ds/540-ds/mcp",
+      "tool": "toolu_01BoDqHEKS7xNtagRmYNzs3J"
     }
   ],
   "commands": [
@@ -272,7 +296,6 @@
     "batch",
     "fewer-permission-prompts",
     "doctor",
-    "claude-approvals",
     "loop",
     "claude-api",
     "workflow-authoring",
@@ -349,5 +372,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:29:45.766Z"
+  "updatedAt": "2026-12-21T09:30:04.431Z"
 }
