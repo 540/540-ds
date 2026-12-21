@@ -240,8 +240,8 @@ function resolveComponent(node, ctx, env) {
 
   for (const attr of node.attrs) {
     const prop = camel(attr.name);
-    if (attr.name !== kebab(prop) || !(prop in spec.props) || prop === 'children') {
-      const hint = kebab(attr.name) in spec.props || camel(kebab(attr.name)) in spec.props ? ` (write it as ${kebab(attr.name)})` : '';
+    if (attr.name !== kebab(prop) || !Object.hasOwn(spec.props, prop) || prop === 'children') {
+      const hint = Object.hasOwn(spec.props, kebab(attr.name)) || Object.hasOwn(spec.props, camel(kebab(attr.name))) ? ` (write it as ${kebab(attr.name)})` : '';
       errors.push(`${attr.at}: ${label} has no attribute "${attr.name}"${hint}; it takes: ${attrNames()}`);
       continue;
     }
@@ -265,7 +265,7 @@ function resolveComponent(node, ctx, env) {
       continue;
     }
     const prop = camel(slotAttr.value);
-    const type = spec.props[prop]?.type;
+    const type = Object.hasOwn(spec.props, prop) ? spec.props[prop].type : undefined;
     const isList = type?.array === 'node';
     if (slotAttr.value !== kebab(prop) || !(type === 'node' || isList) || prop === 'children') {
       const slots = Object.entries(spec.props).filter(([p, d]) => p !== 'children' && (d.type === 'node' || d.type?.array === 'node')).map(([p]) => kebab(p));
@@ -351,7 +351,7 @@ function fromJson(value, type, label, at, env) {
     if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new TagError(`${label} is an object (${describe(type)})`);
     const out = {};
     for (const [key, item] of Object.entries(value)) {
-      if (type.object && !(key in type.object)) throw new TagError(`${label} has no field "${key}"; it takes: ${Object.keys(type.object).join(', ')}`);
+      if (type.object && !Object.hasOwn(type.object, key)) throw new TagError(`${label} has no field "${key}"; it takes: ${Object.keys(type.object).join(', ')}`);
       out[key] = fromJson(item, type.record ?? type.object[key], `${label}.${key}`, at, env);
     }
     for (const key of type.required ?? []) if (!(key in value)) throw new TagError(`${label} needs the field "${key}"`);
