@@ -94,22 +94,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "hunt": "defects",
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:27:18.547Z",
-  "steps": [],
+  "notices": [
+    {
+      "at": "2026-12-21T09:27:21.052Z",
+      "text": "Hunting for missed defects in scripts/render and mcp"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -181,5 +171,35 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "hunt": "defects",
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-21T09:26:16.319Z",
+  "updatedAt": "2026-12-21T09:27:21.630Z",
+  "steps": [
+    {
+      "at": "2026-12-21T09:27:21.052Z",
+      "verb": "Ran",
+      "detail": "(nohup …/predictable-plugin/bin/predictable sync --json > tmp/s…",
+      "tool": "toolu_01QZsWGj5frXh7a4Rngwzocu",
+      "description": "Start background sync, notify, list analysed code"
+    },
+    {
+      "at": "2026-12-21T09:27:21.052Z",
+      "verb": "Ran",
+      "detail": "cat scripts/render/parse.mjs scripts/render/spelling.mjs",
+      "tool": "toolu_01TB7Xv9WojkEzne3Kt5zn1H",
+      "description": "Read the parser and spelling checker"
+    }
+  ]
 }
