@@ -1,0 +1,110 @@
+{
+  "id": "20261221080856-ci-failed-136-0d66",
+  "event": {
+    "kind": "ci-failed",
+    "number": 136,
+    "title": "PR checks",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/actions/runs/50757236405",
+    "ref": "predictable/agent/20261221080326-push-3a9b/spelling-spec",
+    "sha": "54020e1e81c1d6719f0f53e4b16916838eb4d742",
+    "body": "Failed job 156627682715: PR checks (failed steps: Types)\n… (the first 7091 characters left out)\nsr/bin/git sparse-checkout disable\n2026-12-21T08:08:36.4892749Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig\n2026-12-21T08:08:36.4955533Z ##[group]Checking out the ref\n2026-12-21T08:08:36.4958647Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/136/merge\n2026-12-21T08:08:36.5549892Z Note: switching to 'refs/remotes/pull/136/merge'.\n2026-12-21T08:08:36.5551172Z \n2026-12-21T08:08:36.5551998Z You are in 'detached HEAD' state. You can look around, make experimental\n2026-12-21T08:08:36.5553904Z changes and commit them, and you can discard any commits you make in this\n2026-12-21T08:08:36.5555658Z state without impacting any branches by switching back to a branch.\n2026-12-21T08:08:36.5556735Z \n2026-12-21T08:08:36.5557422Z If you want to create a new branch to retain commits you create, you may\n2026-12-21T08:08:36.5559320Z do so (now or later) by using -c with the switch command. Example:\n2026-12-21T08:08:36.5560056Z \n2026-12-21T08:08:36.5560315Z   git switch -c <new-branch-name>\n2026-12-21T08:08:36.5560721Z \n2026-12-21T08:08:36.5561008Z Or undo this operation with:\n2026-12-21T08:08:36.5561694Z \n2026-12-21T08:08:36.5561907Z   git switch -\n2026-12-21T08:08:36.5562183Z \n2026-12-21T08:08:36.5562622Z Turn off this advice by setting config variable advice.detachedHead to false\n2026-12-21T08:08:36.5563436Z \n2026-12-21T08:08:36.5564554Z HEAD is now at 6472ee5 Merge 54020e1e81c1d6719f0f53e4b16916838eb4d742 into f65f99f6b2b060af6ebef825e11e5cb63e63c535\n2026-12-21T08:08:36.5568058Z ##[endgroup]\n2026-12-21T08:08:36.5619488Z [command]/usr/bin/git log -1 --format=%H\n2026-12-21T08:08:36.5645332Z 6472ee56878419594f447a7a8a881168e979ab5f\n2026-12-21T08:08:36.6054841Z ##[group]Run actions/setup-node@v4\n2026-12-21T08:08:36.6055592Z with:\n2026-12-21T08:08:36.6056112Z   node-version: 24\n2026-12-21T08:08:36.6056654Z   cache: npm\n2026-12-21T08:08:36.6057182Z   always-auth: false\n2026-12-21T08:08:36.6058012Z   check-latest: false\n2026-12-21T08:08:36.6063334Z   token: ***\n2026-12-21T08:08:36.6063858Z ##[endgroup]\n2026-12-21T08:08:36.7538108Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64\n2026-12-21T08:08:36.7542383Z (node:2309) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n2026-12-21T08:08:36.7544575Z (Use `node --trace-deprecation ...` to show where the warning was created)\n2026-12-21T08:08:36.7546366Z ##[group]Environment details\n2026-12-21T08:08:37.1447493Z node: v24.24.0\n2026-12-21T08:08:37.1449713Z npm: 11.21.3\n2026-12-21T08:08:37.1450439Z yarn: 1.22.22\n2026-12-21T08:08:37.1452030Z ##[endgroup]\n2026-12-21T08:08:37.1470756Z [command]/opt/hostedtoolcache/node/24.24.0/x64/bin/npm config get cache\n2026-12-21T08:08:37.3141746Z /home/runner/.npm\n2026-12-21T08:08:37.3839251Z Cache hit for: node-cache-Linux-x64-npm-ea42b8a8f854d681bad3741505aa2c6b6f35774d82ceec87a917adbcfae8fecb\n2026-12-21T08:08:37.3947587Z (node:2309) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.\n2026-12-21T08:08:37.8280544Z Received 84114798 of 84114798 (100.0%), 196.1 MBs/sec\n2026-12-21T08:08:37.8282334Z Cache Size: ~80 MB (84114798 B)\n2026-12-21T08:08:37.8342292Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0616f926-4024-4e18-9d8a-6b871dd8c765/cache.tzst -P -C /home/runner/work/540-ds/540-ds --use-compress-program unzstd\n2026-12-21T08:08:38.0804344Z Cache restored successfully\n2026-12-21T08:08:38.0843045Z Cache restored from key: node-cache-Linux-x64-npm-ea42b8a8f854d681bad3741505aa2c6b6f35774d82ceec87a917adbcfae8fecb\n2026-12-21T08:08:38.1125026Z ##[group]Run npm ci\n2026-12-21T08:08:38.1125407Z npm ci\n2026-12-21T08:08:38.1174155Z shell: /usr/bin/bash -e {0}\n2026-12-21T08:08:38.1174498Z ##[endgroup]\n2026-12-21T08:08:42.1570680Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\n2026-12-21T08:08:45.5092551Z \n2026-12-21T08:08:45.5093649Z added 464 packages, and audited 465 packages in 7s\n2026-12-21T08:08:45.5094702Z \n2026-12-21T08:08:45.5110778Z 163 packages are looking for funding\n2026-12-21T08:08:45.5118774Z   run `npm fund` for details\n2026-12-21T08:08:45.5126012Z \n2026-12-21T08:08:45.5126457Z 1 high severity vulnerability\n2026-12-21T08:08:45.5126821Z \n2026-12-21T08:08:45.5127151Z To address all issues, run:\n2026-12-21T08:08:45.5128072Z   npm audit fix\n2026-12-21T08:08:45.5128515Z \n2026-12-21T08:08:45.5128882Z Run `npm audit` for details.\n2026-12-21T08:08:45.5138201Z npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:\n2026-12-21T08:08:45.5140062Z npm warn install-scripts   @firebase/util@1.15.3 (postinstall: node ./postinstall.js)\n2026-12-21T08:08:45.5141861Z npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\n2026-12-21T08:08:45.5143492Z npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)\n2026-12-21T08:08:45.5144806Z npm warn install-scripts\n2026-12-21T08:08:45.5146377Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n2026-12-21T08:08:45.6037432Z ##[group]Run npx tsc -p tsconfig.app.json --noEmit\n2026-12-21T08:08:45.6038173Z npx tsc -p tsconfig.app.json --noEmit\n2026-12-21T08:08:45.6077026Z shell: /usr/bin/bash -e {0}\n2026-12-21T08:08:45.6077387Z ##[endgroup]\n2026-12-21T08:08:51.6655587Z ##[error]src/render.test.ts(9,31): error TS7016: Could not find a declaration file for module '../scripts/render/spelling.mjs'. '/home/runner/work/540-ds/540-ds/scripts/render/spelling.mjs' implicitly has an 'any' type.\n2026-12-21T08:08:51.6666020Z ##[error]src/render.test.ts(591,25): error TS7006: Parameter 'w' implicitly has an 'any' type.\n2026-12-21T08:08:51.7340313Z ##[error]Process completed with exit code 2.\n2026-12-21T08:08:51.7509176Z Post job cleanup.\n2026-12-21T08:08:51.8428272Z [command]/usr/bin/git version\n2026-12-21T08:08:51.8474323Z git version 2.56.1\n2026-12-21T08:08:51.8519589Z Temporarily overriding HOME='/home/runner/work/_temp/1b95125f-356b-4ea9-a3d9-39da6e4c54a8' before making global git config changes\n2026-12-21T08:08:51.8521949Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-21T08:08:51.8524768Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/540-ds/540-ds\n2026-12-21T08:08:51.8575815Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-21T08:08:51.8620045Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-21T08:08:51.8930254Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-21T08:08:51.8955786Z http.https://github.com/.extraheader\n2026-12-21T08:08:51.8968074Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader\n2026-12-21T08:08:51.9005349Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-21T08:08:51.9296961Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-21T08:08:51.9333604Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-21T08:08:51.9839811Z Cleaning up orphan processes\n2026-12-21T08:08:52.0272911Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n",
+    "defaultBranch": "main"
+  },
+  "state": "running",
+  "reason": null,
+  "instructions": {
+    "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. To verify part of the code with an external tool (a model checker, a prover, a property checker), read `predictable tools guide` and hold the tool to the repository with `predictable tools check` before proposing it. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never open a pull request as a draft and never turn one into a draft, unless the person who started this session asked for a draft in it. Unfinished work is pushed with `predictable agent push` and continued; it is proposed when it is done. A red — a reproduction or catalogue case that fails until its fix exists — is never proposed alone: it travels in the same pull request as the fix that turns it green, and a defect-catalogue case travels with the IL its front end generates for it (`make gen-defect-catalogue LANGS=<language>`). Never merge. A check failed on one of your own pull requests. Read the failed jobs and their logs (below, and `gh run view --log-failed`), find why, fix it in the working tree, check that the project still builds and that Predictable Code reports nothing new, and push the fix to this same branch with `predictable agent push`. Never force-push, never rebase, and change nothing the failure does not need. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
+    "person": ""
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "labels": [
+    "bug",
+    "dependencies",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "javascript",
+    "merging",
+    "question",
+    "wontfix"
+  ],
+  "openPullRequests": [
+    {
+      "number": 137,
+      "title": "docs(specs): describe mcp/piece-types.ts, with a test",
+      "branch": "predictable/agent/20261221080326-push-3a9b/piece-types-spec",
+      "sha": "d08ca084e0824496d6f9c951f813f4effccb3746",
+      "files": [
+        "mcp/piece-types.test.ts",
+        "specs/mcp/piece-types.ts.spec.md"
+      ]
+    },
+    {
+      "number": 136,
+      "title": "docs(specs): describe checkSpelling, with direct tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/spelling-spec",
+      "sha": "54020e1e81c1d6719f0f53e4b16916838eb4d742",
+      "files": [
+        "specs/scripts/render/spelling.mjs.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 135,
+      "title": "docs(specs): describe createServer and handleMcpRequest, with tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/mcp-server-http-specs",
+      "sha": "6c05069d1d4ad642de5f07a63725610ec84d9dbd",
+      "files": [
+        "mcp/transport.test.ts",
+        "specs/mcp/http.ts.spec.md",
+        "specs/mcp/server.ts.spec.md"
+      ]
+    },
+    {
+      "number": 134,
+      "title": "docs(specs): describe the MCP tool specs, with handler tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/mcp-tool-specs",
+      "sha": "33869b185507092835c5d530bcd73cf98bad766f",
+      "files": [
+        "mcp/tools/handlers.test.ts",
+        "specs/mcp/tools/get-design-guide.ts.spec.md",
+        "specs/mcp/tools/get-patterns.ts.spec.md",
+        "specs/mcp/tools/get-rules.ts.spec.md",
+        "specs/mcp/tools/get-template.ts.spec.md",
+        "specs/mcp/tools/get-tokens.ts.spec.md",
+        "specs/mcp/tools/index.ts.spec.md",
+        "specs/mcp/tools/list-components.ts.spec.md",
+        "specs/mcp/tools/list-templates.ts.spec.md",
+        "specs/mcp/tools/search-components.ts.spec.md",
+        "specs/mcp/tools/search-images.ts.spec.md"
+      ]
+    },
+    {
+      "number": 133,
+      "title": "fix(render): reject attributes named like built-in object members as unknown",
+      "branch": "predictable/agent/20261221074818-push-a475/render-own-props",
+      "sha": "47c49b513aea58872900a9c7e36039d8389b9252",
+      "files": [
+        "scripts/render/core.mjs",
+        "src/runtime/tag-check.test.tsx"
+      ]
+    }
+  ],
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "startedAt": "2026-12-21T08:09:00.745Z",
+  "updatedAt": "2026-12-21T08:09:00.745Z"
+}
