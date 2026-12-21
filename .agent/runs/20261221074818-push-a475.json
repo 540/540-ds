@@ -281,6 +281,20 @@
       "detail": "cd tmp/tmp.U7vUmJEHv4 && cat > fields.js <<'EOF'",
       "tool": "toolu_01JbU9jjKpMizu4HZruUZmpT",
       "description": "Rewrite the reproduction with a helper reading the looked-up type, and report again"
+    },
+    {
+      "at": "2026-12-21T07:52:23.213Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01HnMDFAzJJqpJqEHDTy46QT",
+      "description": "Use own-property checks for prop and field lookups, then run the render tests"
+    },
+    {
+      "at": "2026-12-21T07:52:38.839Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff package-lock.json",
+      "tool": "toolu_01RyDsSukafdswt6m8nUDaWW",
+      "description": "Inspect and restore the unrelated lockfile change, typecheck, read fix-check usage"
     }
   ],
   "commands": [
@@ -341,15 +355,15 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:51:27.072Z",
+    "at": "2026-12-21T07:52:38.840Z",
     "base": "ffd295db7fefb9f3a7042d3d5ec2dff63f2a46bb",
     "files": [
       {
-        "filename": "package-lock.json",
+        "filename": "scripts/render/core.mjs",
         "status": "modified",
-        "additions": 0,
-        "deletions": 42,
-        "patch": "@@ -1430,9 +1430,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1450,9 +1447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1470,9 +1464,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1490,9 +1481,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1510,9 +1498,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1530,9 +1515,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1550,9 +1532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1570,9 +1549,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2471,9 +2447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2491,9 +2464,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2511,9 +2481,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2531,9 +2498,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2551,9 +2515,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2571,9 +2532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [",
+        "additions": 4,
+        "deletions": 4,
+        "patch": "@@ -240,8 +240,8 @@ function resolveComponent(node, ctx, env) {\n \n   for (const attr of node.attrs) {\n     const prop = camel(attr.name);\n-    if (attr.name !== kebab(prop) || !(prop in spec.props) || prop === 'children') {\n-      const hint = kebab(attr.name) in spec.props || camel(kebab(attr.name)) in spec.props ? ` (write it as ${kebab(attr.name)})` : '';\n+    if (attr.name !== kebab(prop) || !Object.hasOwn(spec.props, prop) || prop === 'children') {\n+      const hint = Object.hasOwn(spec.props, kebab(attr.name)) || Object.hasOwn(spec.props, camel(kebab(attr.name))) ? ` (write it as ${kebab(attr.name)})` : '';\n       errors.push(`${attr.at}: ${label} has no attribute \"${attr.name}\"${hint}; it takes: ${attrNames()}`);\n       continue;\n     }\n@@ -265,7 +265,7 @@ function resolveComponent(node, ctx, env) {\n       continue;\n     }\n     const prop = camel(slotAttr.value);\n-    const type = spec.props[prop]?.type;\n+    const type = Object.hasOwn(spec.props, prop) ? spec.props[prop].type : undefined;\n     const isList = type?.array === 'node';\n     if (slotAttr.value !== kebab(prop) || !(type === 'node' || isList) || prop === 'children') {\n       const slots = Object.entries(spec.props).filter(([p, d]) => p !== 'children' && (d.type === 'node' || d.type?.array === 'node')).map(([p]) => kebab(p));\n@@ -351,7 +351,7 @@ function fromJson(value, type, label, at, env) {\n     if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new TagError(`${label} is an object (${describe(type)})`);\n     const out = {};\n     for (const [key, item] of Object.entries(value)) {\n-      if (type.object && !(key in type.object)) throw new TagError(`${label} has no field \"${key}\"; it takes: ${Object.keys(type.object).join(', ')}`);\n+      if (type.object && !Object.hasOwn(type.object, key)) throw new TagError(`${label} has no field \"${key}\"; it takes: ${Object.keys(type.object).join(', ')}`);\n       out[key] = fromJson(item, type.record ?? type.object[key], `${label}.${key}`, at, env);\n     }\n     for (const key of type.required ?? []) if (!(key in value)) throw new TagError(`${label} needs the field \"${key}\"`);",
         "patchTruncated": false
       },
       {
@@ -392,5 +406,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:48:19.119Z",
-  "updatedAt": "2026-12-21T07:52:14.559Z"
+  "updatedAt": "2026-12-21T07:52:39.559Z"
 }
