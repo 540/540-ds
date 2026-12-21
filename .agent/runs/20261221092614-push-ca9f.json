@@ -156,6 +156,34 @@
       "detail": "cat src/components/atoms/SocialIcon/types.ts; grep -n \"network\"…",
       "tool": "toolu_01JLUaCUmwbuK8fGFjLir8My",
       "description": "Inspect SocialIcon network prop"
+    },
+    {
+      "at": "2026-12-21T09:28:30.014Z",
+      "verb": "Ran",
+      "detail": "grep -n \"social\\",
+      "tool": "toolu_0122Nzfi6inp6j9KiEGgpz2f",
+      "description": "Check whether SocialIcon is a tag and how tests get a manifest"
+    },
+    {
+      "at": "2026-12-21T09:28:33.121Z",
+      "verb": "Ran",
+      "detail": "sed -n 1,120p scripts/lib/tag-contract.mjs",
+      "tool": "toolu_01XZRwRHifsNfTjzmj8ynk1f",
+      "description": "Read how prop types map to tag types"
+    },
+    {
+      "at": "2026-12-21T09:28:36.241Z",
+      "verb": "Ran",
+      "detail": "grep -rnE \":\\s*string \\",
+      "tool": "toolu_01Tp7oBH1GzvzzrT9g3rpAVp",
+      "description": "Find props typed as a union with string"
+    },
+    {
+      "at": "2026-12-21T09:28:45.574Z",
+      "verb": "Ran",
+      "detail": "grep -rnE \"\\b0 \\",
+      "tool": "toolu_01FpVt6Lhc6YRwqKNNK8KPqP",
+      "description": "Look for numeric enums containing 0 and get line numbers"
     }
   ],
   "commands": [
@@ -251,5 +279,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:28:27.533Z"
+  "updatedAt": "2026-12-21T09:28:46.289Z"
 }
