@@ -406,6 +406,27 @@
       "detail": "cd …/work/540-ds/540-ds; '…/predictable-runtime-installed/bin/p…",
       "tool": "toolu_01K2bPUQ3o6Gj86aKuFq7M7c",
       "description": "Resubmit the missed-defect report from the repository root"
+    },
+    {
+      "at": "2026-12-21T07:35:51.267Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls -R tmp/tmp.6cGVr4IjOX; '…/predictab…",
+      "tool": "toolu_01L3qwYUSTQe5sLAvat9fyL8",
+      "description": "Resubmit naming the language explicitly"
+    },
+    {
+      "at": "2026-12-21T07:36:03.708Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=$(mktemp -d); mkdir -p $B/src $B/tes…",
+      "tool": "toolu_01VVKH4641sqmcr12Asohf8Q",
+      "description": "Write and report the inherited-key validation reproduction"
+    },
+    {
+      "at": "2026-12-21T07:36:16.157Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; C=$(mktemp -d); mkdir -p $C/src $C/tes…",
+      "tool": "toolu_0146kZLQTGRmUDqtJEZbqHmR",
+      "description": "Write and report the wrong-location reproduction"
     }
   ],
   "commands": [
@@ -669,5 +690,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:35:45.699Z"
+  "updatedAt": "2026-12-21T07:36:16.864Z"
 }
