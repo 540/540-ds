@@ -58,9 +58,11 @@ export function prepareTalk(source, { manifest, image, library, origin = 'docume
   }
 
   let title = '';
+  let titled = false;
   nodes = nodes.filter((node) => {
     if (node.type !== 'element' || node.name !== 'title') return true;
-    if (title) errors.push(`${node.at}: only one <title>`);
+    if (titled) errors.push(`${node.at}: only one <title>`);
+    titled = true;
     if (node.attrs.length || node.children.some((c) => c.type !== 'text')) errors.push(`${node.at}: <title> takes plain text only`);
     title = node.children.map((c) => c.value ?? '').join('').replace(/\s+/g, ' ').trim();
     return false;
