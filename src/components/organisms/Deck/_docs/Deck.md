@@ -33,7 +33,7 @@ Estas son las paradas **del recorrido**: dónde se detiene la flecha y cuántas 
 
 Al saltar a una parada se centra el **escenario**, no la caja de la sección. Un título de bloque con foto se alinea arriba, para que la foto asome debajo. El pie baja hasta el final del documento. Con `prefers-reduced-motion` el salto es instantáneo.
 
-El teclado no actúa mientras se escribe en un campo ni con un diálogo abierto.
+El teclado no actúa en un campo (texto, `select`, deslizador…) ni con un diálogo abierto. Con el foco en un botón, un `summary` o una casilla, Espacio pulsa ese control y la charla no avanza; las flechas, Av Pág / Re Pág, Inicio y Fin siguen navegando, así que quien presenta siempre tiene alternativa. En un enlace, Espacio avanza como en el resto de la página: el navegador no abre un enlace con Espacio.
 
 ## La rueda
 
@@ -76,7 +76,7 @@ Menu y NavMobile están las dos en el DOM y el CSS elige cuál se ve: medir en e
 ## Accesibilidad
 
 - La barra es `navigation` con nombre; el índice, un grupo de botones con nombre y `aria-current`.
-- El teclado y la rueda respetan los campos de texto y los diálogos; Ctrl + rueda sigue haciendo zoom.
+- El teclado y la rueda respetan los campos y los diálogos, y el teclado deja Espacio a los botones; Ctrl + rueda sigue haciendo zoom.
 - Foco visible en todo lo pulsable; las paradas no dibujan recuadro.
 - Todo el movimiento (barra, índice, scroll) se apaga con `prefers-reduced-motion`.
 
