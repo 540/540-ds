@@ -1,0 +1,30 @@
+{
+  "id": "20261221072111-pull-request-merged-67-c0cc",
+  "event": {
+    "kind": "pull-request-merged",
+    "number": 67,
+    "title": "Deck y Steps: Espacio sobre un botón o enlace lo pulsa",
+    "author": "CoSmOsHeaven",
+    "url": "https://github.com/540/540-ds/pull/67",
+    "ref": "main",
+    "sha": "8a3616078b0f033d295e20ea6b52442edeb92007",
+    "body": "Closes #29\n\n## Qué cambia\n- Nueva utilidad compartida `src/utils/keyTarget.ts`, usada por Deck y Steps, que dice dónde cae la tecla:\n  - **campo** (texto, `textarea`, `select`, `contenteditable`, deslizador, pestañas, menú…): la charla no toca ninguna tecla;\n  - **control** (`button`, `a[href]`, `summary`, `[role=button]`, `[role=link]`, checkbox…): Espacio pulsa el control y la charla no avanza; flechas, AvPág/RePág, Inicio y Fin siguen navegando;\n  - **otro sitio** (cuerpo, parada): como hasta ahora.\n- Deck sustituye su `editing()` por la utilidad.\n- Steps también: ahora respeta `select` (antes no) y ya no se queda con Espacio sobre un botón.\n- `_docs` de Deck y Steps actualizados.\n\nDecisión no cubierta por la issue: `input` de tipo botón/checkbox cuentan como control (las flechas navegan); pestañas, radios y menús como campo (ya usan las flechas).\n\n## Pruebas\n- Story `Teclado` (solo dev) con `play` en Deck y en Steps: Espacio y Mayús+Espacio fuera de un control, Espacio sobre un botón (el de tema en Deck), flechas sobre un botón y `select` dentro de Steps. Fallan sin el arreglo y pasan con él.\n- `tsc`, storybook, ssr, mcp y `build-mcp-metadata --strict` en verde.\n\nFuera de alcance: mover el foco o anunciar la parada al navegar.\n",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request merged is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-21T07:21:11.297Z",
+  "updatedAt": "2026-12-21T07:21:11.297Z"
+}
