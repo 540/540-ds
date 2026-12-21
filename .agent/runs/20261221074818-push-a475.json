@@ -295,6 +295,41 @@
       "detail": "cd …/work/540-ds/540-ds; git diff package-lock.json",
       "tool": "toolu_01RyDsSukafdswt6m8nUDaWW",
       "description": "Inspect and restore the unrelated lockfile change, typecheck, read fix-check usage"
+    },
+    {
+      "at": "2026-12-21T07:52:45.093Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; timeout 1200 '…/predictable-r…",
+      "tool": "toolu_011bdX88kK3RTsmx1c4YG9QD",
+      "description": "Run the fix verdict to check the change added no findings"
+    },
+    {
+      "at": "2026-12-21T07:52:48.192Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; timeout 1200 '…/predictable-runtime-in…",
+      "tool": "toolu_01Vq9xn1zhvoGBEvHCjr41KV",
+      "description": "Run the fix verdict on resolveComponent"
+    },
+    {
+      "at": "2026-12-21T07:52:51.305Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; timeout 1200 '…/predictable-runtime-in…",
+      "tool": "toolu_014X522wAjennx9pB85yK6za",
+      "description": "Run the fix verdict on resolveComponent's throw category"
+    },
+    {
+      "at": "2026-12-21T07:52:54.421Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_014BMgSZwJsZ3XT2mAaR4dNY",
+      "description": "Record the fix-check baseline on the old code, restore the fix, and get the verdict"
+    },
+    {
+      "at": "2026-12-21T07:53:06.959Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git status --short; '…/predictable-run…",
+      "tool": "toolu_01GzVjfWP7bHyCXGek6wFevv",
+      "description": "Propose the fix with its proving test for candidate c1"
     }
   ],
   "commands": [
@@ -355,7 +390,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:52:38.840Z",
+    "at": "2026-12-21T07:52:57.575Z",
     "base": "ffd295db7fefb9f3a7042d3d5ec2dff63f2a46bb",
     "files": [
       {
@@ -406,5 +441,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:48:19.119Z",
-  "updatedAt": "2026-12-21T07:52:39.559Z"
+  "updatedAt": "2026-12-21T07:53:07.735Z"
 }
