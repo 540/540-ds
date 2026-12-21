@@ -323,6 +323,15 @@ describe('renderTalk', () => {
     expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
   });
 
+  it('rejects a numeric character reference past the last code point with a TagError naming it and its position', async () => {
+    for (const reference of ['&#x110000;', '&#1114112;']) {
+      const message = await problems(`<rev-text>Uno ${reference} dos</rev-text>`);
+      expect(message).toContain('test has 1 problem');
+      expect(message).toContain(`test 1:11: invalid character reference ${reference}`);
+    }
+    expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\u{10FFFF}A');
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
