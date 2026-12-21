@@ -42,7 +42,56 @@
       ]
     }
   ],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2026-12-21T07:33:14.605Z",
+      "text": "Deck story flaked on main (docs-only commit); re-running the failed job once"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-21T07:32:55.935Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.log…",
+      "tool": "toolu_016To2okEG8YTXCRmrEBb3Ra",
+      "description": "Start background sync; read the failed job log"
+    },
+    {
+      "at": "2026-12-21T07:32:59.062Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 300,360p src/components/organis…",
+      "tool": "toolu_01WTuwmihxoFChoLWK9MGJWR",
+      "description": "Read the failing story and recent runs on main"
+    },
+    {
+      "at": "2026-12-21T07:33:05.277Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show --stat --format=%s HEAD",
+      "tool": "toolu_01RwNDFQYAWzxGmeHXiQfzmj",
+      "description": "Check which non-spec files the last commit changed"
+    },
+    {
+      "at": "2026-12-21T07:33:08.377Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git show --stat --format= HEAD",
+      "tool": "toolu_01BkN4vTHK5EvAZh9cmEyRZA",
+      "description": "List changed files that are not spec pages"
+    },
+    {
+      "at": "2026-12-21T07:33:11.489Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01CVHcbqrFwgvB6QfYgAUCWX",
+      "description": "Notify and re-run only the failed job"
+    },
+    {
+      "at": "2026-12-21T07:33:14.605Z",
+      "verb": "Ran",
+      "detail": "cat > tmp/tmp.XX6jTF37/reply.json <<'EOF'",
+      "tool": "toolu_015SQhpPb8LLmMqrBuCphWAE",
+      "description": "Write the session reply"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -143,42 +192,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:31:56.284Z",
-  "updatedAt": "2026-12-21T07:33:13.360Z",
-  "steps": [
-    {
-      "at": "2026-12-21T07:32:55.935Z",
-      "verb": "Ran",
-      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.log…",
-      "tool": "toolu_016To2okEG8YTXCRmrEBb3Ra",
-      "description": "Start background sync; read the failed job log"
-    },
-    {
-      "at": "2026-12-21T07:32:59.062Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; sed -n 300,360p src/components/organis…",
-      "tool": "toolu_01WTuwmihxoFChoLWK9MGJWR",
-      "description": "Read the failing story and recent runs on main"
-    },
-    {
-      "at": "2026-12-21T07:33:05.277Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; git show --stat --format=%s HEAD",
-      "tool": "toolu_01RwNDFQYAWzxGmeHXiQfzmj",
-      "description": "Check which non-spec files the last commit changed"
-    },
-    {
-      "at": "2026-12-21T07:33:08.377Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; git show --stat --format= HEAD",
-      "tool": "toolu_01BkN4vTHK5EvAZh9cmEyRZA",
-      "description": "List changed files that are not spec pages"
-    },
-    {
-      "at": "2026-12-21T07:33:11.489Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_01CVHcbqrFwgvB6QfYgAUCWX",
-      "description": "Notify and re-run only the failed job"
-    }
-  ]
+  "updatedAt": "2026-12-21T07:33:15.641Z"
 }
