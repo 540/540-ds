@@ -441,6 +441,13 @@
       "detail": "cd …/work/540-ds/540-ds; cp src/render.test.ts tmp/all.render.t…",
       "tool": "toolu_017YPAwUBRYFtqBEQ3VVGM2e",
       "description": "Save the full test file and reset the test files to start the stack"
+    },
+    {
+      "at": "2026-12-21T07:36:53.762Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_0198BgSQhM4NiDMKoWnMXHzu",
+      "description": "Add the c1 test, fix the own-prop check, run the render suite"
     }
   ],
   "commands": [
@@ -501,17 +508,9 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:34:24.862Z",
+    "at": "2026-12-21T07:36:53.763Z",
     "base": "309f72820ac5ef91141345dc933efd0c6b3900f9",
     "files": [
-      {
-        "filename": "mcp/server.test.ts",
-        "status": "modified",
-        "additions": 6,
-        "deletions": 0,
-        "patch": "@@ -179,6 +179,12 @@ describe('tools', () => {\n     expect(result.body).toContain('Button');\n   });\n \n+  it('get-component suggests no names for a query with nothing to match', async () => {\n+    const result = await call('get-component', { component: '<rev->' });\n+    expect(result.isError).toBe(true);\n+    expect(result.body).not.toContain('Did you mean');\n+  });\n+\n   it('get-component-docs returns the sheet in Markdown', async () => {\n     const { body } = await call('get-component-docs', { component: 'Button' });\n     expect(body).toMatch(/^# Button/);",
-        "patchTruncated": false
-      },
       {
         "filename": "package-lock.json",
         "status": "modified",
@@ -521,11 +520,19 @@
         "patchTruncated": false
       },
       {
+        "filename": "scripts/render/core.mjs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 2,
+        "patch": "@@ -240,8 +240,9 @@ function resolveComponent(node, ctx, env) {\n \n   for (const attr of node.attrs) {\n     const prop = camel(attr.name);\n-    if (attr.name !== kebab(prop) || !(prop in spec.props) || prop === 'children') {\n-      const hint = kebab(attr.name) in spec.props || camel(kebab(attr.name)) in spec.props ? ` (write it as ${kebab(attr.name)})` : '';\n+    // Own props only: a name every object inherits (constructor, to-string, __proto__) is not a prop\n+    if (attr.name !== kebab(prop) || !Object.hasOwn(spec.props, prop) || prop === 'children') {\n+      const hint = Object.hasOwn(spec.props, kebab(attr.name)) || Object.hasOwn(spec.props, camel(kebab(attr.name))) ? ` (write it as ${kebab(attr.name)})` : '';\n       errors.push(`${attr.at}: ${label} has no attribute \"${attr.name}\"${hint}; it takes: ${attrNames()}`);\n       continue;\n     }",
+        "patchTruncated": false
+      },
+      {
         "filename": "src/render.test.ts",
         "status": "modified",
-        "additions": 22,
+        "additions": 8,
         "deletions": 0,
-        "patch": "@@ -332,6 +332,23 @@ describe('renderTalk', () => {\n     expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\\u{10FFFF}A');\n   });\n \n+  it('rejects an attribute named like a property every object inherits as an unknown attribute', async () => {\n+    for (const name of ['constructor', 'to-string', '__proto__']) {\n+      const message = await problems(`<rev-text ${name}=\"a\">Uno</rev-text>`);\n+      expect(message).toContain('test has 1 problem');\n+      expect(message).toContain(`<rev-text> has no attribute \"${name}\"`);\n+    }\n+  });\n+\n+  it('refuses an attribute whose prop has no type in the manifest with a TagError, never a TypeError', async () => {\n+    await expect(render(`<rev-text value-of=\"a\">Uno</rev-text>`)).rejects.toBeInstanceOf(TagError);\n+  });\n+\n+  it('rejects a JSON field named like a property every object inherits as a field the type does not have', async () => {\n+    const message = await problems(`<rev-block-title id=\"b\" ordinal=\"01\" title=\"Uno\" photo='{\"src\":\"textura-fachada-lamas.webp\",\"alt\":\"A\",\"constructor\":\"x\"}'></rev-block-title>`);\n+    expect(message).toContain('has no field \"constructor\"');\n+  });\n+\n   it('rejects what would not work offline', async () => {\n     expect(await problems(`<rev-image src=\"https://example.com/a.webp\" alt=\"a\"></rev-image>`)).toContain('remote image');\n     expect(await problems(`<rev-image src=\"no-such-photo.webp\" alt=\"a\"></rev-image>`)).toContain('image not found');\n@@ -417,6 +434,11 @@ ${tags}\n     expect(wrapped.html).toBe(plain.html);\n   });\n \n+  it('points to the stray content outside the runtime block even when a comment sits inside it', async () => {\n+    const message = await problems(`<html>\\n\\n  hi <!-- c --> there\\n<script type=\"text/rev\"><rev-text>Uno</rev-text></script>\\n`);\n+    expect(message).toContain('test 3:3: with a <script type=\"text/rev\">');\n+  });\n+\n   it('takes the language from data-lang unless the caller sets one', async () => {\n     expect((await render(runtimePage(STATIC_TALK, ' data-lang=\"en\"'))).html).toContain('<html lang=\"en\">');\n     expect((await renderTalk(runtimePage(STATIC_TALK, ' data-lang=\"en\"'), { pieces, baseDir, lang: 'fr' })).html).toContain('<html lang=\"fr\">');",
+        "patch": "@@ -332,6 +332,14 @@ describe('renderTalk', () => {\n     expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\\u{10FFFF}A');\n   });\n \n+  it('rejects an attribute named like a property every object inherits as an unknown attribute', async () => {\n+    for (const name of ['constructor', 'to-string', '__proto__']) {\n+      const message = await problems(`<rev-text ${name}=\"a\">Uno</rev-text>`);\n+      expect(message).toContain('test has 1 problem');\n+      expect(message).toContain(`<rev-text> has no attribute \"${name}\"`);\n+    }\n+  });\n+\n   it('rejects what would not work offline', async () => {\n     expect(await problems(`<rev-image src=\"https://example.com/a.webp\" alt=\"a\"></rev-image>`)).toContain('remote image');\n     expect(await problems(`<rev-image src=\"no-such-photo.webp\" alt=\"a\"></rev-image>`)).toContain('image not found');",
         "patchTruncated": false
       },
       {
@@ -704,5 +711,6 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:36:41.986Z"
+  "updatedAt": "2026-12-21T07:37:10.137Z",
+  "stepsDropped": 1
 }
