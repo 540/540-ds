@@ -114,21 +114,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-21T09:36:33.674Z",
-  "updatedAt": "2026-12-21T09:37:34.628Z",
-  "steps": [],
+  "notices": [
+    {
+      "at": "2026-12-21T09:37:40.193Z",
+      "text": "#140 CI failed installing Chromium (apt 403 from packages.microsoft.com); checking whether it is infra"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -200,5 +191,34 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-21T09:36:33.674Z",
+  "updatedAt": "2026-12-21T09:37:41.175Z",
+  "steps": [
+    {
+      "at": "2026-12-21T09:37:37.039Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.log…",
+      "tool": "toolu_01GC916HC6CLpe6ge8XbPZDM",
+      "description": "Start background sync, notify, and list recent CI runs to see if the failure is widespread"
+    },
+    {
+      "at": "2026-12-21T09:37:40.193Z",
+      "verb": "Ran",
+      "detail": "gh run rerun 50771372404 --failed && echo ok",
+      "tool": "toolu_01KLT39WRm3QSBF5SRgpKmZV",
+      "description": "Rerun the failed PR checks job on #140, since the failure was a transient apt 403"
+    }
+  ]
 }
