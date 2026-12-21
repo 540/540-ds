@@ -9,7 +9,7 @@ predictable: spec
 <!-- predictable:module-summary=Provides a get-patterns function that exposes pattern data from the shared module, likely backing an MCP tool for querying design patterns. -->
 **Areas:** MCP Tools
 
-`get-patterns.ts` — Get-patterns. No requirements recorded yet.
+getPatterns defines the MCP tool get-patterns, whose input is pieceType ('talk' by default) and an optional need. Its handler returns an error result 'No patterns for "<pieceType>".' when the piece type has no template or its template has no patterns. Otherwise it splits need, with accents removed and lowercased, on whitespace into terms longer than two characters, and keeps the patterns whose need and piece, folded the same way, contain any of the terms (all patterns when there are no terms). It returns as JSON the pieceType and the kept patterns, adding hint 'No pattern matched. Call get-patterns without need to see them all.' when none is kept.
 
 ### Declarations
 
