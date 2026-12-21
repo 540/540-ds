@@ -450,6 +450,7 @@
       "description": "Add the c1 test, fix the own-prop check, run the render suite"
     }
   ],
+  "stepsDropped": 5,
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -508,7 +509,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:36:53.763Z",
+    "at": "2026-12-21T07:37:28.085Z",
     "base": "309f72820ac5ef91141345dc933efd0c6b3900f9",
     "files": [
       {
@@ -711,6 +712,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:37:10.137Z",
-  "stepsDropped": 1
+  "updatedAt": "2026-12-21T07:37:28.781Z"
 }
