@@ -1,3 +1,9 @@
 {
-  "claims": {}
+  "claims": {
+    "ffd295db7fefb9f3a7042d3d5ec2dff63f2a46bb:sync": {
+      "at": "2026-12-21T07:29:46.739Z",
+      "by": "c9072ff0-7283-43a5-a484-5caacebaf01e",
+      "until": "2026-12-21T07:39:46.739Z"
+    }
+  }
 }
