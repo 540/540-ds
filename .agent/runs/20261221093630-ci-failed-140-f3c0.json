@@ -1,0 +1,131 @@
+{
+  "id": "20261221093630-ci-failed-140-f3c0",
+  "event": {
+    "kind": "ci-failed",
+    "number": 140,
+    "title": "PR checks",
+    "author": "predictable-code[bot]",
+    "url": "https://github.com/540/540-ds/actions/runs/50771372404",
+    "ref": "predictable/agent/20261221092614-push-ca9f/render-surrogate-refs",
+    "sha": "1ae3b3bc2f9a8c5a867f48099f29ee912f1be39e",
+    "body": "Failed job 156674629642: PR checks (failed steps: Install Chromium for the Storybook tests)\n… (the first 28086 characters left out)\n6399582Z   /* fire events that update state */\n2026-12-21T09:35:55.6399887Z });\n2026-12-21T09:35:55.6400116Z /* assert on the output */\n2026-12-21T09:35:55.6400287Z \n2026-12-21T09:35:55.6400870Z This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act\n2026-12-21T09:35:55.6402091Z \n2026-12-21T09:35:55.6443032Z  ✓  ssr  src/components/pageBlocks.dom.test.tsx (4 tests) 156ms\n2026-12-21T09:35:55.8001545Z  ✓  ssr  src/components/pageBlocks.test.tsx (6 tests) 26ms\n2026-12-21T09:35:56.3068094Z  ✓  ssr  src/components/defaults.test.tsx (6 tests) 22ms\n2026-12-21T09:35:56.3638707Z  ✓  ssr  src/components/organisms/Deck/Deck.test.tsx (4 tests) 421ms\n2026-12-21T09:35:57.7051843Z  ✓  ssr  src/components/problemsPanel.dom.test.tsx (3 tests) 150ms\n2026-12-21T09:35:58.0450236Z  ✓  ssr  src/components/talkTemplate.test.tsx (5 tests) 403ms\n2026-12-21T09:35:58.0918153Z  ✓  ssr  src/components/chartTones.test.tsx (2 tests) 6ms\n2026-12-21T09:36:06.1824905Z  ✓  ssr  src/ssr.test.tsx (714 tests) 7785ms\n2026-12-21T09:36:06.1909879Z \n2026-12-21T09:36:06.1916488Z  Test Files  11 passed (11)\n2026-12-21T09:36:06.1922753Z       Tests  779 passed (779)\n2026-12-21T09:36:06.1923507Z    Start at  09:35:53\n2026-12-21T09:36:06.1927925Z    Duration  12.27s (tests 48%, transform 15%, import 15%, setup 12%, environment 9%)\n2026-12-21T09:36:06.1964992Z \n2026-12-21T09:36:06.2781609Z ##[group]Run npm run test:islands\n2026-12-21T09:36:06.2781977Z npm run test:islands\n2026-12-21T09:36:06.2817645Z shell: /usr/bin/bash -e {0}\n2026-12-21T09:36:06.2817954Z ##[endgroup]\n2026-12-21T09:36:06.3843618Z \n2026-12-21T09:36:06.3844656Z > @540deg/ds@0.2.2 test:islands\n2026-12-21T09:36:06.3845367Z > vitest run --project=islands\n2026-12-21T09:36:06.3845712Z \n2026-12-21T09:36:07.7380194Z \n2026-12-21T09:36:07.7384626Z  RUN  v5.0.5 /home/runner/work/540-ds/540-ds\n2026-12-21T09:36:07.7385296Z \n2026-12-21T09:36:09.3286976Z  ✓  islands  src/runtime/parse-limits.test.tsx (2 tests) 8ms\n2026-12-21T09:36:09.3676985Z  ✓  islands  src/runtime/server.test.tsx (9 tests) 13ms\n2026-12-21T09:36:20.4737340Z  ✓  islands  src/islands.test.tsx (404 tests) 4712ms\n2026-12-21T09:36:20.4803675Z \n2026-12-21T09:36:20.4809071Z  Test Files  3 passed (3)\n2026-12-21T09:36:20.4811149Z       Tests  415 passed (415)\n2026-12-21T09:36:20.4812183Z    Start at  09:36:07\n2026-12-21T09:36:20.4817770Z    Duration  12.74s (transform 53%, tests 31%, import 9%, setup 7%)\n2026-12-21T09:36:20.4836574Z \n2026-12-21T09:36:20.6009162Z ##[group]Run npx playwright install --with-deps chromium\n2026-12-21T09:36:20.6009696Z npx playwright install --with-deps chromium\n2026-12-21T09:36:20.6044948Z shell: /usr/bin/bash -e {0}\n2026-12-21T09:36:20.6045224Z ##[endgroup]\n2026-12-21T09:36:21.3670218Z Installing dependencies...\n2026-12-21T09:36:21.3749203Z Switching to root user to install dependencies...\n2026-12-21T09:36:21.4767950Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]\n2026-12-21T09:36:21.5003721Z Err:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease\n2026-12-21T09:36:21.5004825Z   403  Forbidden [IP: 13.107.246.40 443]\n2026-12-21T09:36:21.5127486Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease\n2026-12-21T09:36:21.5151006Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]\n2026-12-21T09:36:21.5204855Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]\n2026-12-21T09:36:21.5223500Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]\n2026-12-21T09:36:21.5535140Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]\n2026-12-21T09:36:21.5798111Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]\n2026-12-21T09:36:21.5807791Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]\n2026-12-21T09:36:21.5980476Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]\n2026-12-21T09:36:21.5981793Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]\n2026-12-21T09:36:21.5983276Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]\n2026-12-21T09:36:21.5984959Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]\n2026-12-21T09:36:21.6008039Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]\n2026-12-21T09:36:21.6102550Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]\n2026-12-21T09:36:21.6117542Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]\n2026-12-21T09:36:21.6551641Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]\n2026-12-21T09:36:21.6568022Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]\n2026-12-21T09:36:21.6578002Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]\n2026-12-21T09:36:21.6588539Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]\n2026-12-21T09:36:24.7784962Z Reading package lists...\n2026-12-21T09:36:24.7918613Z E: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  403  Forbidden [IP: 13.107.246.40 443]\n2026-12-21T09:36:24.7920525Z E: The repository 'https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease' is no longer signed.\n2026-12-21T09:36:24.7943486Z Failed to install browsers\n2026-12-21T09:36:24.7944051Z Error: Installation process exited with code: 100\n2026-12-21T09:36:24.8236969Z ##[error]Process completed with exit code 1.\n2026-12-21T09:36:24.8398792Z Post job cleanup.\n2026-12-21T09:36:24.9278701Z [command]/usr/bin/git version\n2026-12-21T09:36:24.9319357Z git version 2.56.1\n2026-12-21T09:36:24.9362016Z Temporarily overriding HOME='/home/runner/work/_temp/a0126377-fde7-43b8-8929-c7fd6293f1ed' before making global git config changes\n2026-12-21T09:36:24.9363669Z Adding repository directory to the temporary git global config as a safe directory\n2026-12-21T09:36:24.9369376Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/540-ds/540-ds\n2026-12-21T09:36:24.9411787Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n2026-12-21T09:36:24.9447820Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n2026-12-21T09:36:24.9732351Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\n2026-12-21T09:36:24.9758210Z http.https://github.com/.extraheader\n2026-12-21T09:36:24.9770487Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader\n2026-12-21T09:36:24.9805672Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"\n2026-12-21T09:36:25.0097124Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:\n2026-12-21T09:36:25.0136762Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\n2026-12-21T09:36:25.0560979Z Cleaning up orphan processes\n2026-12-21T09:36:25.0952771Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\n",
+    "defaultBranch": "main"
+  },
+  "state": "running",
+  "reason": null,
+  "instructions": {
+    "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. To verify part of the code with an external tool (a model checker, a prover, a property checker), read `predictable tools guide` and hold the tool to the repository with `predictable tools check` before proposing it. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never open a pull request as a draft and never turn one into a draft, unless the person who started this session asked for a draft in it. Unfinished work is pushed with `predictable agent push` and continued; it is proposed when it is done. A red — a reproduction or catalogue case that fails until its fix exists — is never proposed alone: it travels in the same pull request as the fix that turns it green, and a defect-catalogue case travels with the IL its front end generates for it (`make gen-defect-catalogue LANGS=<language>`). Never merge. A check failed on one of your own pull requests. Read the failed jobs and their logs (below, and `gh run view --log-failed`), find why, fix it in the working tree, check that the project still builds and that Predictable Code reports nothing new, and push the fix to this same branch with `predictable agent push`. Never force-push, never rebase, and change nothing the failure does not need. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
+    "person": ""
+  },
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "labels": [
+    "bug",
+    "dependencies",
+    "documentation",
+    "duplicate",
+    "enhancement",
+    "good first issue",
+    "help wanted",
+    "invalid",
+    "javascript",
+    "merging",
+    "question",
+    "wontfix"
+  ],
+  "openPullRequests": [
+    {
+      "number": 140,
+      "title": "fix(render): reject character references to surrogate code points",
+      "branch": "predictable/agent/20261221092614-push-ca9f/render-surrogate-refs",
+      "sha": "1ae3b3bc2f9a8c5a867f48099f29ee912f1be39e",
+      "files": [
+        "scripts/render/parse.mjs",
+        "src/runtime/parse-limits.test.tsx"
+      ]
+    },
+    {
+      "number": 139,
+      "title": "fix(render): reject a second <title> after an empty first one",
+      "branch": "predictable/agent/20261221092614-push-ca9f/render-duplicate-title",
+      "sha": "b658a2a07288d62171a7c7b018d4ba91d9fe5541",
+      "files": [
+        "scripts/render/core.mjs",
+        "src/runtime/render-limits.test.tsx"
+      ]
+    },
+    {
+      "number": 137,
+      "title": "docs(specs): describe mcp/piece-types.ts, with a test",
+      "branch": "predictable/agent/20261221080326-push-3a9b/piece-types-spec",
+      "sha": "d08ca084e0824496d6f9c951f813f4effccb3746",
+      "files": [
+        "mcp/piece-types.test.ts",
+        "specs/mcp/piece-types.ts.spec.md"
+      ]
+    },
+    {
+      "number": 136,
+      "title": "docs(specs): describe checkSpelling, with direct tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/spelling-spec",
+      "sha": "5b372381c34e939aa7cf086c5957c45a5392bb27",
+      "files": [
+        "scripts/render/spelling.d.mts",
+        "specs/scripts/render/spelling.mjs.spec.md",
+        "src/render.test.ts"
+      ]
+    },
+    {
+      "number": 135,
+      "title": "docs(specs): describe createServer and handleMcpRequest, with tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/mcp-server-http-specs",
+      "sha": "6c05069d1d4ad642de5f07a63725610ec84d9dbd",
+      "files": [
+        "mcp/transport.test.ts",
+        "specs/mcp/http.ts.spec.md",
+        "specs/mcp/server.ts.spec.md"
+      ]
+    },
+    {
+      "number": 134,
+      "title": "docs(specs): describe the MCP tool specs, with handler tests",
+      "branch": "predictable/agent/20261221080326-push-3a9b/mcp-tool-specs",
+      "sha": "33869b185507092835c5d530bcd73cf98bad766f",
+      "files": [
+        "mcp/tools/handlers.test.ts",
+        "specs/mcp/tools/get-design-guide.ts.spec.md",
+        "specs/mcp/tools/get-patterns.ts.spec.md",
+        "specs/mcp/tools/get-rules.ts.spec.md",
+        "specs/mcp/tools/get-template.ts.spec.md",
+        "specs/mcp/tools/get-tokens.ts.spec.md",
+        "specs/mcp/tools/index.ts.spec.md",
+        "specs/mcp/tools/list-components.ts.spec.md",
+        "specs/mcp/tools/list-templates.ts.spec.md",
+        "specs/mcp/tools/search-components.ts.spec.md",
+        "specs/mcp/tools/search-images.ts.spec.md"
+      ]
+    },
+    {
+      "number": 133,
+      "title": "fix(render): reject attributes named like built-in object members as unknown",
+      "branch": "predictable/agent/20261221074818-push-a475/render-own-props",
+      "sha": "47c49b513aea58872900a9c7e36039d8389b9252",
+      "files": [
+        "scripts/render/core.mjs",
+        "src/runtime/tag-check.test.tsx"
+      ]
+    }
+  ],
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "startedAt": "2026-12-21T09:36:33.674Z",
+  "updatedAt": "2026-12-21T09:36:33.674Z"
+}
