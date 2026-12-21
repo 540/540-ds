@@ -1,0 +1,30 @@
+{
+  "id": "20261221091957-pull-request-opened-138-fe1e",
+  "event": {
+    "kind": "pull-request-opened",
+    "number": 138,
+    "title": "Release 0.2.2",
+    "author": "Ignarts",
+    "url": "https://github.com/540/540-ds/pull/138",
+    "ref": "release/v0.2.2",
+    "sha": "30241d7c73fb9067db03db38cc1bbee3fde88336",
+    "body": "Sube la versión de \\`@540deg/ds\\` a **0.2.2** para publicar en npm los 76 commits mergeados en \\`main\\` desde \\`v0.2.1\\`.\n\n- \\`package.json\\` y \\`package-lock.json\\`: 0.2.1 → 0.2.2.\n- El lockfile también pierde los campos \\`libc\\` de algunas dependencias opcionales (\\`@rollup/rollup-linux-*\\`…), por la versión de npm local. No cambia ningún paquete.\n\nDespués del merge: \\`git tag v0.2.2 && git push origin v0.2.2\\` sobre \\`main\\` para lanzar *Publish to npm*. La skill 540-ds usa \\`@latest\\`, así que la recoge sola.",
+    "defaultBranch": "main"
+  },
+  "state": "not-acted",
+  "reason": "Pull request opened is not an event the agent reacts to",
+  "instructions": {
+    "agent": "",
+    "person": ""
+  },
+  "labels": null,
+  "openPullRequests": null,
+  "notices": [],
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "startedAt": "2026-12-21T09:19:57.294Z",
+  "updatedAt": "2026-12-21T09:19:57.294Z"
+}
