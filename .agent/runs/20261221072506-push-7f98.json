@@ -164,6 +164,41 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_01Um7WKDxjCqxv2kLuCkjkkY",
       "description": "Describe and file every undescribed spec"
+    },
+    {
+      "at": "2026-12-21T07:26:53.935Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P specs --h…",
+      "tool": "toolu_019LbECtrn5npsXdzJcfHMYb",
+      "description": "Read specs commands and group undescribed files by name"
+    },
+    {
+      "at": "2026-12-21T07:26:57.028Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P specs --h…",
+      "tool": "toolu_01UEAH7TdcTWqc3Q4UzUDFfg",
+      "description": "Read remaining spec subcommands and spec history"
+    },
+    {
+      "at": "2026-12-21T07:27:00.126Z",
+      "verb": "Ran",
+      "detail": "sleep 120; cat tmp/checks123.txt",
+      "tool": "toolu_01HQCD5zKrfcc1hRePfhMfu1",
+      "description": "Wait for #123's CI checks"
+    },
+    {
+      "at": "2026-12-21T07:29:04.441Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; gh pr view 1…",
+      "tool": "toolu_011T6xPfn1XiA2c6cxgGxg6E",
+      "description": "Merge the approved, green #123"
+    },
+    {
+      "at": "2026-12-21T07:29:04.442Z",
+      "verb": "Ran",
+      "detail": "gh pr view 123 --json state,mergedAt,mergedBy --jq '.state+\" \"+…",
+      "tool": "toolu_01KgoJrg2YoewVZkcbt9AKHA",
+      "description": "See why #123 is no longer open"
     }
   ],
   "commands": [
@@ -428,5 +463,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:25:08.315Z",
-  "updatedAt": "2026-12-21T07:26:51.343Z"
+  "updatedAt": "2026-12-21T07:29:05.094Z"
 }
