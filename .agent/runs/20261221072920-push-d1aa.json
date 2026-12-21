@@ -54,6 +54,18 @@
     {
       "at": "2026-12-21T07:35:18.148Z",
       "text": "4 candidates proved; reporting them as missed defects"
+    },
+    {
+      "at": "2026-12-21T07:39:23.478Z",
+      "text": "4 missed render defects proved (c1-c4, scripts/render/core.mjs). The proposal runner cannot run tests in the render vitest project (its globalSetup spawns build-pieces). How should I ship the fixes?",
+      "question": {
+        "id": "q2110238079906",
+        "options": [
+          "Add a small 'render-core' vitest project (no globalSetup) with unit tests of core.mjs, and propose the 4 fixes",
+          "Don't fix (Maintainer role): open one issue with the 4 defects and their red tests"
+        ],
+        "multiple": false
+      }
     }
   ],
   "steps": [
@@ -450,7 +462,7 @@
       "description": "Add the c1 test, fix the own-prop check, run the render suite"
     }
   ],
-  "stepsDropped": 18,
+  "stepsDropped": 19,
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -712,5 +724,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:39:17.955Z"
+  "updatedAt": "2026-12-21T07:39:24.368Z"
 }
