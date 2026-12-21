@@ -132,6 +132,41 @@
       "detail": "cd …/work/540-ds/540-ds; grep -n \"invalid image path\\",
       "tool": "toolu_017BkJSdxm4V47zsTvK9JM3W",
       "description": "Find the existing tests of the three TagErrors"
+    },
+    {
+      "at": "2026-12-21T07:25:01.278Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 320,334p src/render.test.ts; py…",
+      "tool": "toolu_01RXczwsVmW3rasNk4ku7UAD",
+      "description": "Check the image test, then write the new spec description with the three TagErrors"
+    },
+    {
+      "at": "2026-12-21T07:25:04.389Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01XJWcyXgue4Vyzt96eAorLF",
+      "description": "Queue SPEC-544's new description and check the tree equals main"
+    },
+    {
+      "at": "2026-12-21T07:25:07.574Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; git diff specs/piece-rendering.spec.md",
+      "tool": "toolu_01PDDkCD6wrXP6XCvLxsw31w",
+      "description": "Review the spec diff and run the parser tests covering the new statements"
+    },
+    {
+      "at": "2026-12-21T07:25:11.867Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; timeout 600 npx vitest run --project=r…",
+      "tool": "toolu_01GfPbaND8AXZunyqmBFzbQN",
+      "description": "Run the render tests for the image-path and entity TagErrors"
+    },
+    {
+      "at": "2026-12-21T07:25:22.436Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; tail -c 600 tmp/sync.log; …/predictabl…",
+      "tool": "toolu_01RpuZSAARkjVb1XsELVjEoR",
+      "description": "Check the sync output, then push the merge and spec change to #124"
     }
   ],
   "commands": [
@@ -192,7 +227,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:24:54.946Z",
+    "at": "2026-12-21T07:25:07.573Z",
     "base": "5ef5d9d0a0b30ce128d835843925b2cbac39ebf9",
     "files": [
       {
@@ -244,11 +279,11 @@
         "patchTruncated": false
       },
       {
-        "filename": "specs/scripts/render/core.mjs.spec.md",
+        "filename": "specs/piece-rendering.spec.md",
         "status": "modified",
-        "additions": 6,
-        "deletions": 3,
-        "patch": "@@ -28,14 +28,14 @@ predictable: spec\n - `kebab`(`name`) — internal, no requirement inferred\n - `resolveNodes`(`nodes`, `ctx`, `env`) (internal), `resolveElement`(`node`, `ctx`, `env`), `resolveComponent`(`node`, `ctx`, `env`) — can be rejected with the error \"Error\" — it delegates to `fromAttr`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asNumber`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `markup`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `fromJson`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition\n - `fromAttr`(`raw`, `type`, `label`, `at`, `env`) — internal; can fail with the error `Error` when `raw` is null; can be rejected with the error \"Error\" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asNumber`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `markup`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `fromJson`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition\n-- `fromJson`(`value`, `type`, `label`, `at`, `env`) — internal; can fail with the error `Error`; can be rejected with the error \"Error\" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `markup`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `fromAttr`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asNumber`, which enforces that precondition\n+- `fromJson`(`value`, `type`, `label`, `at`, `env`) — internal; can fail with the error `Error`; can be rejected with the error \"Error\" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `markup`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `fromAttr`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asNumber`, which enforces that precondition — one of 16 conditions under which `fromJson` fails, and 6 of them are stated here\n - `markup`(`text`, `label`, `at`, `env`) — internal; can fail with the error `Error`; can be rejected with the error \"Error\" — it delegates to `fromAttr`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asImage`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asNumber`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `fromJson`, which enforces that precondition; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition\n - `asNumber`(`raw`, `label`) (internal), `asLibraryImage`(`id`, `label`, `env`) — can fail with the error `Error`\n - `asImage`(`value`, `label`, `env`) — internal; can fail with the error `Error`; can be rejected with the error \"Error\" — it delegates to `asLibraryImage`, which enforces that precondition\n - `describe`(`type`) — internal; `describe` can recurse forever along `array`\n - `closest`(`name`, `names`) — internal, no requirement inferred\n - `distance`(`a`, `b`) — internal, no requirement inferred\n-- `renderBody`(`nodes`, `_pattern`) — requires `includes`(`body`, \"<ds-mark\") returns false [verified]; `used` is a lazy sequence and is consumed twice\n+- `renderBody`(`nodes`, `_pattern`) — requires `includes`(`body`, \"<ds-mark\") returns false [verified]\n - `walk`(`nodes`, `visit`) — internal, no requirement inferred\n \n A `[verified]` requirement is one the operation checks itself. An `[informal]` one is one the analysis could not find the check for. A `[read-from-code]` one states what the code does and is not checked mechanically.\n@@ -116,6 +116,8 @@ Calling `asNumber` can fail with the error `Error`.\n \n #### core.extractTalk <!-- predictable:group -->\n \n+`core.extractTalk` — “A talk for the browser runtime keeps its tags inside <script type=\"text/rev\">, next to the script that loads the runtime.”\n+\n ##### REQ-0004 [implemented, read-from-code]\n `core.extractTalk` throws a `TagError` saying \"only one <script type='text/rev'> per page\" when `source` holds more than one `<script type=\"text/rev\">` block.\n \n@@ -333,6 +335,8 @@ Calling `markup` can be rejected with the error \"Error\" — it delegates to `asL\n \n #### core.prepareTalk <!-- predictable:group -->\n \n+`core.prepareTalk` — “Checks a tag document against the manifest and resolves it into nodes ready to render.”\n+\n ##### REQ-0008 [implemented, stated-failure]\n Calling `prepareTalk` can fail with the error `Error`.\n \n@@ -706,7 +710,7 @@ Calling `prepareTalk` can fail with the error `TagError` — one of 2 ways `prep\n \n <!-- predictable:canonical=`core.renderBody` only works when `includes`(`body`, \"<ds-mark\") returns false. -->\n \n-- **Code locations:** [scripts/render/core.mjs:460-571](../../../scripts/render/core.mjs#L460-L571)",
+        "additions": 1,
+        "deletions": 2,
+        "patch": "@@ -3,10 +3,10 @@ predictable: spec\n ---\n # Piece rendering\n \n-<!-- predictable:capability={\"authors\":[\"runner\"],\"backlog\":false,\"covers\":[\"scripts/render/index.mjs\",\"scripts/render/core.mjs\",\"scripts/render/parse.mjs\",\"scripts/render/rules.mjs\",\"scripts/render/spelling.mjs\",\"src/render.setup.ts\"],\"created\":\"\",\"guidelines\":[],\"id\":\"SPEC-544\",\"lastModified\":\"\",\"lastVerified\":\"\",\"proseDigest\":\"60048a7d2425260c\",\"relatedSpecs\":[]} -->\n+<!-- predictable:capability={\"authors\":[\"runner\"],\"backlog\":false,\"covers\":[\"scripts/render/index.mjs\",\"scripts/render/core.mjs\",\"scripts/render/parse.mjs\",\"scripts/render/rules.mjs\",\"scripts/render/spelling.mjs\",\"src/render.setup.ts\"],\"created\":\"\",\"guidelines\":[],\"id\":\"SPEC-544\",\"lastModified\":\"\",\"lastVerified\":\"\",\"proseDigest\":\"c0b19a0e601247cb\",\"relatedSpecs\":[]} -->\n **Areas:** Piece Rendering\n \n-buildPieces (src/render.setup.ts), the global setup of the render test project, runs scripts/build-pieces.mjs with the current Node executable, inheriting its output, so the pieces folder the renderer reads is built before those tests run. The renderer reads a talk's tag document with the parser in scripts/render/parse.mjs. decode(text, where) replaces every character reference: decimal (&#65;) and hexadecimal (&#x42; or &#X42;) references become their code point, and the named entities amp, lt, gt, quot, apos, nbsp, laquo, raquo, mdash, ndash, hellip, iexcl, iquest, euro, copy, middot, thinsp and shy become their character; any other name throws a TagError '<where>: unknown entity &<name>;'. parse(source, origin = 'document') returns the document's top-level nodes as a tree of elements {type: 'element', name, attrs, children, at} and texts {type: 'text', value}, where at is '<origin> <line>:<column>' of the tag's start; tag names are lowercased, attribute names keep their case, an attribute with no value has value null, attribute values may be double-quoted, single-quoted or unquoted, and both attribute values and text are decoded. Comments are skipped; br and any tag closed with '/>' take no children. parse throws a TagError for a comment never closed, a malformed closing tag, a closing tag that does not match the open element ('</q> closes <p>, opened at <its position>'), an element never closed ('<p> is never closed'), a tag that never ends, two attributes with no space between them, an attribute repeated in one tag, and a <!doctype>, because a tag document is a fragment and the renderer writes the page shell. tidy(nodes) collapses every run of whitespace in a text to one space; a text that is then a single space and is first or follows an element is kept only when both its neighbours are inline (a text, or an element whose name does not start with 'rev-' and is not template); it trims the start of the first text and the end of the last, and drops texts left empty. prepareTalk(source, {manifest, image, library, origin = 'document'}) in scripts/render/core.mjs parses the document and rethrows a TagError from parse as '<origin> has 1 problem:' followed by '- <its message>'. It then checks the whole document and collects its problems instead of stopping at the first. Each attribute of a component tag is read by the type of its prop, with the label '<tag> <attribute>': an attribute with no value is true for a boolean prop and otherwise fails with '<label> needs a value'; a boolean prop takes 'true', '' (both true) or 'false', and any other value fails with '<label> is true or false, not \"<value>\"'; an enum prop takes one of its values (read as a number when all its values are numbers) and otherwise fails with '<label> is one of <values>, not \"<value>\"'; a list, object or union prop is read as JSON, and a value that is not JSON is kept as a string when the type allows a string and otherwise fails with '<label> takes JSON (<type>); could not read \"<its first 60 characters>\"'. A string prop takes the attribute's text (resolved as an image when it is one); a number prop takes a finite number and otherwise fails with '<label> is a number, not \"<value>\"'; a node prop is parsed as markup. A JSON value is checked against the type recursively: a string, a finite number, a boolean, one of an enum's values, text or a number for a node, a list whose every item fits the item type ('<label>[<i>]'), an object whose every field is declared ('<label> has no field \"<key>\"') and fits its type ('<label>.<key>') with every required field present ('<label> needs the field \"<key>\"'), and a union where the first option that fits wins and otherwise every option's problem is joined with '; or '. The check of one attribute stops at its first misfit. Each such TagError is caught where the attribute is read and recorded as '<attribute position>: <message>', so it never escapes on its own; any other error is rethrown. When any problem was recorded, prepareTalk throws one TagError '<origin> has <n> problem' ('problems' when n > 1) followed by one '- <problem>' line per problem; otherwise it returns {title, nodes, warnings}. renderBody (scripts/render/core.mjs) renders the resolved nodes of a talk to its page body with the pieces' server modules. A component whose manifest entry names an island is rendered as an island (a <ds-island> the client hydrates) when its tag uses the component's own export, except a step carrier: scripts/build-pieces.mjs marks Grid and Stack with carriesSteps, and a carrier is never an island of its own, so outside a Steps block Grid and Stack render as static HTML. Inside a Steps island, a child that holds a piece reading the steps is kept in the island's props as an element tree when it runs on the client (an HTML element, or",
         "patchTruncated": false
       }
     ],
@@ -266,5 +301,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:23:26.425Z",
-  "updatedAt": "2026-12-21T07:24:55.597Z"
+  "updatedAt": "2026-12-21T07:25:23.108Z"
 }
