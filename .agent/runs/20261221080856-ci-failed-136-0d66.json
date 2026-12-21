@@ -93,20 +93,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2026-12-21T08:09:00.745Z",
-  "updatedAt": "2026-12-21T08:10:15.946Z",
+  "notices": [
+    {
+      "at": "2026-12-21T08:10:28.857Z",
+      "text": "Types check failed on #136: spelling.mjs has no declaration file; adding spelling.d.mts"
+    }
+  ],
   "steps": [
     {
       "at": "2026-12-21T08:10:13.742Z",
@@ -114,6 +106,27 @@
       "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.log…",
       "tool": "toolu_01NFWTwqi1SzPavGFHzqpTWj",
       "description": "Start background sync and inspect the failing test file"
+    },
+    {
+      "at": "2026-12-21T08:10:19.282Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat scripts/render/index.mjs",
+      "tool": "toolu_01P7ZM6avpp3bzHBgbe7pNZt",
+      "description": "Check how spelling is exported and typed"
+    },
+    {
+      "at": "2026-12-21T08:10:22.512Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat scripts/render/index.d.mts; grep -…",
+      "tool": "toolu_01QSyXek5hAmeaEvceTGUnrD",
+      "description": "Look at the existing render declaration file and packaging"
+    },
+    {
+      "at": "2026-12-21T08:10:25.684Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
+      "tool": "toolu_01PsUb9AnD6WswpVpevCfB26",
+      "description": "Add the spelling declaration file, then typecheck and run the render tests"
     }
   ],
   "commands": [
@@ -174,7 +187,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:10:13.742Z",
+    "at": "2026-12-21T08:10:28.858Z",
     "base": "54020e1e81c1d6719f0f53e4b16916838eb4d742",
     "files": [
       {
@@ -192,8 +205,29 @@
         "deletions": 0,
         "patch": "@@ -0,0 +1,8 @@\n+{\n+  \"statusLine\": {\n+    \"type\": \"command\",\n+    \"command\": \"/home/runner/work/_temp/predictable-plugin/scripts/statusline.sh\",\n+    \"refreshInterval\": 2,\n+    \"padding\": 0\n+  }\n+}",
         "patchTruncated": false
+      },
+      {
+        "filename": "scripts/render/spelling.d.mts",
+        "status": "added",
+        "additions": 11,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,11 @@\n+/** The 540 word list read by default. */\n+export const WORDS_FILE: string;\n+\n+export type SpellingOptions = {\n+  /** Name used in the warnings. */\n+  origin?: string;\n+  /** Word list accepted besides the dictionaries; one word per line, # starts a comment. */\n+  wordsFile?: string;\n+};\n+\n+export function checkSpelling(source: string, options?: SpellingOptions): Promise<string[]>;",
+        "patchTruncated": false
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2026-12-21T08:09:00.745Z",
+  "updatedAt": "2026-12-21T08:10:29.537Z"
 }
