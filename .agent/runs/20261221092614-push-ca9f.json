@@ -135,6 +135,27 @@
       "detail": "grep -rn \"required\" scripts/ --include=*.mjs --include=*.ts",
       "tool": "toolu_017nU5vQjkW8V6XEzE7RXTEF",
       "description": "Find where manifest object types get required lists"
+    },
+    {
+      "at": "2026-12-21T09:27:52.478Z",
+      "verb": "Ran",
+      "detail": "cat scripts/render/index.mjs scripts/render/cli.mjs scripts/run…",
+      "tool": "toolu_01DbW91ginP8F1b5uU4Ac97U",
+      "description": "Read the Node renderer, CLI and browser runtime"
+    },
+    {
+      "at": "2026-12-21T09:28:26.815Z",
+      "verb": "Ran",
+      "detail": "date -u; ls pieces 2>/dev/null",
+      "tool": "toolu_01CrRpj3CmgNxS1jUEnrAFRs",
+      "description": "Check which props carry network or icon names"
+    },
+    {
+      "at": "2026-12-21T09:28:26.815Z",
+      "verb": "Ran",
+      "detail": "cat src/components/atoms/SocialIcon/types.ts; grep -n \"network\"…",
+      "tool": "toolu_01JLUaCUmwbuK8fGFjLir8My",
+      "description": "Inspect SocialIcon network prop"
     }
   ],
   "commands": [
@@ -230,5 +251,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:27:46.856Z"
+  "updatedAt": "2026-12-21T09:28:27.533Z"
 }
