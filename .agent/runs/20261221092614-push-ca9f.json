@@ -277,6 +277,41 @@
       "verb": "Searched",
       "detail": "…/540-ds/540-ds/mcp",
       "tool": "toolu_01BoDqHEKS7xNtagRmYNzs3J"
+    },
+    {
+      "at": "2026-12-21T09:30:06.842Z",
+      "verb": "Ran",
+      "detail": "date -u; head -40 src/runtime/tag-check.test.tsx; grep -n \"deco…",
+      "tool": "toolu_017HdvZDgaYid2q3H3U89AmU",
+      "description": "Find existing test files and runners for each site"
+    },
+    {
+      "at": "2026-12-21T09:30:06.842Z",
+      "verb": "Ran",
+      "detail": "grep -n \"name:\\",
+      "tool": "toolu_01NepE46FtQLYi6kS68fJSbN",
+      "description": "Read vitest project layout and test helpers"
+    },
+    {
+      "at": "2026-12-21T09:30:09.973Z",
+      "verb": "Ran",
+      "detail": "sed -n 25,42p vite.config.ts; sed -n 8,28p mcp/server.test.ts; …",
+      "tool": "toolu_01VA3BxNFf4uGQfXuWzJRucY",
+      "description": "Check render project setup and MCP test client setup"
+    },
+    {
+      "at": "2026-12-21T09:30:16.196Z",
+      "verb": "Ran",
+      "detail": "cat >> src/render.test.ts <<'EOF'",
+      "tool": "toolu_01GDs1VRar5AZk4H81zQK9Ni",
+      "description": "Add the three tests and run the MCP one"
+    },
+    {
+      "at": "2026-12-21T09:30:22.430Z",
+      "verb": "Ran",
+      "detail": "timeout 900 npx vitest run --project=render -t \"title and chara…",
+      "tool": "toolu_01MxH3jGd82XvN1tpJTKbmSY",
+      "description": "Run the two new render tests"
     }
   ],
   "commands": [
@@ -337,9 +372,25 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T09:27:24.218Z",
+    "at": "2026-12-21T09:30:19.326Z",
     "base": "af37343f16b211d796b1c0ce85adf3cb934d9b78",
     "files": [
+      {
+        "filename": "mcp/server.test.ts",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 0,
+        "patch": "@@ -272,3 +272,11 @@ describe('tools', () => {\n     for (const t of tools) expect(JSON.stringify(t), t.name).not.toMatch(/report|dashboard|social/i);\n   });\n });\n+\n+describe('get-component with an empty name', () => {\n+  it('suggests no component when the name is empty', async () => {\n+    const { isError, body } = await call('get-component', { component: '' });\n+    expect(isError).toBe(true);\n+    expect(body).not.toContain('Did you mean');\n+  });\n+});",
+        "patchTruncated": false
+      },
+      {
+        "filename": "src/render.test.ts",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 0,
+        "patch": "@@ -562,3 +562,13 @@ describe('540-ds-render output through a pipe', () => {\n     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });\n   });\n });\n+\n+describe('title and character references at their limits', () => {\n+  it('rejects a second <title> after an empty first one', async () => {\n+    await expect(render('<title></title><title>Dos</title><rev-text>Hola.</rev-text>')).rejects.toThrow('only one <title>');\n+  });\n+\n+  it('rejects a character reference to a surrogate code point', async () => {\n+    await expect(render('<rev-text>a&#xD800;b</rev-text>')).rejects.toThrow(/invalid character reference &#xD800;/);\n+  });\n+});",
+        "patchTruncated": false
+      },
       {
         "filename": ".claude/settings.local.json",
         "status": "added",
@@ -372,5 +423,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:30:04.431Z"
+  "updatedAt": "2026-12-21T09:30:23.096Z"
 }
