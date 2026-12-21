@@ -346,6 +346,20 @@
       "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
       "tool": "toolu_01WhePAuo1eCaNbKvJ3pFGPJ",
       "description": "Add the four render tests and the MCP test, run the render ones"
+    },
+    {
+      "at": "2026-12-21T07:34:21.718Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_014JXb456e7BkNr1F2pSMfdb",
+      "description": "Add the c2 test and run it plus the MCP test"
+    },
+    {
+      "at": "2026-12-21T07:34:40.443Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_012771N8k8CRpQjdoMWpin8B",
+      "description": "Record each candidate's red test and update the reply"
     }
   ],
   "commands": [
@@ -406,15 +420,31 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:30:32.651Z",
+    "at": "2026-12-21T07:34:24.862Z",
     "base": "309f72820ac5ef91141345dc933efd0c6b3900f9",
     "files": [
+      {
+        "filename": "mcp/server.test.ts",
+        "status": "modified",
+        "additions": 6,
+        "deletions": 0,
+        "patch": "@@ -179,6 +179,12 @@ describe('tools', () => {\n     expect(result.body).toContain('Button');\n   });\n \n+  it('get-component suggests no names for a query with nothing to match', async () => {\n+    const result = await call('get-component', { component: '<rev->' });\n+    expect(result.isError).toBe(true);\n+    expect(result.body).not.toContain('Did you mean');\n+  });\n+\n   it('get-component-docs returns the sheet in Markdown', async () => {\n     const { body } = await call('get-component-docs', { component: 'Button' });\n     expect(body).toMatch(/^# Button/);",
+        "patchTruncated": false
+      },
       {
         "filename": "package-lock.json",
         "status": "modified",
         "additions": 0,
         "deletions": 42,
         "patch": "@@ -1430,9 +1430,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1450,9 +1447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1470,9 +1464,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1490,9 +1481,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1510,9 +1498,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1530,9 +1515,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1550,9 +1532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1570,9 +1549,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2471,9 +2447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2491,9 +2464,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2511,9 +2481,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2531,9 +2498,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2551,9 +2515,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2571,9 +2532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [",
+        "patchTruncated": false
+      },
+      {
+        "filename": "src/render.test.ts",
+        "status": "modified",
+        "additions": 22,
+        "deletions": 0,
+        "patch": "@@ -332,6 +332,23 @@ describe('renderTalk', () => {\n     expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\\u{10FFFF}A');\n   });\n \n+  it('rejects an attribute named like a property every object inherits as an unknown attribute', async () => {\n+    for (const name of ['constructor', 'to-string', '__proto__']) {\n+      const message = await problems(`<rev-text ${name}=\"a\">Uno</rev-text>`);\n+      expect(message).toContain('test has 1 problem');\n+      expect(message).toContain(`<rev-text> has no attribute \"${name}\"`);\n+    }\n+  });\n+\n+  it('refuses an attribute whose prop has no type in the manifest with a TagError, never a TypeError', async () => {\n+    await expect(render(`<rev-text value-of=\"a\">Uno</rev-text>`)).rejects.toBeInstanceOf(TagError);\n+  });\n+\n+  it('rejects a JSON field named like a property every object inherits as a field the type does not have', async () => {\n+    const message = await problems(`<rev-block-title id=\"b\" ordinal=\"01\" title=\"Uno\" photo='{\"src\":\"textura-fachada-lamas.webp\",\"alt\":\"A\",\"constructor\":\"x\"}'></rev-block-title>`);\n+    expect(message).toContain('has no field \"constructor\"');\n+  });\n+\n   it('rejects what would not work offline', async () => {\n     expect(await problems(`<rev-image src=\"https://example.com/a.webp\" alt=\"a\"></rev-image>`)).toContain('remote image');\n     expect(await problems(`<rev-image src=\"no-such-photo.webp\" alt=\"a\"></rev-image>`)).toContain('image not found');\n@@ -417,6 +434,11 @@ ${tags}\n     expect(wrapped.html).toBe(plain.html);\n   });\n \n+  it('points to the stray content outside the runtime block even when a comment sits inside it', async () => {\n+    const message = await problems(`<html>\\n\\n  hi <!-- c --> there\\n<script type=\"text/rev\"><rev-text>Uno</rev-text></script>\\n`);\n+    expect(message).toContain('test 3:3: with a <script type=\"text/rev\">');\n+  });\n+\n   it('takes the language from data-lang unless the caller sets one', async () => {\n     expect((await render(runtimePage(STATIC_TALK, ' data-lang=\"en\"'))).html).toContain('<html lang=\"en\">');\n     expect((await renderTalk(runtimePage(STATIC_TALK, ' data-lang=\"en\"'), { pieces, baseDir, lang: 'fr' })).html).toContain('<html lang=\"fr\">');",
         "patchTruncated": false
       },
       {
@@ -593,5 +623,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:29:20.995Z",
-  "updatedAt": "2026-12-21T07:34:09.697Z"
+  "updatedAt": "2026-12-21T07:34:41.100Z"
 }
