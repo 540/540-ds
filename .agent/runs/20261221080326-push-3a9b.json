@@ -265,6 +265,13 @@
       "detail": "python3 - <<'EOF'",
       "tool": "toolu_01EPkPvrnUp6bqep9cGs7Gtv",
       "description": "Add direct checkSpelling tests and run them in the render project"
+    },
+    {
+      "at": "2026-12-21T08:08:17.235Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable",
+      "tool": "toolu_01KHxGwHsJq6vf8EM8PpwV2f",
+      "description": "Queue the spelling spec description and propose it with its tests"
     }
   ],
   "commands": [
@@ -325,7 +332,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:07:42.541Z",
+    "at": "2026-12-21T08:08:01.660Z",
     "base": "f65f99f6b2b060af6ebef825e11e5cb63e63c535",
     "files": [
       {
@@ -441,6 +448,14 @@
         "patchTruncated": false
       },
       {
+        "filename": "src/render.test.ts",
+        "status": "modified",
+        "additions": 35,
+        "deletions": 0,
+        "patch": "@@ -6,6 +6,7 @@ import path from 'node:path';\n import { JSDOM, VirtualConsole } from 'jsdom';\n import { afterEach, describe, expect, it } from 'vitest';\n import { TagError, renderTalk } from '../scripts/render/index.mjs';\n+import { checkSpelling } from '../scripts/render/spelling.mjs';\n \n const root = path.resolve(import.meta.dirname, '..');\n const pieces = path.join(root, 'pieces');\n@@ -562,3 +563,37 @@ describe('540-ds-render output through a pipe', () => {\n     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });\n   });\n });\n+\n+describe('checkSpelling', () => {\n+  const words = (lines: string) => {\n+    const file = path.join(mkdtempSync(path.join(tmpdir(), 'words-')), 'words.txt');\n+    writeFileSync(file, lines);\n+    return file;\n+  };\n+  const noWords = path.join(tmpdir(), 'no-such-words-file.txt');\n+\n+  it('reports each unknown word once, where it first appears, with how many times and suggestions', async () => {\n+    const warnings = await checkSpelling('<p>el proyceto\\n<b>otro proyceto</b></p>', { origin: 'doc', wordsFile: noWords });\n+    expect(warnings).toHaveLength(1);\n+    expect(warnings[0]).toMatch(/^doc 1:1: \"proyceto\" is not in the Spanish or English dictionary, 2 times \\(did you mean \"proyecto\"/);\n+    expect(warnings[0]).toMatch(/; fix it, or add it to render\\/palabras-540\\.txt if it is right$/);\n+  });\n+\n+  it('skips short, capitalized, acronym and code-like words, code elements and words of either dictionary', async () => {\n+    const source = '<p>xq Zubiarte NPMX mainQueue card sorting casa <code>rendr</code></p>';\n+    expect(await checkSpelling(source, { wordsFile: noWords })).toEqual([]);\n+  });\n+\n+  it('checks copy attributes and JSON strings, but not code attributes or JSON keys for paths and options', async () => {\n+    const skipped = `<x id=\"chalra\" src=\"chalra\" items='[{\"src\":\"chalra\",\"label\":\"bien\"}]'></x>`;\n+    expect(await checkSpelling(skipped, { wordsFile: noWords })).toEqual([]);\n+    const checked = await checkSpelling(`<x title=\"una chalra\" items='[{\"label\":\"otra frase\",\"note\":\"proyceto\"}]'></x>`, { wordsFile: noWords });\n+    expect(checked.map((w) => w.match(/\"([^\"]+)\"/)?.[1])).toEqual(['chalra', 'proyceto']);\n+  });\n+\n+  it('takes the words of the 540 list, lowercased, ignoring comments', async () => {\n+    const file = words('# a comment\\nChalra # ours\\n\\n');\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: file })).toEqual([]);\n+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: noWords })).toHaveLength(1);\n+  });\n+});",
+        "patchTruncated": false
+      },
+      {
         "filename": ".claude/settings.local.json",
         "status": "added",
         "additions": 8,
@@ -471,5 +486,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T08:03:27.332Z",
-  "updatedAt": "2026-12-21T08:07:59.172Z"
+  "updatedAt": "2026-12-21T08:08:17.944Z"
 }
