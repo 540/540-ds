@@ -364,7 +364,22 @@
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; git checkout src/render.test.ts",
       "tool": "toolu_01A9X5XAm143SsuyCVwKwQRb",
-      "description": "Write the build-free test, run it on the fix and on the old code, then typecheck"
+      "description": "Write the build-free test, run it on the fix and on the old code, then typecheck",
+      "failed": true
+    },
+    {
+      "at": "2026-12-21T07:54:03.497Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01KgAvGdjxQJoFKB1FPUqkaM",
+      "description": "Make the test typecheck, then rerun it"
+    },
+    {
+      "at": "2026-12-21T07:54:19.099Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P='…/predictable-runtime-installed/bin…",
+      "tool": "toolu_014p5oX3PZQN44Kvn7uQgnjv",
+      "description": "Re-record c1's test in the build-free file and propose the fix"
     }
   ],
   "commands": [
@@ -425,7 +440,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T07:53:54.092Z",
+    "at": "2026-12-21T07:54:06.631Z",
     "base": "ffd295db7fefb9f3a7042d3d5ec2dff63f2a46bb",
     "files": [
       {
@@ -455,9 +470,9 @@
       {
         "filename": "src/runtime/tag-check.test.tsx",
         "status": "added",
-        "additions": 30,
+        "additions": 31,
         "deletions": 0,
-        "patch": "@@ -0,0 +1,30 @@\n+import { describe, expect, it } from 'vitest';\n+import { TagError, prepareTalk } from '../../scripts/render/core.mjs';\n+\n+// The manifest comes from JSON, as manifest.json does: a plain object with Object.prototype behind it\n+const manifest = JSON.parse(\n+  JSON.stringify({\n+    tags: { 'rev-text': { export: 'Text', component: 'Text', props: { children: { type: 'node', required: true } } } },\n+    images: [],\n+    svg: { classes: [] },\n+  }),\n+);\n+\n+function problems(source: string): string {\n+  try {\n+    prepareTalk(source, { manifest, image: () => '', origin: 'test' });\n+  } catch (error) {\n+    if (error instanceof TagError) return error.message;\n+    throw error;\n+  }\n+  throw new Error('expected the document to be rejected');\n+}\n+\n+describe('prepareTalk', () => {\n+  it('rejects an attribute named like a built-in object member as an unknown attribute', () => {\n+    const message = problems('<rev-text constructor=\"x\" to-string>hola</rev-text>');\n+    expect(message).toContain('test has 2 problems');\n+    expect(message).toContain('<rev-text> has no attribute \"constructor\"');\n+    expect(message).toContain('<rev-text> has no attribute \"to-string\"');\n+  });\n+});",
+        "patch": "@@ -0,0 +1,31 @@\n+import { describe, expect, it } from 'vitest';\n+// @ts-expect-error the renderer core is plain JavaScript with no declaration file\n+import { TagError, prepareTalk } from '../../scripts/render/core.mjs';\n+\n+// The manifest comes from JSON, as manifest.json does: a plain object with Object.prototype behind it\n+const manifest = JSON.parse(\n+  JSON.stringify({\n+    tags: { 'rev-text': { export: 'Text', component: 'Text', props: { children: { type: 'node', required: true } } } },\n+    images: [],\n+    svg: { classes: [] },\n+  }),\n+);\n+\n+function problems(source: string): string {\n+  try {\n+    prepareTalk(source, { manifest, image: () => '', origin: 'test' });\n+  } catch (error) {\n+    if (error instanceof TagError) return (error as Error).message;\n+    throw error;\n+  }\n+  throw new Error('expected the document to be rejected');\n+}\n+\n+describe('prepareTalk', () => {\n+  it('rejects an attribute named like a built-in object member as an unknown attribute', () => {\n+    const message = problems('<rev-text constructor=\"x\" to-string>hola</rev-text>');\n+    expect(message).toContain('test has 2 problems');\n+    expect(message).toContain('<rev-text> has no attribute \"constructor\"');\n+    expect(message).toContain('<rev-text> has no attribute \"to-string\"');\n+  });\n+});",
         "patchTruncated": false
       }
     ],
@@ -476,5 +491,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T07:48:19.119Z",
-  "updatedAt": "2026-12-21T07:53:54.788Z"
+  "updatedAt": "2026-12-21T07:54:19.747Z"
 }
