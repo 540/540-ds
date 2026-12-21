@@ -213,7 +213,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:05:36.412Z",
+    "at": "2026-12-21T08:06:24.278Z",
     "base": "f65f99f6b2b060af6ebef825e11e5cb63e63c535",
     "files": [
       {
@@ -222,6 +222,86 @@
         "additions": 0,
         "deletions": 42,
         "patch": "@@ -1430,9 +1430,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1450,9 +1447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1470,9 +1464,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1490,9 +1481,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1510,9 +1498,6 @@\n         \"riscv64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1530,9 +1515,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1550,9 +1532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -1570,9 +1549,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2471,9 +2447,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2491,9 +2464,6 @@\n         \"arm64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2511,9 +2481,6 @@\n         \"ppc64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2531,9 +2498,6 @@\n         \"s390x\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2551,9 +2515,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"glibc\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [\n@@ -2571,9 +2532,6 @@\n         \"x64\"\n       ],\n       \"dev\": true,\n-      \"libc\": [\n-        \"musl\"\n-      ],\n       \"license\": \"MIT\",\n       \"optional\": true,\n       \"os\": [",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-design-guide.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Provides a single MCP tool function that retrieves the design guide content from shared resources for use by an AI agent. -->\n **Areas:** MCP Tools\n \n-`get-design-guide.ts` — Get-design-guide. No requirements recorded yet.\n+getDesignGuide defines the MCP tool get-design-guide, which takes no input. Its handler returns an error result 'No design guide yet (expected at <guide source>).' when metadata.designGuide has empty content, and otherwise a text result 'Source: <guide source> (design system <metadata version>)' followed by a blank line and the guide's content.\n \n ### Types\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-patterns.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Provides a get-patterns function that exposes pattern data from the shared module, likely backing an MCP tool for querying design patterns. -->\n **Areas:** MCP Tools\n \n-`get-patterns.ts` — Get-patterns. No requirements recorded yet.\n+getPatterns defines the MCP tool get-patterns, whose input is pieceType ('talk' by default) and an optional need. Its handler returns an error result 'No patterns for \"<pieceType>\".' when the piece type has no template or its template has no patterns. Otherwise it splits need, with accents removed and lowercased, on whitespace into terms longer than two characters, and keeps the patterns whose need and piece, folded the same way, contain any of the terms (all patterns when there are no terms). It returns as JSON the pieceType and the kept patterns, adding hint 'No pattern matched. Call get-patterns without need to see them all.' when none is kept.\n \n ### Declarations\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-rules.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Provides the MCP tool handler that returns design system rules shared from the project for an agent to consult. -->\n **Areas:** MCP Tools\n \n-`get-rules.ts` — Get-rules. No requirements recorded yet.\n+getRules defines the MCP tool get-rules, whose input is pieceType (the piece types of mcp/piece-types.ts, 'talk' by default). Its handler looks up metadata.rules[pieceType]: when there is none it returns an error result 'No rules for \"<pieceType>\" (available: <the piece types that have rules, comma-separated, or none>).'; otherwise it returns a text result 'Source: <rules source> (design system <metadata version>)' followed by a blank line and the rules' content.\n \n ### Types\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-template.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Provides a single accessor function for retrieving the shared page template used to assemble a finished piece. -->\n **Areas:** Templates\n \n-`get-template.ts` — Get-template. No requirements recorded yet.\n+getTemplate defines the MCP tool get-template, whose input is pieceType ('talk' by default). Its handler returns an error result 'No template for \"<pieceType>\" (available: <the piece types with a template, comma-separated, or none>).' when metadata.templates has no entry for it. Otherwise it returns as JSON the pieceType, the template's component, docs and shell, and an index of its stops, each with only its id, component, title, components and block, where block is '<ordinal> · <title>' or null for a stop outside a numbered block; a stop's code, dependencies and sample assets are left out.\n \n ### Types\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-tokens.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=This module exposes a getTokens function that retrieves the design token data from the shared layer for consumers elsewhere in the system. -->\n **Areas:** Tokens\n \n-`get-tokens.ts` — Get-tokens. No requirements recorded yet.\n+getTokens defines the MCP tool get-tokens, with an optional category (color, measure or typography) and an optional query. Its handler takes the tokens of that category, or of every category when it is omitted, keeps those whose name or group contains the query case-insensitively (all when no query is given), and returns as JSON the metadata version, the count and the tokens.\n \n ### Types\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/index.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,4 +9,4 @@ predictable: spec\n <!-- predictable:module-summary=Assembles the full set of MCP tool definitions into a single registry array consumed by the server. -->\n **Areas:** MCP Tools\n \n-`index.ts` — Index. No requirements recorded yet.\n+The tool registry: tools lists the 13 MCP tools in the order the server registers them — get-design-guide, list-templates, get-rules, get-template, get-patterns, get-template-stops, list-components, search-components, get-component, get-component-docs, get-component-stories, get-tokens and search-images — each under its own name.",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/list-components.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Provides a single MCP tool handler that lists available design system components by delegating to shared logic. -->\n **Areas:** MCP Tools\n \n-`list-components.ts` — List-components. No requirements recorded yet.\n+listComponents defines the MCP tool list-components, with an optional level (atom, molecule, organism or template). Its handler returns as JSON the metadata version, the count and every component of that level (every component when it is omitted), each with its name, level, the first sentence of its description (of its first part's description when it has none, or null) and, only when it has parts, the names of its parts.\n \n ### Types\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/list-templates.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=A module providing a function to list available templates. -->\n **Areas:** MCP Tools\n \n-`list-templates.ts` — List-templates. No requirements recorded yet.\n+listTemplates defines the MCP tool list-templates, which takes no input. Its handler returns as JSON the metadata version, the count and, for each piece type of PIECE_TYPES in order, its pieceType, name, description, triggers, status and the tools that have data for it: get-rules when the metadata has its rules, get-template when it has its template, get-patterns when that template has patterns, and get-template-stops when it has stops, in that order.\n \n ### Declarations\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/search-components.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Module Search-components exposes a function to search for components, likely by querying available components based on criteria such as name or type. -->\n **Areas:** MCP Tools\n \n-`search-components.ts` — Search-components. No requirements recorded yet.\n+searchComponents defines the MCP tool search-components, whose input is a query of at least two characters. Its handler splits the query, with accents removed and lowercased, on whitespace into terms longer than one character and scores each component: per term, 10 when its name or a part's name contains it, 4 when its or a part's description does, 2 when a prop's name or description (of the component or a part) does, plus the number of times the term occurs in its design sheet, at most 5. It keeps the components scoring above zero, highest first, at most 8, and returns as JSON the query and the results (name, level and the first sentence of the description, or of the first part's), adding hint 'Nothing matched. Call list-components to see everything.' when there are none.\n \n ### Declarations\n ",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/search-images.ts.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=The Search-images module provides a search-images function that performs an image search operation, exposed via a searchImages entry point, but no further requirements or implementation details have been recorded yet. -->\n **Areas:** MCP Tools\n \n-`search-images.ts` — Search-images. No requirements recorded yet.\n+searchImages defines the MCP tool search-images, with an optional query, kind (imagen or textura), orientation (horizontal or vertical), tone (oscura, clara, cálida or neutra), exclude (ids or biblioteca: refs) and limit (an integer from 1 to 60, 8 by default). Its handler leaves out the excluded images and those not matching kind, orientation or tone. The query, with accents removed and lowercased, is split on characters other than a-z, 0-9 and ñ into terms longer than two characters, leaving out del, las, los, con, para, una and que. With terms, each image scores per term 3 when a topic equals the term or has its stem (a trailing es or s, then a trailing a or o, removed), else 2 when a word of a topic has its stem, else 1 when a word longer than two characters of its id or description has its stem; images scoring zero are dropped and the rest sorted by score, highest first, then by id. Without terms every remaining image is kept in library order. It returns as JSON the total kept and the first limit images, each with id, ref, kind, topics, description, tone, orientation, size '<width>×<height>', author and preview; when none is returned it adds a hint 'No photo matched. Try broader words or no filters; the library has <n> photos, with topics such as <up to 20 distinct topics>.'.\n \n ### Declarations\n ",
         "patchTruncated": false
       },
       {
@@ -263,5 +343,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T08:03:27.332Z",
-  "updatedAt": "2026-12-21T08:06:06.295Z"
+  "updatedAt": "2026-12-21T08:06:25.068Z"
 }
