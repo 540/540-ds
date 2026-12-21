@@ -98,6 +98,10 @@
     {
       "at": "2026-12-21T09:27:21.052Z",
       "text": "Hunting for missed defects in scripts/render and mcp"
+    },
+    {
+      "at": "2026-12-21T09:30:50.647Z",
+      "text": "Reporting and fixing c1 (duplicate title) and c2 (surrogate char refs)"
     }
   ],
   "steps": [
@@ -319,6 +323,13 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'",
       "tool": "toolu_01MuUKMYWDdGmqaHPFV5Bhk7",
       "description": "Record each candidate's test and rewrite the reply"
+    },
+    {
+      "at": "2026-12-21T09:30:47.507Z",
+      "verb": "Ran",
+      "detail": "date -u && git checkout mcp/server.test.ts && git status --shor…",
+      "tool": "toolu_01XDgMcfUxv3t69gVB5QmoMg",
+      "description": "Check time, drop the c3 test, notify"
     }
   ],
   "commands": [
@@ -379,17 +390,9 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T09:30:19.326Z",
+    "at": "2026-12-21T09:30:50.647Z",
     "base": "af37343f16b211d796b1c0ce85adf3cb934d9b78",
     "files": [
-      {
-        "filename": "mcp/server.test.ts",
-        "status": "modified",
-        "additions": 8,
-        "deletions": 0,
-        "patch": "@@ -272,3 +272,11 @@ describe('tools', () => {\n     for (const t of tools) expect(JSON.stringify(t), t.name).not.toMatch(/report|dashboard|social/i);\n   });\n });\n+\n+describe('get-component with an empty name', () => {\n+  it('suggests no component when the name is empty', async () => {\n+    const { isError, body } = await call('get-component', { component: '' });\n+    expect(isError).toBe(true);\n+    expect(body).not.toContain('Did you mean');\n+  });\n+});",
-        "patchTruncated": false
-      },
       {
         "filename": "src/render.test.ts",
         "status": "modified",
@@ -430,5 +433,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T09:26:16.319Z",
-  "updatedAt": "2026-12-21T09:30:45.131Z"
+  "updatedAt": "2026-12-21T09:30:51.590Z"
 }
