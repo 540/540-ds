@@ -55,6 +55,10 @@
     {
       "at": "2026-12-21T08:07:35.534Z",
       "text": "Proposing the MCP server and HTTP handler specs, with tests"
+    },
+    {
+      "at": "2026-12-21T08:08:27.539Z",
+      "text": "Proposing the spelling checker spec, with tests"
     }
   ],
   "steps": [
@@ -272,6 +276,13 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable",
       "tool": "toolu_01KHxGwHsJq6vf8EM8PpwV2f",
       "description": "Queue the spelling spec description and propose it with its tests"
+    },
+    {
+      "at": "2026-12-21T08:08:27.539Z",
+      "verb": "Ran",
+      "detail": "cat scripts/render/rules.mjs; grep -rn \"from './rules.mjs'\\",
+      "tool": "toolu_016rW2kWW6ho9hYzZcSjprWU",
+      "description": "Read rules.mjs and where it is used"
     }
   ],
   "commands": [
@@ -332,7 +343,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2026-12-21T08:08:01.660Z",
+    "at": "2026-12-21T08:08:20.365Z",
     "base": "f65f99f6b2b060af6ebef825e11e5cb63e63c535",
     "files": [
       {
@@ -448,6 +459,14 @@
         "patchTruncated": false
       },
       {
+        "filename": "specs/scripts/render/spelling.mjs.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "@@ -9,7 +9,7 @@ predictable: spec\n <!-- predictable:module-summary=Spelling is a module that checks the spelling of rendered talk content as part of the piece validation pipeline. -->\n **Areas:** Piece Rendering\n \n-`spelling.mjs` — Spelling. No requirements recorded yet.\n+checkSpelling(source, {origin = 'document', wordsFile = WORDS_FILE}) checks the spelling of a talk's copy and resolves to one warning per unknown word. WORDS_FILE is palabras-540.txt next to the module: one word per line, where '#' starts a comment, read trimmed and lowercased; a words file that cannot be read gives no words. The source is parsed with parse (scripts/render/parse.mjs) and its copy is every text outside a code element and every attribute value with a value, except attributes that carry code, numbers or option names (id, src, href, class, variant, tone, align, value, width, height and the other SVG and layout attributes of its NOT_COPY list); an attribute value starting with [ or { that is JSON contributes its strings, except those under the keys src, href, network, id, icon, light, dark, kind and tone, and one that is not JSON is copy as a whole. Each copy's tags are dropped and its words (runs of Spanish and English letters, with an optional apostrophe suffix) are checked: a word shorter than three letters, with two capitals or a lowercase letter followed by a capital, known to the Spanish or English dictionary (as written or lowercased), in the words file (lowercased), or starting with a capital is skipped. Each other word gives one warning, at the position of the element of its first appearance: '<position>: \"<word>\" is not in the Spanish or English dictionary' followed by ', <n> times' when it appears more than once, ' (did you mean <up to three Spanish suggestions, quoted and comma-separated>?)' when the Spanish dictionary has suggestions, and '; fix it, or add it to render/palabras-540.txt if it is right'.\n \n ### Declarations\n ",
+        "patchTruncated": false
+      },
+      {
         "filename": "src/render.test.ts",
         "status": "modified",
         "additions": 35,
@@ -486,5 +505,5 @@
     "model": null
   },
   "startedAt": "2026-12-21T08:03:27.332Z",
-  "updatedAt": "2026-12-21T08:08:17.944Z"
+  "updatedAt": "2026-12-21T08:08:28.514Z"
 }
