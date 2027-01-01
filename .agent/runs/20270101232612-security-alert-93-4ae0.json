@@ -123,20 +123,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2027-01-01T23:26:15.276Z",
-  "updatedAt": "2027-01-01T23:27:23.245Z",
+  "notices": [
+    {
+      "at": "2027-01-01T23:27:31.706Z",
+      "text": "Alert #93: fromJson throws are designed TagError validation, caught by its caller; reporting a false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2027-01-01T23:27:13.019Z",
@@ -158,6 +150,20 @@
       "detail": "cd …/work/540-ds/540-ds; sed -n 285,322p scripts/render/core.mj…",
       "tool": "toolu_01DBifr6QAtUzsiVSLDmWLih",
       "description": "Read fromJson's caller and how TagErrors are caught"
+    },
+    {
+      "at": "2027-01-01T23:27:25.486Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 240,258p scripts/render/core.mj…",
+      "tool": "toolu_014cG88smwKHyurr9kdcBSZn",
+      "description": "Check that callers catch TagError from attribute conversion"
+    },
+    {
+      "at": "2027-01-01T23:27:28.584Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent n…",
+      "tool": "toolu_01SJjYPa28uzgRVSfj9nswkU",
+      "description": "Notify the person, then check sync progress and the defects directory"
     }
   ],
   "commands": [
@@ -255,5 +261,18 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2027-01-01T23:26:15.276Z",
+  "updatedAt": "2027-01-01T23:27:52.022Z"
 }
