@@ -335,6 +335,20 @@
       "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
       "tool": "toolu_011vcAzze1hgvnTD7eKECGUF",
       "description": "Encode skill uri segments, then run MCP tests and typecheck"
+    },
+    {
+      "at": "2027-01-01T23:48:50.432Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01R1m2CNJLipZYC8zDL7zXD8",
+      "description": "Report the second missed defect and verify the fix adds no findings"
+    },
+    {
+      "at": "2027-01-01T23:48:56.658Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01DUTy3zsG2QhC14DXGHQgXc",
+      "description": "Verify the skillUri fix with fix-check"
     }
   ],
   "commands": [
@@ -395,9 +409,17 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2027-01-01T23:47:16.693Z",
+    "at": "2027-01-01T23:48:37.911Z",
     "base": "539d5076e2e923cc2839f052371d437bf7b34b32",
     "files": [
+      {
+        "filename": "mcp/skills.ts",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 1,
+        "patch": "@@ -19,7 +19,13 @@ export const SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';\n /** The skills change only on a deploy: hosts may keep an entry for five minutes. */\n const CACHE = { ttlMs: 300_000, cacheScope: 'public' } as const;\n \n-export const skillUri = (skill: SkillMeta, file: Pick<SkillFile, 'path'> = { path: 'SKILL.md' }) => `skill://${skill.name}/${file.path}`;\n+/**\n+ * The uri of a skill file, each segment percent-encoded: the SDK looks a resource up by `new URL(uri).toString()`,\n+ * which encodes spaces and non-ASCII characters, so a raw `skill://540-ds/guia rapida.md` would be listed but\n+ * never found.\n+ */\n+export const skillUri = (skill: SkillMeta, file: Pick<SkillFile, 'path'> = { path: 'SKILL.md' }) =>\n+  `skill://${encodeURIComponent(skill.name)}/${file.path.split('/').map(encodeURIComponent).join('/')}`;\n \n const entry = (skill: SkillMeta) => ({\n   uri: skillUri(skill),",
+        "patchTruncated": false
+      },
       {
         "filename": ".claude/settings.local.json",
         "status": "added",
@@ -438,5 +460,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:44:06.102Z",
-  "updatedAt": "2027-01-01T23:48:35.376Z"
+  "updatedAt": "2027-01-01T23:48:57.365Z"
 }
