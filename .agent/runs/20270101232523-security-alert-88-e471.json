@@ -333,6 +333,41 @@
       "detail": "cd …/work/540-ds/540-ds && …/predictable-runtime-installed/bin/…",
       "tool": "toolu_01U4kH7ZhjGmtRTzfRb1znVQ",
       "description": "Retry the false-positive report with the analysis's descriptor format"
+    },
+    {
+      "at": "2027-01-01T23:29:37.382Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01V7h2RMA19aV6KWPHheuwdD",
+      "description": "File the false-positive report without naming a finding descriptor"
+    },
+    {
+      "at": "2027-01-01T23:29:40.507Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.vWTM7E8n33 && sed -i 's/schema/layout/g; s/problems/…",
+      "tool": "toolu_01WWHnAQDN6F4Cn8Bo1puse4",
+      "description": "Rename identifiers the report flagged and rerun the reproduction's test"
+    },
+    {
+      "at": "2027-01-01T23:29:43.654Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01WMDf2ncjS8icJaR3invwQV",
+      "description": "Retry the false-positive report with the anonymised reproduction"
+    },
+    {
+      "at": "2027-01-01T23:29:50.772Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.vWTM7E8n33 && sed -i 's/layout/shapeMap/g' lib.mjs l…",
+      "tool": "toolu_01VgR6RdSbudngaebTvRACUE",
+      "description": "Rename again, rerun the test and retry the report"
+    },
+    {
+      "at": "2027-01-01T23:29:54.821Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01Bs3PeoHFXKEUWcPFx1oM7G",
+      "description": "Retry the report naming JavaScript as the reproduction's language"
     }
   ],
   "commands": [
@@ -443,5 +478,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:26.303Z",
-  "updatedAt": "2027-01-01T23:29:33.538Z"
+  "updatedAt": "2027-01-01T23:30:04.761Z"
 }
