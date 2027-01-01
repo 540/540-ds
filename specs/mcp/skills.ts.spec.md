@@ -6,7 +6,10 @@ predictable: spec
 - **Name:** mcp/skills.ts
 
 ### Description
-`skills.ts` — Skills. Called from `server.createServer`, and possibly from places the call graph cannot see. Checks: “`registerSkills` throws `McpError` unless `skill` is not null.” and 1 more. 2 requirements: 2 verified.
+<!-- predictable:module-summary=This module implements the Agent Skills MCP extension, exposing each skill's files as resources and serving a skills/list and skills/get catalog for agents that query the design system. -->
+**Areas:** MCP Metadata
+
+`skills.ts` — Skills. Checks: “`registerSkills` throws `McpError` unless `skill` is not null.” and 1 more. 2 requirements: 2 verified.
 
 ### Declarations
 
