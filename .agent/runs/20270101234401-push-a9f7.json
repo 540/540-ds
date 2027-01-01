@@ -293,6 +293,34 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01LYBx1m4hcQp65Tv99tUdDq",
       "description": "Record each candidate's red test and rewrite the reply"
+    },
+    {
+      "at": "2027-01-01T23:47:44.789Z",
+      "verb": "Ran",
+      "detail": "node --version; P=…/predictable-runtime-installed/bin/predictab…",
+      "tool": "toolu_01Custhjhn6pbLJ1S8cyRR6W",
+      "description": "Check node version and the report/propose options"
+    },
+    {
+      "at": "2027-01-01T23:47:54.155Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); echo $D; mkdir -p $D/src $D/test; cd $D",
+      "tool": "toolu_01MJ3aR559ocEFtwuaqwhJrS",
+      "description": "Write an anonymised reproduction of the raw-key vs normalised-lookup mismatch"
+    },
+    {
+      "at": "2027-01-01T23:47:57.274Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.eusYhvXJp3 && npm test 2>&1",
+      "tool": "toolu_01LgxuNfMCp4qKHYSCzhcAsx",
+      "description": "Show why the reproduction test run failed"
+    },
+    {
+      "at": "2027-01-01T23:48:00.389Z",
+      "verb": "Ran",
+      "detail": "cd tmp/tmp.eusYhvXJp3 && sed -i 's#--test test/#--test test/reg…",
+      "tool": "toolu_018LSwfE62WqdSyAEWXHaM3D",
+      "description": "Fix the test command and report the missed defect to Predictable"
     }
   ],
   "commands": [
@@ -396,5 +424,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:44:06.102Z",
-  "updatedAt": "2027-01-01T23:47:36.042Z"
+  "updatedAt": "2027-01-01T23:48:01.194Z"
 }
