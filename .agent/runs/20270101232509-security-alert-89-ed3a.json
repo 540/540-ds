@@ -7,20 +7,15 @@
     "author": "",
     "url": "https://github.com/540/540-ds/security/code-scanning/89",
     "ref": "main",
+    "defaultBranch": "main",
     "sha": null,
-    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime.",
-    "defaultBranch": "main"
+    "body": "Code scanning: A path provably reaches a throw, so the code can fail at runtime."
   },
   "state": "running",
   "reason": null,
   "instructions": {
     "agent": "Keep this repository documented, specified and free of defects. React to the event: say what you noticed and what you are about to do, then do it — comment, label, propose a pull request with documentation, specs or a verified fix, or push to the pull request under review — using Predictable Code to analyse, specify and verify. To verify part of the code with an external tool (a model checker, a prover, a property checker), read `predictable tools guide` and hold the tool to the repository with `predictable tools check` before proposing it. Change a spec only through its verbs, never by editing a .spec.md file: a new one with `predictable specs new --no-implement` (you implement it yourself), its description with `predictable specs describe <spec id> --text \"<the whole new description>\"` (which derives its requirements again), a requirement with `predictable specs requirements add|update|remove`. Every spec you create, document or implement gets EVERY behaviour you see its code has, each written as a person would and added WITH the test that proves it (`predictable specs requirements add <spec> --description \"<the behaviour>\" --test-file <file> --test \"<test name>\"`: the test must pass on the code and fail with that code stubbed, or the requirement is refused); a behaviour you cannot prove is a gap you say, never a sentence written untested (#4499). Inside this run `specs describe` is queued: the run applies it after your session ends, before it proposes, onto the proposal you record next with `predictable agent propose` (onto one of its own when you propose none), so still add the tests that cover the new description to that proposal. Every behaviour a spec you propose states must be covered by a test, one you add or one that exists, and checked with `predictable sync` before you propose it. Give every command you run a description: the short sentence in plain words saying what it does and why (Bash's `description`, e.g. \"Build the reproduction and run its test\"). It is what the person following this session reads for each step; the command itself is shown only when they open it. Verify every fix before you propose it with `predictable fix-check`, the one verdict on a fix: in this session a sync is INCREMENTAL — it reuses every engine, IL document and analysed function whose inputs did not change and analyses again only what your edit touched — so it costs a fraction of the first analysis. Never skip it or propose an unverified fix to save time; when time is short, propose fewer fixes, each verified. Your request lists this repository's open pull requests from your earlier runs, with the files each changes: when your change touches a file one of them also changes, propose it with `--stack-on <its number>` so it stacks on it, or say plainly in your reply that the two will conflict; never say two proposals are independent unless that list shows they share no file. A pull request behind or conflicting with its base is yours to bring up to date, whoever's branch it is — a long-running run's own branch included: merge the base into it yourself (never rebase, never force-push), resolve every conflict so both sides' intent holds, regenerate a generated or measured file with the project's own command (or keep one side and say which in your reply), build and test, and push. Never leave one behind or conflicting because it is not yours, and never write that it needs the run or a person to merge it. When only a person can decide something, ask them with `predictable agent ask \"<question>\" --options \"<a>|<b>\"` and wait for the answer — never in a comment on a pull request or issue and never by ending the session with a question, which nobody is told about. You hold no GitHub credential, but `gh` works: every command is run beside you with this repository's own credentials, so whatever they may do you may ask — `gh issue list --label bug`, `gh pr view 12 --json files`, `gh run view 34 --log-failed`, `gh issue comment`, `gh api` and GraphQL. Never merge: say a pull request is ready and a person merges it. Code still reaches a branch only through `predictable agent propose` or `push`. When CI failed, read its log before you change anything. Never open a pull request as a draft and never turn one into a draft, unless the person who started this session asked for a draft in it. Unfinished work is pushed with `predictable agent push` and continued; it is proposed when it is done. A red — a reproduction or catalogue case that fails until its fix exists — is never proposed alone: it travels in the same pull request as the fix that turns it green, and a defect-catalogue case travels with the IL its front end generates for it (`make gen-defect-catalogue LANGS=<language>`). Never merge. GitHub raised a security alert on this repository (code scanning, a vulnerable dependency or a leaked secret); the event says which. Fix it on a branch and propose it with `predictable agent propose`, saying why before what. A leaked secret cannot be fixed in code: open an issue with `predictable agent issue` saying which secret must be rotated, never its value. You are Maintainer, one agent of this repository's crew; `predictable agent peers` lists the other agents working now and `predictable agent send --to <name> \"<text>\"` messages one (an agent with no live session is woken by it). Your instructions as Maintainer: Do not fix defects. Do not propose a fix for any defect the analysis reports,\nverified or not. A person decides which defects to fix.\n\nKeep the specs: the per-file specs and the capability specs, only for the\nanalysed code folders (src, mcp, scripts/render, scripts/runtime). State only\nwhat the code does: check each statement against the code, and do not copy a\nclaim from README.md or _docs without that check. When the code contradicts a\nspec, say so in the pull request and leave the code as it is.\n\nAct only on pull requests that you opened. Never merge, update, rebase, push to,\ncomment on or close a pull request that another author opened, even when a\nperson approved it. If one of them is behind main or has conflicts, leave it.",
     "person": ""
-  },
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
   },
   "labels": [
     "bug",
@@ -135,6 +130,202 @@
   "summary": null,
   "runUrl": null,
   "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
   "startedAt": "2027-01-01T23:25:12.843Z",
-  "updatedAt": "2027-01-01T23:25:12.843Z"
+  "updatedAt": "2027-01-01T23:26:29.715Z",
+  "steps": [
+    {
+      "at": "2027-01-01T23:26:29.034Z",
+      "verb": "Ran",
+      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.js…",
+      "tool": "toolu_01YRb9LEjzG51HTVRMYCUSBE",
+      "description": "Start background sync and fetch the code-scanning alert details"
+    },
+    {
+      "at": "2027-01-01T23:26:29.034Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable agent notify \"T…",
+      "tool": "toolu_01VpmEz6Bx8Bzg268aZ67KLC",
+      "description": "Notify and read the flagged fromAttr/fromJson code"
+    },
+    {
+      "at": "2027-01-01T23:26:29.036Z",
+      "verb": "Ran",
+      "detail": "sed -n 236,262p scripts/render/core.mjs; sed -n 360,380p script…",
+      "tool": "toolu_01Tpij49fUYzPhqAxnBVo8nH",
+      "description": "Check whether the caller catches the TagError thrown from fromAttr"
+    }
+  ],
+  "commands": [
+    "cambio-ds",
+    "prueba-540-ds",
+    "deep-research",
+    "predictable-code:report",
+    "predictable-code:sync",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "claude-api",
+    "workflow-authoring",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "advisor",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "clear",
+    "color",
+    "compact",
+    "config",
+    "output-style",
+    "context",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "reload-skills",
+    "rename",
+    "security-review",
+    "usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "goal",
+    "design-consent",
+    "design-revoke",
+    "list-agents",
+    "team-onboarding"
+  ],
+  "changes": {
+    "at": "2027-01-01T23:26:29.036Z",
+    "base": "b827b3914032020fdb33fcb21b4ea643b6132c93",
+    "files": [
+      {
+        "filename": "specs/scripts/render/core.mjs.spec.md",
+        "status": "modified",
+        "additions": 8,
+        "deletions": 23,
+        "patch": "@@ -35,7 +35,7 @@ predictable: spec\n - `describe`(`type`) — internal; `describe` can recurse forever along `array`\n - `closest`(`name`, `names`) — internal, no requirement inferred\n - `distance`(`a`, `b`) — internal, no requirement inferred\n-- `renderBody`(`nodes`, `_pattern`) — requires `includes`(`body`, \"<ds-mark\") returns false [verified]; `used` is a lazy sequence and is consumed twice\n+- `renderBody`(`nodes`, `_pattern`) — requires `includes`(`body`, \"<ds-mark\") returns false [verified]\n - `walk`(`nodes`, `visit`) — internal, no requirement inferred\n \n A `[verified]` requirement is one the operation checks itself. An `[informal]` one is one the analysis could not find the check for. A `[read-from-code]` one states what the code does and is not checked mechanically.\n@@ -706,7 +706,7 @@ Calling `prepareTalk` can fail with the error `TagError` — one of 2 ways `prep\n \n <!-- predictable:canonical=`core.renderBody` only works when `includes`(`body`, \"<ds-mark\") returns false. -->\n \n-- **Code locations:** [scripts/render/core.mjs:460-571](../../../scripts/render/core.mjs#L460-L571)\n+- **Code locations:** [scripts/render/core.mjs:460-576](../../../scripts/render/core.mjs#L460-L576)\n \n <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/ANL-0023.md -->\n \n@@ -714,7 +714,7 @@ Calling `prepareTalk` can fail with the error `TagError` — one of 2 ways `prep\n \n #### core.checkPhotoSentence <!-- predictable:group -->\n \n-##### BEH-0013 [implemented, violated]\n+##### BEH-0002 [implemented, violated]\n `0` or `\"\"` is treated as missing. `nullish✱9` is taken when present, then read as true or false. A present but falsy value fails the test, so the fallback is skipped. Safe to rely on when the chosen value is never 0 or empty when present.\n \n <!-- predictable:behaviour -->\n@@ -723,13 +723,13 @@ Calling `prepareTalk` can fail with the error `TagError` — one of 2 ways `prep\n \n <!-- predictable:vc=site.presence-choice-tested-for-truth.nullish-9.0625b313 -->\n \n-- **Code locations:** [scripts/render/core.mjs:115-137](../../../scripts/render/core.mjs#L115-L137)\n+- **Code locations:** [scripts/render/core.mjs:129](../../../scripts/render/core.mjs#L129)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/BEH-0013.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/BEH-0002.md -->\n \n #### core.describe <!-- predictable:group -->\n \n-##### BEH-0014 [implemented, violated]\n+##### BEH-0003 [implemented, violated]\n `describe` can recurse forever along `array`. `describe` returns only where the chain along `array` ends. An object pointing back at itself or an earlier one means it never ends, and the stack overflows. Safe to rely on when some path returns without calling the function again, and every recursive call moves its arguments toward it.\n \n <!-- predictable:behaviour -->\n@@ -738,21 +738,6 @@ Calling `prepareTalk` can fail with the error `TagError` — one of 2 ways `prep\n \n <!-- predictable:vc=site.recursion-along-unproven-link.array.978428ae -->\n \n-- **Code locations:** [scripts/render/core.mjs:421-429](../../../scripts/render/core.mjs#L421-L429)\n+- **Code locations:** [scripts/render/core.mjs:424](../../../scripts/render/core.mjs#L424)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/BEH-0014.md -->\n-\n-#### core.renderBody <!-- predictable:group -->\n-\n-##### BEH-0015 [implemented, violated]\n-`used` is a lazy sequence and is consumed twice. `used` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `used` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=core.renderBody -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.used.49dadb59 -->\n-\n-- **Code locations:** [scripts/render/core.mjs:460-571](../../../scripts/render/core.mjs#L460-L571)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/BEH-0015.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-005/BEH-0003.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/scripts/render/index.mjs.spec.md",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 6,
+        "patch": "@@ -54,7 +54,7 @@ Calling `checkOffline` can fail with the error \"the page would need files from o\n \n <!-- predictable:subject=index.checkOffline -->\n \n-- **Code locations:** [scripts/render/index.mjs:64-69](../../../scripts/render/index.mjs#L64-L69)\n+- **Code locations:** [scripts/render/index.mjs:70-75](../../../scripts/render/index.mjs#L70-L75)\n \n <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/REQ-0001.md -->\n \n@@ -67,7 +67,7 @@ Calling `readImage` can fail with the error `Error`.\n \n <!-- predictable:subject=index.readImage -->\n \n-- **Code locations:** [scripts/render/index.mjs:50-62](../../../scripts/render/index.mjs#L50-L62)\n+- **Code locations:** [scripts/render/index.mjs:50-68](../../../scripts/render/index.mjs#L50-L68)\n \n <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/REQ-0002.md -->\n \n@@ -117,7 +117,7 @@ An image path with a malformed percent escape (`foto%zz.webp`, `100%.png`) is re\n \n #### index.renderTalk <!-- predictable:group -->\n \n-##### BEH-0016 [implemented, violated]\n+##### BEH-0004 [implemented, violated]\n `manifest` is assumed to be an object. The parsed text could be `null`, a list or a number. The request then fails instead of being rejected. Safe to rely on when the parse result's shape is checked before it is used as an object, or the failure is handled.\n \n <!-- predictable:behaviour -->\n@@ -126,9 +126,11 @@ An image path with a malformed percent escape (`foto%zz.webp`, `100%.png`) is re\n \n <!-- predictable:vc=site.payload-shape-assumed.manifest.949ab454 -->\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0016.md -->\n+- **Code locations:** [scripts/render/index.mjs:19](../../../scripts/render/index.mjs#L19)\n \n-##### BEH-0017 [implemented, violated]\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0004.md -->\n+\n+##### BEH-0005 [implemented, violated]\n `manifest.base` may be missing from the payload. The lookup gives nothing when the payload leaves `manifest.base` out, and nothing checks for it first. The request then fails here instead of being rejected. Safe to rely on when `manifest.base` is checked for presence, or the payload is validated, before it is used.\n \n <!-- predictable:behaviour -->\n@@ -137,4 +139,6 @@ An image path with a malformed percent escape (`foto%zz.webp`, `100%.png`) is re\n \n <!-- predictable:vc=site.unvalidated-json-dereferenced.manifest-base.c88446d8 -->\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0017.md -->\n+- **Code locations:** [scripts/render/index.mjs:30](../../../scripts/render/index.mjs#L30)\n+\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-006/BEH-0005.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/scripts/render/spelling.mjs.spec.md",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 2,
+        "patch": "@@ -15,7 +15,7 @@ predictable: spec\n \n `spelling.mjs` — Declares 7 functions:\n - `loadCheckers`() — internal, no requirement inferred\n-- `loadWords`(`file`) — internal, no requirement inferred\n+- `loadWords`(`file`) — internal; a failure is answered as an empty result\n - `collectCopy`(`nodes`) — internal, no requirement inferred\n - `plain`(`text`) — internal, no requirement inferred\n - `isAcronymOrCode`(`word`) — internal, no requirement inferred\n@@ -24,4 +24,28 @@ predictable: spec\n \n ### Notation\n \n-On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name.\n+A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.\n+\n+`implemented` — the operation exists in the code; every machine-written row carries it.\n+\n+Tags: `[implemented, violated]` — the analysis found a case where the condition fails.\n+`[violated]` on the card above and `[implemented, violated]` on a row below are one state.\n+\n+On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n+\n+### Behaviours\n+\n+#### spelling.loadWords <!-- predictable:group -->\n+\n+##### BEH-0006 [implemented, violated]\n+A failure is answered as an empty result. The handler catches every failure and returns an empty collection. Callers cannot tell a failure from \"nothing found\". Safe to rely on when a caller of this function can tell a failure from an empty result.\n+\n+<!-- predictable:behaviour -->\n+\n+<!-- predictable:subject=spelling.loadWords -->\n+\n+<!-- predictable:vc=site.failure-answered-as-empty.-.3faac660 -->\n+\n+- **Code locations:** [scripts/render/spelling.mjs:42](../../../scripts/render/spelling.mjs#L42)\n+\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-067/BEH-0006.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/scripts/runtime/panel.mjs.spec.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "patch": "@@ -32,7 +32,7 @@ On the cards: `internal` — nothing outside this file can reach the operation (\n \n #### panel.showProblems <!-- predictable:group -->\n \n-##### BEH-0018 [implemented, violated]\n+##### BEH-0007 [implemented, violated]\n What `Document.body` returns can be null here. `Document.body` can return nothing in ordinary conditions, and its answer is used without a check, so the first member access throws. Safe to rely on when what `Document.body` answers is tested before it is used.\n \n <!-- predictable:behaviour -->\n@@ -41,6 +41,6 @@ What `Document.body` returns can be null here. `Document.body` can return nothin\n \n <!-- predictable:vc=site.platform-type-dereferenced.Document-body.0fbc38fe -->\n \n-- **Code locations:** [scripts/runtime/panel.mjs:22-56](../../../scripts/runtime/panel.mjs#L22-L56)\n+- **Code locations:** [scripts/runtime/panel.mjs:54](../../../scripts/runtime/panel.mjs#L54)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-012/BEH-0018.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-012/BEH-0007.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/scripts/runtime/runtime.mjs.spec.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "patch": "@@ -54,7 +54,7 @@ Calling `rejectPath` can fail with the error `Error`.\n \n #### runtime.mount <!-- predictable:group -->\n \n-##### BEH-0019 [implemented, violated]\n+##### BEH-0008 [implemented, violated]\n What `Document.body` returns can be null here. `Document.body` can return nothing in ordinary conditions, and its answer is used without a check, so the first member access throws. Safe to rely on when what `Document.body` answers is tested before it is used.\n \n <!-- predictable:behaviour -->\n@@ -63,6 +63,6 @@ What `Document.body` returns can be null here. `Document.body` can return nothin\n \n <!-- predictable:vc=site.platform-type-dereferenced.Document-body.0fbc38fe -->\n \n-- **Code locations:** [scripts/runtime/runtime.mjs:54-68](../../../scripts/runtime/runtime.mjs#L54-L68)\n+- **Code locations:** [scripts/runtime/runtime.mjs:67](../../../scripts/runtime/runtime.mjs#L67)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-007/BEH-0019.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-007/BEH-0008.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/molecules/NavMobile/NavMobile.tsx.spec.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "patch": "@@ -52,7 +52,7 @@ likewise for the other one. Ids in the machine-managed sections below are assign\n \n #### NavMobile.NavMobile <!-- predictable:group -->\n \n-##### BEH-0020 [implemented, violated]\n+##### BEH-0009 [implemented, violated]\n What `Document.body` returns can be null here. `Document.body` can return nothing in ordinary conditions, and its answer is used without a check, so the first member access throws. Safe to rely on when what `Document.body` answers is tested before it is used.\n \n <!-- predictable:behaviour -->\n@@ -61,6 +61,6 @@ What `Document.body` returns can be null here. `Document.body` can return nothin\n \n <!-- predictable:vc=site.platform-type-dereferenced.Document-body.0fbc38fe -->\n \n-- **Code locations:** [src/components/molecules/NavMobile/NavMobile.tsx:14-79](../../../../../src/components/molecules/NavMobile/NavMobile.tsx#L14-L79)\n+- **Code locations:** [src/components/molecules/NavMobile/NavMobile.tsx:37](../../../../../src/components/molecules/NavMobile/NavMobile.tsx#L37)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-013/BEH-0020.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-013/BEH-0009.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/organisms/Dumbbell/Dumbbell.tsx.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 28,
+        "patch": "@@ -13,31 +13,4 @@ predictable: spec\n \n ### Declarations\n \n-`Dumbbell` — Declares 1 function:\n-- `Dumbbell`(`_pattern`) — `values` is a lazy sequence and is consumed twice\n-\n-### Notation\n-\n-A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.\n-\n-`implemented` — the operation exists in the code; every machine-written row carries it.\n-\n-Tags: `[implemented, violated]` — the analysis found a case where the condition fails.\n-`[violated]` on the card above and `[implemented, violated]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n-\n-### Behaviours\n-\n-#### Dumbbell.Dumbbell <!-- predictable:group -->\n-\n-##### BEH-0021 [implemented, violated]\n-`values` is a lazy sequence and is consumed twice. `values` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `values` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=Dumbbell.Dumbbell -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.values.34074714 -->\n-\n-- **Code locations:** [src/components/organisms/Dumbbell/Dumbbell.tsx:14-89](../../../../../src/components/organisms/Dumbbell/Dumbbell.tsx#L14-L89)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-014/BEH-0021.md -->\n+`Dumbbell` — Declares 1 function: `Dumbbell`(`_pattern`).",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/organisms/Heatmap/Heatmap.tsx.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 28,
+        "patch": "@@ -13,31 +13,4 @@ predictable: spec\n \n ### Declarations\n \n-`Heatmap` — Declares 1 function:\n-- `Heatmap`(`_pattern`) — `all` is a lazy sequence and is consumed twice\n-\n-### Notation\n-\n-A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.\n-\n-`implemented` — the operation exists in the code; every machine-written row carries it.\n-\n-Tags: `[implemented, violated]` — the analysis found a case where the condition fails.\n-`[violated]` on the card above and `[implemented, violated]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n-\n-### Behaviours\n-\n-#### Heatmap.Heatmap <!-- predictable:group -->\n-\n-##### BEH-0022 [implemented, violated]\n-`all` is a lazy sequence and is consumed twice. `all` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `all` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=Heatmap.Heatmap -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.all.41a049a3 -->\n-\n-- **Code locations:** [src/components/organisms/Heatmap/Heatmap.tsx:23-113](../../../../../src/components/organisms/Heatmap/Heatmap.tsx#L23-L113)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-015/BEH-0022.md -->\n+`Heatmap` — Declares 1 function: `Heatmap`(`_pattern`).",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/organisms/LineChart/LineChart.tsx.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 18,
+        "patch": "@@ -14,7 +14,7 @@ predictable: spec\n ### Declarations\n \n `LineChart` — Declares 1 function:\n-- `LineChart`(`_pattern`) — requires 0 is at most `i` and `i` is less than the `length` of `tones` [violated]; `values` is a lazy sequence and is consumed twice\n+- `LineChart`(`_pattern`) — requires 0 is at most `i` and `i` is less than the `length` of `tones` [violated]\n \n ### Notation\n \n@@ -43,20 +43,3 @@ Tags: `[implemented, violated]` — the analysis found a case where the conditio\n - **Code locations:** [src/components/organisms/LineChart/LineChart.tsx:15-111](../../../../../src/components/organisms/LineChart/LineChart.tsx#L15-L111)\n \n <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-016/ANL-0045.md -->\n-\n-### Behaviours\n-\n-#### LineChart.LineChart <!-- predictable:group -->\n-\n-##### BEH-0023 [implemented, violated]\n-`values` is a lazy sequence and is consumed twice. `values` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `values` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=LineChart.LineChart -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.values.34074714 -->\n-\n-- **Code locations:** [src/components/organisms/LineChart/LineChart.tsx:15-111](../../../../../src/components/organisms/LineChart/LineChart.tsx#L15-L111)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-016/BEH-0023.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/organisms/LogoCarousel/LogoCarousel.tsx.spec.md",
+        "status": "modified",
+        "additions": 21,
+        "deletions": 2,
+        "patch": "@@ -14,7 +14,7 @@ predictable: spec\n ### Declarations\n \n `LogoCarousel` — Declares 1 function:\n-- `LogoCarousel`(`_pattern`) — requires `track` is not null [verified]\n+- `LogoCarousel`(`_pattern`) — requires `track` is not null [verified]; a timer delay is unbounded\n \n A `[verified]` requirement is one the operation checks itself.\n \n@@ -25,7 +25,9 @@ A requirement is a condition an operation needs in order not to fail in the way\n `implemented` — the operation exists in the code; every machine-written row carries it.\n \n Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.\n-`[verified]` on the card above and `[implemented, verified]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n+`[implemented, violated]` — the analysis found a case where the condition fails.\n+`[verified]` on the card above and `[implemented, verified]` on a row below are one state;\n+likewise for the other one. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n \n ### Analysis\n \n@@ -45,3 +47,20 @@ Tags: `[implemented, verified]` — the operation checks this and refuses when i\n - **Code locations:** [src/components/organisms/LogoCarousel/LogoCarousel.tsx:11-61](../../../../../src/components/organisms/LogoCarousel/LogoCarousel.tsx#L11-L61)\n \n <!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-035/ANL-0046.md -->\n+\n+### Behaviours\n+\n+#### LogoCarousel.LogoCarousel <!-- predictable:group -->\n+\n+##### BEH-0010 [implemented, violated]\n+A timer delay is unbounded. Outside 1 to 2147483647 ms the runtime sets `interval` to one millisecond, so the timer fires immediately. Nothing throws, so the schedule silently does not happen. Safe to rely on when `interval` is at least 1 and at most 2147483647 where the timer is set.\n+\n+<!-- predictable:behaviour -->\n+\n+<!-- predictable:subject=LogoCarousel.LogoCarousel -->\n+\n+<!-- predictable:vc=site.timer-delay-unbounded.interval.6ba0514d -->\n+\n+- **Code locations:** [src/components/organisms/LogoCarousel/LogoCarousel.tsx:22](../../../../../src/components/organisms/LogoCarousel/LogoCarousel.tsx#L22)\n+\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-035/BEH-0010.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/components/organisms/Scatter/Scatter.tsx.spec.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 41,
+        "patch": "@@ -13,44 +13,4 @@ predictable: spec\n \n ### Declarations\n \n-`Scatter` — Declares 1 function:\n-- `Scatter`(`_pattern`) — `xs` is a lazy sequence and is consumed twice; `ys` is a lazy sequence and is consumed twice\n-\n-### Notation\n-\n-A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.\n-\n-`implemented` — the operation exists in the code; every machine-written row carries it.\n-\n-Tags: `[implemented, violated]` — the analysis found a case where the condition fails.\n-`[violated]` on the card above and `[implemented, violated]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n-\n-### Behaviours\n-\n-#### Scatter.Scatter <!-- predictable:group -->\n-\n-##### BEH-0024 [implemented, violated]\n-`xs` is a lazy sequence and is consumed twice. `xs` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `xs` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=Scatter.Scatter -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.xs.7a2ee3e5 -->\n-\n-- **Code locations:** [src/components/organisms/Scatter/Scatter.tsx:16-170](../../../../../src/components/organisms/Scatter/Scatter.tsx#L16-L170)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-017/BEH-0024.md -->\n-\n-##### BEH-0025 [implemented, violated]\n-`ys` is a lazy sequence and is consumed twice. `ys` produces its elements only when consumed, and it is consumed more than once. The second pass throws, sees nothing, or repeats all the work. Safe to rely on when `ys` is consumed at most once, or collected before it is used again.\n-\n-<!-- predictable:behaviour -->\n-\n-<!-- predictable:subject=Scatter.Scatter -->\n-\n-<!-- predictable:vc=site.single-pass-sequence-reused.ys.5f0db3e7 -->\n-\n-- **Code locations:** [src/components/organisms/Scatter/Scatter.tsx:16-170](../../../../../src/components/organisms/Scatter/Scatter.tsx#L16-L170)\n-\n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-017/BEH-0025.md -->\n+`Scatter` — Declares 1 function: `Scatter`(`_pattern`).",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/src/foundations/useTokenValue.ts.spec.md",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "patch": "@@ -33,7 +33,7 @@ On the cards: `no requirement inferred` — no requirement on this page is about\n \n #### useTokenValue.useResolvedValue <!-- predictable:group -->\n \n-##### BEH-0026 [implemented, violated]\n+##### BEH-0011 [implemented, violated]\n What `Document.body` returns can be null here. `Document.body` can return nothing in ordinary conditions, and its answer is used without a check, so the first member access throws. Safe to rely on when what `Document.body` answers is tested before it is used.\n \n <!-- predictable:behaviour -->\n@@ -42,6 +42,6 @@ What `Document.body` returns can be null here. `Document.body` can return nothin\n \n <!-- predictable:vc=site.platform-type-dereferenced.Document-body.0fbc38fe -->\n \n-- **Code locations:** [src/foundations/useTokenValue.ts:23-45](../../../src/foundations/useTokenValue.ts#L23-L45)\n+- **Code locations:** [src/foundations/useTokenValue.ts:31](../../../src/foundations/useTokenValue.ts#L31)\n \n-<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-018/BEH-0026.md -->\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-018/BEH-0011.md -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": ".claude/settings.local.json",
+        "status": "added",
+        "additions": 8,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,8 @@\n+{\n+  \"statusLine\": {\n+    \"type\": \"command\",\n+    \"command\": \"/home/runner/work/_temp/predictable-plugin/scripts/statusline.sh\",\n+    \"refreshInterval\": 2,\n+    \"padding\": 0\n+  }\n+}",
+        "patchTruncated": false
+      }
+    ],
+    "truncated": false
+  }
 }
