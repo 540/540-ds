@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:26:55.451Z",
       "text": "Alert #88 (fromAttr throw) looks like a false positive: deliberate TagError caught by its only caller. Reporting it."
+    },
+    {
+      "at": "2027-01-01T23:30:19.268Z",
+      "text": "Alert #88 is a false positive: fromAttr's TagError is caught by its only caller (core.mjs:248-253). Report refused: current analysis no longer lists it and the repro doesn't trigger it. No code changed."
     }
   ],
   "steps": [
@@ -499,5 +503,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:26.303Z",
-  "updatedAt": "2027-01-01T23:30:19.956Z"
+  "updatedAt": "2027-01-01T23:30:22.151Z"
 }
