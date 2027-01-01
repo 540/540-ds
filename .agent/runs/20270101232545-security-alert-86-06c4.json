@@ -222,6 +222,13 @@
       "detail": "cd …/work/540-ds/540-ds; …/predictable-runtime-installed/bin/pr…",
       "tool": "toolu_01Jpca2tFpzs7oSmD6RGqLxe",
       "description": "Report the false positive with the function|tag descriptor"
+    },
+    {
+      "at": "2027-01-01T23:28:01.516Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; ls .predictable-code/specs/.data/defec…",
+      "tool": "toolu_01LSYChQZpm2KKsjVBWcBHhe",
+      "description": "Search the state directory for the finding's descriptor"
     }
   ],
   "commands": [
@@ -332,5 +339,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:48.217Z",
-  "updatedAt": "2027-01-01T23:27:56.567Z"
+  "updatedAt": "2027-01-01T23:28:03.395Z"
 }
