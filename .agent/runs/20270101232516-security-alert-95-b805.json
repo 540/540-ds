@@ -186,6 +186,13 @@
       "detail": "cd …/work/540-ds/540-ds; grep -n \"fromJson\" tmp/sync.json",
       "tool": "toolu_01X138RxJHZ2YybzniekVubq",
       "description": "Search sync output and state for the fromJson finding"
+    },
+    {
+      "at": "2027-01-01T23:27:01.608Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '[^\"]*core.fromJson[^\"]*' .pre…",
+      "tool": "toolu_01RhSEX4Kdxfd9yXJJB3r9YC",
+      "description": "Find the finding key for fromJson and current render findings"
     }
   ],
   "commands": [
@@ -296,5 +303,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:19.693Z",
-  "updatedAt": "2027-01-01T23:27:00.243Z"
+  "updatedAt": "2027-01-01T23:27:02.322Z"
 }
