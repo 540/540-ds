@@ -176,9 +176,9 @@
       "at": "2027-01-01T23:27:44.038Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "failed": true,
       "tool": "toolu_01Pm3p1CnBCnKBT973bESayJ",
-      "description": "Extract the fromJson finding from the sync output",
-      "failed": true
+      "description": "Extract the fromJson finding from the sync output"
     },
     {
       "at": "2027-01-01T23:27:47.146Z",
@@ -221,6 +221,13 @@
       "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P report …",
       "tool": "toolu_01BxGruczm5tAasjFNoR2Xf2",
       "description": "Read the report command's help and the defect key record"
+    },
+    {
+      "at": "2027-01-01T23:28:12.149Z",
+      "verb": "Ran",
+      "detail": "D=tmp/tmp.rvVViblDIZ; cat >> $D/src/check.test.mjs <<'EOF'",
+      "tool": "toolu_01TsyxZqNTjVGKE5RkPZee6V",
+      "description": "Add a deep-input test, run it, and file the false-positive report"
     }
   ],
   "commands": [
@@ -331,5 +338,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:26:01.579Z",
-  "updatedAt": "2027-01-01T23:28:10.432Z"
+  "updatedAt": "2027-01-01T23:28:12.855Z"
 }
