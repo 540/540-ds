@@ -169,9 +169,9 @@
       "at": "2027-01-01T23:27:27.142Z",
       "verb": "Ran",
       "detail": "cd …/work/540-ds/540-ds; grep -rl \"registerSkills\" .predictable…",
+      "failed": true,
       "tool": "toolu_01SvBkV7NC5un1iwqDuthF12",
-      "description": "Find the finding's descriptor in the defect store",
-      "failed": true
+      "description": "Find the finding's descriptor in the defect store"
     },
     {
       "at": "2027-01-01T23:27:33.401Z",
@@ -186,6 +186,13 @@
       "detail": "cd …/work/540-ds/540-ds; grep -rl \"registerSkills\" .predictable…",
       "tool": "toolu_01MLawEdAvcfZDVXrPRtga7J",
       "description": "Look for the finding's stored descriptor and sync progress"
+    },
+    {
+      "at": "2027-01-01T23:27:39.657Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -I -c \"",
+      "tool": "toolu_01Cg1khd3T9KweW3gHMZCVwy",
+      "description": "Extract the registerSkills finding from the sync result"
     }
   ],
   "commands": [
@@ -296,5 +303,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:48.217Z",
-  "updatedAt": "2027-01-01T23:27:38.518Z"
+  "updatedAt": "2027-01-01T23:27:42.889Z"
 }
