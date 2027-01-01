@@ -249,6 +249,13 @@
       "detail": "D=tmp/tmp.rvVViblDIZ; cd $D; mv src/check.mjs src/check.js; mv …",
       "tool": "toolu_01CsVjmfLqyCna7b2wke1Z49",
       "description": "Rename the reproduction to .js files and file the report again"
+    },
+    {
+      "at": "2027-01-01T23:28:28.744Z",
+      "verb": "Ran",
+      "detail": "D=tmp/tmp.rvVViblDIZ; cd $D; P='…/predictable-runtime-installed…",
+      "tool": "toolu_01NdH9PGyEhk2wphoCYKiJur",
+      "description": "File the report naming the reproduction's language explicitly"
     }
   ],
   "commands": [
@@ -359,5 +366,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:26:01.579Z",
-  "updatedAt": "2027-01-01T23:28:27.459Z"
+  "updatedAt": "2027-01-01T23:28:32.708Z"
 }
