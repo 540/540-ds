@@ -123,20 +123,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2027-01-01T23:26:08.299Z",
-  "updatedAt": "2027-01-01T23:27:47.466Z",
+  "notices": [
+    {
+      "at": "2027-01-01T23:27:35.749Z",
+      "text": "Reviewing alert #94 (fromJson throw in render core)"
+    }
+  ],
   "steps": [
     {
       "at": "2027-01-01T23:27:32.514Z",
@@ -172,6 +164,20 @@
       "detail": "sed -n 324,330p scripts/render/core.mjs; ls src/runtime/",
       "tool": "toolu_01BEWipQT1Szq6uvwqUbrhhz",
       "description": "Read fromJson's first branch and find tests exercising its errors"
+    },
+    {
+      "at": "2027-01-01T23:27:48.272Z",
+      "verb": "Ran",
+      "detail": "grep -n \"is a list\\",
+      "tool": "toolu_019MRcGE48E4f73vHo9KCpKL",
+      "description": "Find render tests that check fromJson's validation errors"
+    },
+    {
+      "at": "2027-01-01T23:27:57.645Z",
+      "verb": "Ran",
+      "detail": "D=$(mktemp -d); echo $D > /tmp/fpdir; cd $D && cat > package.js…",
+      "tool": "toolu_012jwLbDoCFWc8FuY39waJrf",
+      "description": "Write an anonymised minimal reproduction and run its test"
     }
   ],
   "commands": [
@@ -269,5 +275,18 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2027-01-01T23:26:08.299Z",
+  "updatedAt": "2027-01-01T23:28:01.170Z"
 }
