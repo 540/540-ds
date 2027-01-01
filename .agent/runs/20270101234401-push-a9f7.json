@@ -349,6 +349,27 @@
       "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01DUTy3zsG2QhC14DXGHQgXc",
       "description": "Verify the skillUri fix with fix-check"
+    },
+    {
+      "at": "2027-01-01T23:48:59.785Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_012cmwowyQKvGtDV4bvnYu74",
+      "description": "Run fix-check on skillUri by category to confirm nothing was added"
+    },
+    {
+      "at": "2027-01-01T23:49:02.927Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01FiNkYyyyFucFuUw8FczjCH",
+      "description": "Record the pre-fix baseline, restore the fix, and run fix-check"
+    },
+    {
+      "at": "2027-01-01T23:49:18.912Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01KnGd3uYJgmtYv1RymEHzwo",
+      "description": "Propose the skill uri encoding fix for candidate c1 with its test"
     }
   ],
   "commands": [
@@ -409,7 +430,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2027-01-01T23:48:37.911Z",
+    "at": "2027-01-01T23:49:06.119Z",
     "base": "539d5076e2e923cc2839f052371d437bf7b34b32",
     "files": [
       {
@@ -460,5 +481,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:44:06.102Z",
-  "updatedAt": "2027-01-01T23:48:57.365Z"
+  "updatedAt": "2027-01-01T23:49:19.622Z"
 }
