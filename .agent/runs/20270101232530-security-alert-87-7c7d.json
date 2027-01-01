@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:26:46.224Z",
       "text": "Alert #87: throw in mcp/skills.ts registerSkills lambda; reviewing it"
+    },
+    {
+      "at": "2027-01-01T23:31:30.654Z",
+      "text": "Alert #87 is a false positive (SDK turns the throw into -32602); proposing skills spec behaviours"
     }
   ],
   "steps": [
@@ -446,6 +450,13 @@
       "detail": "cd …/work/540-ds/540-ds; B=…/predictable-runtime-installed/bin/…",
       "tool": "toolu_01ERKVxQ8ZqRQSKnp2oSmZMx",
       "description": "Sync again so the linked test runs, and run the MCP test suite"
+    },
+    {
+      "at": "2027-01-01T23:31:30.654Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; B=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01SUvXAXczc4SMLsEWnN73f4",
+      "description": "Propose the skills spec behaviours as a pull request, keeping local settings out of the commit"
     }
   ],
   "commands": [
@@ -556,5 +567,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:33.378Z",
-  "updatedAt": "2027-01-01T23:31:15.936Z"
+  "updatedAt": "2027-01-01T23:31:31.216Z"
 }
