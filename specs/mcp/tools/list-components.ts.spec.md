@@ -9,7 +9,7 @@ predictable: spec
 <!-- predictable:module-summary=Provides a single MCP tool handler that lists available design system components by delegating to shared logic. -->
 **Areas:** MCP Tools
 
-`list-components.ts` — List-components. No requirements recorded yet.
+listComponents defines the MCP tool list-components, with an optional level (atom, molecule, organism or template). Its handler returns as JSON the metadata version, the count and every component of that level (every component when it is omitted), each with its name, level, the first sentence of its description (of its first part's description when it has none, or null) and, only when it has parts, the names of its parts.
 
 ### Types
 

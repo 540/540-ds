@@ -9,7 +9,7 @@ predictable: spec
 <!-- predictable:module-summary=This module exposes a getTokens function that retrieves the design token data from the shared layer for consumers elsewhere in the system. -->
 **Areas:** Tokens
 
-`get-tokens.ts` — Get-tokens. No requirements recorded yet.
+getTokens defines the MCP tool get-tokens, with an optional category (color, measure or typography) and an optional query. Its handler takes the tokens of that category, or of every category when it is omitted, keeps those whose name or group contains the query case-insensitively (all when no query is given), and returns as JSON the metadata version, the count and the tokens.
 
 ### Types
 
