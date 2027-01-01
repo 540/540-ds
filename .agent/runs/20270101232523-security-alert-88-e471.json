@@ -312,6 +312,20 @@
       "detail": "python3 - <<'EOF'",
       "tool": "toolu_01QF5Bym682ysXenLz5TboZm",
       "description": "Extract the no-throw records for the render core module"
+    },
+    {
+      "at": "2027-01-01T23:29:24.908Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'EOF'",
+      "tool": "toolu_01BfLaNLeXCoCz1LakHFrVdK",
+      "description": "Show fromAttr's no-throw records and their status"
+    },
+    {
+      "at": "2027-01-01T23:29:24.909Z",
+      "verb": "Ran",
+      "detail": "python3 - <<'EOF'",
+      "tool": "toolu_01BFKTmPbMA93FEZPMq9e1qQ",
+      "description": "List all no-throw records of the render core module"
     }
   ],
   "commands": [
@@ -422,5 +436,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:26.303Z",
-  "updatedAt": "2027-01-01T23:29:22.368Z"
+  "updatedAt": "2027-01-01T23:29:29.049Z"
 }
