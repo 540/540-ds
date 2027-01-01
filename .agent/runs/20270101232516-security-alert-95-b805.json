@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:26:55.383Z",
       "text": "Alert #95: fromJson's throws are TagError validation caught by its only caller; reporting a false positive"
+    },
+    {
+      "at": "2027-01-01T23:27:32.745Z",
+      "text": "Alert #95 not reproduced: latest analysis of b827b39 no longer reports fromJson; its TagError throws are caught by fromAttr's caller. No change."
     }
   ],
   "steps": [
@@ -352,5 +356,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:19.693Z",
-  "updatedAt": "2027-01-01T23:27:36.098Z"
+  "updatedAt": "2027-01-01T23:27:54.160Z"
 }
