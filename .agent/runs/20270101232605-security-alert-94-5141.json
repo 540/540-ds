@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:27:35.749Z",
       "text": "Reviewing alert #94 (fromJson throw in render core)"
+    },
+    {
+      "at": "2027-01-01T23:28:25.217Z",
+      "text": "Alert #94: false positive (TagError validation, caught by caller); the latest analysis no longer reports it. No change."
     }
   ],
   "steps": [
@@ -204,9 +208,9 @@
       "at": "2027-01-01T23:28:10.182Z",
       "verb": "Ran",
       "detail": "python3 -c \"",
+      "failed": true,
       "tool": "toolu_01R1AL6SKTU2NGBAKL3tmjhL",
-      "description": "Find the fromJson finding entries in the sync output",
-      "failed": true
+      "description": "Find the fromJson finding entries in the sync output"
     },
     {
       "at": "2027-01-01T23:28:13.305Z",
@@ -214,6 +218,20 @@
       "detail": "grep -n -B3 -A8 'core.fromJson\"' tmp/sync.json",
       "tool": "toolu_01Gfe9wzkjLpob8V5kLN8Yt6",
       "description": "Grep the sync output for the fromJson finding's fields"
+    },
+    {
+      "at": "2027-01-01T23:28:16.422Z",
+      "verb": "Ran",
+      "detail": "grep -c 'no_throw' tmp/sync.json; sed -n 1120,1135p tmp/sync.js…",
+      "tool": "toolu_018yQRnq9DF5Ljm2iCZ5T9oo",
+      "description": "Check whether any no-throw finding remains in the latest analysis"
+    },
+    {
+      "at": "2027-01-01T23:28:25.217Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable agent notify \"A…",
+      "tool": "toolu_01PWXnZ8U5c2qwqxCK1qXbU1",
+      "description": "Notify the outcome and write the session reply"
     }
   ],
   "commands": [
@@ -324,5 +342,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:26:08.299Z",
-  "updatedAt": "2027-01-01T23:28:15.141Z"
+  "updatedAt": "2027-01-01T23:28:58.945Z"
 }
