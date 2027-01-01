@@ -6,6 +6,10 @@ Design system of 540, in React + Storybook. Its first purpose is building the ta
 
 Read `src/docs/normas-charlas.md` in full and follow it as hard rules. In short: only catalog components and their props; no custom CSS, inline styles, hand-written values or new libraries; text only in primary/secondary tones; the accent yellow only where the rules list it; every numbered block is a `BlockTitle` with a photo; effects come only from the components. If the request asks for something the rules forbid, say which rule and propose the system piece that solves it; do not work around the rule.
 
+## Design changes
+
+For a design change to the system (a component, a token, a doc), follow the `cambio-ds` skill (`.claude/skills/cambio-ds/SKILL.md`). The `PreToolUse` hook in `.claude/hooks/guardrails.mjs` blocks `npm publish`, `firebase deploy`, `git tag` and pushes to `main`, and the `SessionStart` hook in `.claude/hooks/sync.mjs` fetches origin, fast-forwards a clean `main` and runs `npm install` when the lockfile changed; technical people turn both off with `"env": { "DS_INFRA": "1" }` in their `.claude/settings.local.json`.
+
 ## Conventions
 
 - Code, file names and comments in English; documentation (`_docs/*.md`, stories' descriptions) in Spanish.

@@ -7,7 +7,7 @@ import { createHarness, openPieces } from './lib/pieces-harness.mjs';
 const dir = path.resolve(process.argv[2] ?? path.join(import.meta.dirname, '..', 'pieces'));
 const { manifest, load, text } = await openPieces(dir);
 
-const ISLANDS = Object.entries(manifest.components).filter(([, c]) => c.island).map(([name]) => name);
+const ISLANDS = Object.entries(manifest.components).filter(([, c]) => c.island && !c.carriesSteps).map(([name]) => name);
 const used = [...new Set([...ISLANDS, 'Slide', 'Text', 'SectionHeader', 'Card', 'CaseItem', 'Metric', 'Grid', 'Stack'])];
 const modules = Object.fromEntries(await Promise.all(used.map(async (name) => [name, await load(manifest.components[name].server)])));
 const rt = await load(manifest.runtime.server);

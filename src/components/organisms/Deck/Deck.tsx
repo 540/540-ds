@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Bullets } from '../../atoms/Bullets';
 import { ThemeToggle } from '../../atoms/ThemeToggle';
 import { Menu } from '../../molecules/Menu';
@@ -27,7 +27,7 @@ function readTheme(key: string, fallback: DeckTheme): DeckTheme {
 
 /**
  * Deck is the frame of a talk: the blobs behind, the top bar that hides while navigating,
- * the stops (Slides), the side index, keyboard navigation, the remembered theme and the footer.
+ * the stops (Slides), the side index, keyboard and wheel navigation, the remembered theme and the footer.
  */
 export function Deck({
   items,
@@ -40,15 +40,21 @@ export function Deck({
   blobs = DECK_DEFAULTS.blobs,
   homeHref = DECK_DEFAULTS.homeHref,
   homeLabel = DECK_DEFAULTS.homeLabel,
+  wheel = DECK_DEFAULTS.wheel,
   className,
 }: DeckProps) {
   const mainRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState<DeckTheme>(() => readTheme(storageKey, defaultTheme));
+  const [theme, setTheme] = useState<DeckTheme>(defaultTheme);
   const [barHidden, setBarHidden] = useState(false);
   const [indexVisible, setIndexVisible] = useState(false);
-  const { stops, current, goTo } = useDeckNavigation(mainRef, footerRef);
+  const { stops, current, goTo } = useDeckNavigation(mainRef, footerRef, wheel);
+
+  useLayoutEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    setTheme(readTheme(storageKey, defaultTheme));
+  }, [storageKey, defaultTheme]);
 
   const toggleTheme = (dark: boolean) => {
     const next: DeckTheme = dark ? 'dark' : 'light';
@@ -63,7 +69,8 @@ export function Deck({
   };
 
   // The bar: fixed on the cover. While navigating it hides; it only comes back when the pointer
-  // reaches the top edge (120 px) and hides again 1 s after leaving, unless busy (menu, focus, hover).
+  // reaches the top edge (120 px) or the keyboard focus enters it, and hides again 1 s after
+  // either leaves, unless busy (menu, focus, hover).
   const wakeAt = useRef(0);
   const pointerTop = useRef(false);
   const atCover = useCallback(() => window.scrollY < window.innerHeight * 0.6, []);
@@ -82,8 +89,15 @@ export function Deck({
       raf = requestAnimationFrame(watch);
     };
     raf = requestAnimationFrame(watch);
-    const hide = () => {
-      if (!atCover() && !pointerTop.current) setBarHidden(true);
+    const keyboardFocusInBar = () => Boolean(barRef.current?.querySelector(':focus-visible'));
+    const hide = (e: Event) => {
+      if (e instanceof KeyboardEvent && (e.key === 'Tab' || e.key === 'Shift')) return;
+      if (!atCover() && !pointerTop.current && !keyboardFocusInBar()) setBarHidden(true);
+    };
+    const onFocusIn = () => {
+      if (!keyboardFocusInBar()) return;
+      wakeAt.current = performance.now();
+      setBarHidden(false);
     };
     const onMove = (e: PointerEvent) => {
       pointerTop.current = e.clientY < 120;
@@ -99,7 +113,10 @@ export function Deck({
     window.addEventListener('scroll', hide, { passive: true });
     document.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', onLeave);
+    const bar = barRef.current;
+    bar?.addEventListener('focusin', onFocusIn);
     return () => {
+      bar?.removeEventListener('focusin', onFocusIn);
       cancelAnimationFrame(raf);
       document.removeEventListener('keydown', hide, true);
       window.removeEventListener('scroll', hide);
@@ -118,7 +135,7 @@ export function Deck({
   const firstStopOf = (mark: number) => (grouped ? Math.ceil((mark * stops.length) / marks) : mark);
 
   return (
-    <div className={classes} data-theme={theme} data-deck="">
+    <div className={classes} data-theme={theme} data-deck="" data-wheel={wheel}>
       {blobs ? <Blobs /> : null}
 
       <div ref={barRef} className={styles.bar} data-hidden={barHidden ? '' : undefined}>

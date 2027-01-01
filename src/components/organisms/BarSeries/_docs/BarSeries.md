@@ -58,6 +58,7 @@ Todas las barras miden contra la misma cifra: la mayor (o el mayor total, si van
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - De 2 a 4 series y de 3 a 8 filas.
 - Nombres de fila cortos.
 - La serie que cuenta la historia, la primera.

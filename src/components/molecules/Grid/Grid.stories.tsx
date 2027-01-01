@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Card } from '../Card';
 import { Grid, GridItem } from './Grid';
 import { GRID_ALIGNS, GRID_DEFAULTS, GRID_LAYOUTS } from './types';
@@ -68,7 +69,7 @@ export const SieteYCinco: Story = {
 
 export const CincoCompacta: Story = {
   name: 'Cinco, compacta',
-  parameters: { docs: { description: { story: 'Cinco columnas iguales con la densidad compacta: textos y rellenos un punto más pequeños para que quepan.' } } },
+  parameters: { docs: { description: { story: 'Cinco columnas iguales desde 1024 px con la densidad compacta: textos y rellenos un punto más pequeños para que quepan. Estrecha el **Viewport**: dos por fila en tablet, una en móvil.' } } },
   render: () => (
     <Grid layout="five" compact>
       {[1, 2, 3, 4, 5].map((n) => (
@@ -78,9 +79,21 @@ export const CincoCompacta: Story = {
   ),
 };
 
+export const CincoEnMovil: Story = {
+  name: 'Cinco, en móvil',
+  globals: { viewport: { value: 'mobile' } },
+  parameters: { docs: { description: { story: '`five` por debajo de 600 px: una celda por fila. En tablet van dos por fila; las cinco columnas, desde 1024 px.' } } },
+  render: CincoCompacta.render,
+  play: async ({ canvasElement }) => {
+    const grid = canvasElement.firstElementChild as HTMLElement;
+    const lefts = [...grid.children].map((cell) => cell.getBoundingClientRect().left);
+    await expect(new Set(lefts).size).toBe(1);
+  },
+};
+
 export const TresYDos: Story = {
   name: 'Tres y dos',
-  parameters: { docs: { description: { story: 'Cinco piezas: tres arriba y dos centradas debajo, desde 1024 px.' } } },
+  parameters: { docs: { description: { story: 'Cinco piezas: tres arriba y dos centradas debajo, desde 1024 px. Por debajo cuentan los spans (con `span={4}`, dos por fila en tablet y una en móvil).' } } },
   render: () => (
     <Grid layout="fiveCentered">
       {[1, 2, 3, 4, 5].map((n) => (

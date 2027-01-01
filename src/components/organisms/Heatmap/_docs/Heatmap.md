@@ -58,6 +58,7 @@ Con 168 celdas, una cifra en cada una es ruido. El mapa enseña dónde están lo
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - Nombres cortos en filas y columnas («Lun», «9 h», «S1»).
 - `min` y `max` fijos cuando la escala tiene extremos naturales (0 % y 100 %) o cuando dos mapas se comparan.
 - Hasta unas 10 filas y 24 columnas.

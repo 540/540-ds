@@ -5,17 +5,18 @@ El dato: **una cifra grande, lo que mide en gris y su variación en negrita, den
 1. **Cifra** en `title-l`, como `h3`.
 2. **Etiqueta** en `body-s` secundario: qué mide.
 3. **Variación** en `body-s-bold` primario: cuánto ha cambiado y desde dónde.
-4. **MetricNote**, aparte: la nota de abajo de una fila de datos (de dónde salen), en `body-s` a 14 px incluso en proyección.
+4. **MetricNote**, aparte: la nota de la fuente (qué se midió, cuándo y cómo), debajo de una fila de `Metric` o de **cualquier gráfica**, en `body-s` a 14 px incluso en proyección.
 
 La caja es la de Card: borde fino, sin radio, sin sombra, centrada.
 
 ## Cuándo usarlo
 
 - Tres o cuatro cifras comparables en una fila, con su nota de origen debajo.
+- `MetricNote`, también sin `Metric`: debajo de unas `Bars`, un `LineChart` o cualquier otra gráfica, en un `Stack gap="s"` con ella. Las gráficas no tienen opción propia para la fuente: es esta nota. Si varias comparten fuente, una sola nota.
 
 ## Cuándo no
 
-- Una cifra sola en medio de un texto: va en el texto.
+- Una cifra sola en medio de un texto: va en el texto, con su fuente dicha ahí mismo, sin `MetricNote`.
 - Texto largo: la etiqueta es una línea.
 
 ## Variantes
@@ -45,6 +46,7 @@ Las notas de telemetría son letra pequeña de verdad: 14 px aunque el cuerpo su
 **Do**
 
 - Tres o cuatro Metric en un Grid, y una MetricNote debajo.
+- Una MetricNote debajo de cada gráfica, con su fuente.
 - Cifras con la unidad.
 
 **Don't**

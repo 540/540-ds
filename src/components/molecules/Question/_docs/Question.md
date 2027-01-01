@@ -8,10 +8,11 @@ Una línea de 1 px arriba, 16 px de aire, la pregunta en `body-m` primario (con 
 
 - Preguntas numeradas con su respuesta, apiladas.
 - Dentro de una tarjeta o de una hoja.
+- Preguntas abiertas a la sala: numeradas, sin respuesta y debajo del título de la parada. Si hace falta un matiz, va en la misma línea, detrás de la pregunta en negrita («**Q1 · ¿Qué mediríais primero?** Pensad en vuestro equipo»).
 
 ## Cuándo no
 
-- Una pregunta sin respuesta que abre una parada: eso es un título.
+- Una pregunta suelta que abre la parada: eso es un título. Una lista de preguntas a la sala sí es `Question`, aunque ninguna lleve respuesta.
 
 ## Variantes
 

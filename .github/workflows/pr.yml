@@ -29,8 +29,12 @@ jobs:
         run: npx tsc -p tsconfig.app.json --noEmit
       - name: Lint
         run: npm run lint
+      - name: Claude Code hooks
+        run: node --test '.claude/hooks/*.test.mjs'
       - name: Server rendering of every story
         run: npm run test:ssr
+      - name: Islands hydrate on Preact
+        run: npm run test:islands
       - name: Install Chromium for the Storybook tests
         run: npx playwright install --with-deps chromium
       - name: Storybook tests (interactions and a11y)

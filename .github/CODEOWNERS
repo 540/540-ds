@@ -1,3 +1,21 @@
-# Workflows deploy the MCP and Storybook and publish the npm package: a change here needs the
-# review of an owner. The ruleset of main requires the review of a code owner.
-/.github/ @LeWricka @gorkma @mikelros @pabloalbizu
+# Only the infrastructure needs a technical review: the MCP, the workflows, the deploy, the build, the files
+# that define the required checks and the Claude Code guardrails. Components, tokens, foundations, docs, templates,
+# rules and images have no owner: the required checks of the ruleset of main protect them. The ruleset requires the
+# review of a code owner.
+/mcp/ @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.github/ @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/firebase/ @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/firebase.json @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.firebaserc @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/scripts/ @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/package.json @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/package-lock.json @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/vite*.config.ts @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/tsconfig*.json @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.storybook/main.ts @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.storybook/preview.tsx @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.oxlintrc.json @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/src/*.test.ts* @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/src/*.setup.ts @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/.claude/ @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll
+/CLAUDE.md @CoSmOsHeaven @Ignarts @evirunurm @IzarRipoll

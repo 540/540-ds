@@ -50,6 +50,7 @@ Se pasan las cantidades; los porcentajes salen de su suma, con coma decimal y es
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - Dos partes cuando la frase es «X de cada Y».
 - La parte que importa a la izquierda.
 

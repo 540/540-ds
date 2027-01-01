@@ -1,7 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
+import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { TagError, renderTalk } from '../scripts/render/index.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -162,9 +165,42 @@ describe('renderTalk', () => {
   });
 
   it('warns when a static wrapper cuts a piece off its steps', async () => {
-    const { warnings } = await render('<rev-steps total="1"><rev-step><rev-stack><rev-count value="1"></rev-count></rev-stack></rev-step></rev-steps>');
+    const { warnings } = await render('<rev-steps total="1"><rev-card title="Una"><rev-step from="1"><rev-text>Uno</rev-text></rev-step></rev-card></rev-steps>');
     expect(warnings).toHaveLength(1);
-    expect(warnings[0]).toContain('<rev-stack>');
+    expect(warnings[0]).toContain('<rev-card>');
+    expect(warnings[0]).toContain('<rev-grid>');
+  });
+
+  it('carries the steps through Stack and Grid, which stay static outside Steps', async () => {
+    const { html, islands, warnings } = await render(`
+<rev-slide id="tarjetas">
+  <rev-steps total="2">
+    <rev-stack>
+      <rev-section-header title="Dos tarjetas" align="center"></rev-section-header>
+      <rev-grid>
+        <rev-grid-item span="6"><rev-step from="1"><rev-card title="Uno">Una frase.</rev-card></rev-step></rev-grid-item>
+        <rev-grid-item span="6"><rev-step from="2"><rev-card title="Dos">Otra frase.</rev-card></rev-step></rev-grid-item>
+      </rev-grid>
+    </rev-stack>
+  </rev-steps>
+</rev-slide>
+<rev-slide id="fuera"><rev-grid><rev-grid-item span="12"><rev-text>Fuera de los pasos</rev-text></rev-grid-item></rev-grid></rev-slide>`);
+    expect(warnings).toEqual([]);
+    expect(islands).toEqual(['Steps']);
+    const props = JSON.parse(html.match(/<ds-island data-c="Steps"[^>]*data-p="([^"]*)"/)![1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&'));
+    expect(props.children.$el).toBe('Stack');
+    expect(JSON.stringify(props.children)).toContain('{"$el":"GridItem","p":{"span":6,"children":{"$el":"Step","p":{"from":1');
+
+    const { dom, errors } = await open(html);
+    const doc = dom.window.document;
+    const shown = () => Array.from(doc.querySelectorAll('[data-steps] [aria-hidden="true"][inert]')).length;
+    expect(errors).toEqual([]);
+    expect(doc.querySelectorAll('ds-island')).toHaveLength(1);
+    expect(shown()).toBe(2);
+    doc.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(shown()).toBe(1);
+    dom.window.close();
   });
 
   it('warns when one stop shape passes 30 % of the content stops', async () => {
@@ -185,6 +221,17 @@ describe('renderTalk', () => {
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toContain('two stops in a row with the same shape');
     expect(warnings[0]).toContain('uno and dos');
+  });
+
+  it('leaves the block titles out of the variety check and measures the share only from five content stops', async () => {
+    const list = (id: string) => `<rev-slide id="${id}"><rev-simple-list items='["Uno"]'></rev-simple-list></rev-slide>`;
+    const quote = (id: string) => `<rev-quote id="${id}" sentence="«Una cita.»" author="Alguien"></rev-quote>`;
+    const block = (id: string) => `<rev-block-title id="${id}" ordinal="01" title="Un bloque"></rev-block-title>`;
+    const deck = (stops: string[]) => `<rev-deck items='[]' footer='{"tagline":"Pie.","copyright":"© 2026 540"}' storage-key="">${stops.join('')}</rev-deck>`;
+    expect((await render(deck([list('a'), quote('b'), list('c'), quote('d')]))).warnings).toEqual([]);
+    const { warnings } = await render(deck([list('a'), block('bloque'), list('b')]));
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toContain('two stops in a row with the same shape (slide: simple-list): a and b');
   });
 
   it('warns about a big photo with a sentence under it', async () => {
@@ -244,9 +291,78 @@ describe('renderTalk', () => {
     expect(message).not.toContain('needs "rows"');
   });
 
+  it('checks a JSON prop value against its type, field by field, and reports the first misfit of each attribute as a problem', async () => {
+    const message = await problems(`
+      <rev-slide id="s">
+        <rev-flow steps='[{"label":"a","highlighted":"yes"},{"highlighted":true}]'></rev-flow>
+        <rev-bars label="b" rows='[{"label":"x","value":"3"}]'></rev-bars>
+      </rev-slide>`);
+    expect(message).toContain('test has 2 problems:');
+    expect(message).toContain('test 3:19: <rev-flow> steps[0].highlighted is true or false, not "yes"');
+    expect(message).not.toContain('steps[1]');
+    expect(message).toContain('rows[0].value is a number, not "3"');
+  });
+
+  it('lists every attribute value it cannot read instead of stopping at the first', async () => {
+    const message = await problems(`
+      <rev-slide id="y">
+        <rev-button disabled="maybe">x</rev-button>
+        <rev-bars label="b" rows='{oops'></rev-bars>
+        <rev-count value></rev-count>
+      </rev-slide>`);
+    expect(message).toContain('3 problems');
+    expect(message).toContain('disabled is true or false, not "maybe"');
+    expect(message).toContain('rows takes JSON');
+    expect(message).toContain('could not read "{oops"');
+    expect(message).toContain('value needs a value');
+  });
+
+  it('rejects an unknown character entity with a TagError naming it and its position', async () => {
+    const message = await problems(`<rev-text>Uno &bogus; dos</rev-text>`);
+    expect(message).toContain('test has 1 problem');
+    expect(message).toMatch(/test 1:11: unknown entity &bogus;/);
+  });
+
+  it('rejects a numeric character reference past the last code point with a TagError naming it and its position', async () => {
+    for (const reference of ['&#x110000;', '&#1114112;']) {
+      const message = await problems(`<rev-text>Uno ${reference} dos</rev-text>`);
+      expect(message).toContain('test has 1 problem');
+      expect(message).toContain(`test 1:11: invalid character reference ${reference}`);
+    }
+    expect((await render(`<rev-text>&#x10FFFF;&#65;</rev-text>`)).html).toContain('\u{10FFFF}A');
+  });
+
   it('rejects what would not work offline', async () => {
     expect(await problems(`<rev-image src="https://example.com/a.webp" alt="a"></rev-image>`)).toContain('remote image');
     expect(await problems(`<rev-image src="no-such-photo.webp" alt="a"></rev-image>`)).toContain('image not found');
+  });
+
+  it('lists an image path with a malformed % escape next to the other problems', async () => {
+    const message = await problems(`<rev-image src="100%.png" alt="a"></rev-image>\n<rev-slyde></rev-slyde>`);
+    expect(message).toContain('test has 2 problems');
+    expect(message).toMatch(/test 1:12: .*invalid image path: 100%\.png/);
+    expect(message).toContain('test 2:1: unknown tag <rev-slyde>');
+  });
+
+  it('rejects a page whose styles would load a file from outside', async () => {
+    const cache = path.join(root, 'node_modules/.cache');
+    mkdirSync(cache, { recursive: true });
+    const copy = mkdtempSync(path.join(cache, 'pieces-'));
+    try {
+      cpSync(pieces, copy, { recursive: true });
+      const manifest = JSON.parse(readFileSync(path.join(copy, 'manifest.json'), 'utf8'));
+      appendFileSync(path.join(copy, manifest.base.css), "\n.remote { background: url('https://example.com/a.webp'); }\n");
+      const rendering = renderTalk(STATIC_TALK, { pieces: copy, baseDir, origin: 'test' });
+      await expect(rendering).rejects.toBeInstanceOf(TagError);
+      await expect(rendering).rejects.toThrow('the page would need files from outside: https://example.com/a.webp');
+    } finally {
+      rmSync(copy, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a call without the pieces folder before reading anything', async () => {
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', {} as never)).rejects.toThrow('renderTalk needs the pieces folder');
+    await expect(renderTalk('<rev-text>Hola.</rev-text>', { pieces: '' })).rejects.toThrow('renderTalk needs the pieces folder');
   });
 
   it('embeds photos of the image library and warns when one repeats', async () => {
@@ -324,5 +440,125 @@ ${tags}
     const files = new Set([manifest.base.css, ...Object.values(manifest.components as Record<string, { css: string[] }>).flatMap((c) => c.css)]);
     for (const file of files) expect(existsSync(path.join(runtime, file.replace(/\.css$/, '.js'))), file).toBe(true);
     expect(readFileSync(path.join(runtime, 'css/base.js'), 'utf8')).toContain('url(data:font/woff2;base64,');
+  });
+});
+
+describe('540-ds-render (the command line)', () => {
+  const cli = path.join(root, 'scripts/render/cli.mjs');
+  const run = (...args: string[]) => {
+    const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+    return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+  };
+  const made: string[] = [];
+  const tempDir = () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'render-cli-'));
+    made.push(dir);
+    return dir;
+  };
+  afterEach(() => {
+    for (const dir of made.splice(0)) rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('prints the usage and exits 0 with --help', () => {
+    const { status, stdout } = run('--help');
+    expect(status).toBe(0);
+    expect(stdout).toMatch(/^usage: 540-ds-render/);
+  });
+
+  it('exits 2 with the usage on an unknown option or without exactly one talk', () => {
+    for (const args of [['--nope'], [], ['a.rev.html', 'b.rev.html']]) {
+      const { status, stderr } = run(...args);
+      expect(status, args.join(' ')).toBe(2);
+      expect(stderr, args.join(' ')).toContain('usage: 540-ds-render');
+    }
+  });
+
+  it('prints the tag contract with --contract and the version with --version', () => {
+    const contract = run('--contract');
+    expect(contract.status).toBe(0);
+    expect(contract.stdout).toBe(readFileSync(path.join(root, 'scripts/render/CONTRATO.md'), 'utf8'));
+    const version = run('--version', '--pieces', pieces);
+    expect(version.status).toBe(0);
+    expect(version.stdout.trim()).toBe(JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8')).version);
+  });
+
+  it('prints the props of the tags named in any spelling, and exits 1 naming the unknown ones', () => {
+    const { tags } = JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8'));
+    const picked = run('--tags', 'GridItem', 'grid-item', 'rev-card', '--pieces', pieces);
+    expect(picked.status).toBe(0);
+    expect(JSON.parse(picked.stdout)).toEqual({ 'rev-grid-item': tags['rev-grid-item'], 'rev-card': tags['rev-card'] });
+    expect(JSON.parse(run('--tags', '--pieces', pieces).stdout)).toEqual(tags);
+    const unknown = run('--tags', 'Card', 'Nope', 'Nada', '--pieces', pieces);
+    expect(unknown.status).toBe(1);
+    expect(unknown.stderr).toMatch(/^unknown tags: Nope, Nada\. Known: /);
+  });
+
+  it('renders the talk next to it without .rev, or where -o says, and reports what it wrote', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'charla.rev.html');
+    writeFileSync(input, '<rev-slide id="a"><rev-text>Hola</rev-text></rev-slide>');
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(0);
+    expect(readFileSync(path.join(dir, 'charla.html'), 'utf8')).toContain('<html lang="es">');
+    expect(stderr).toMatch(/charla\.html: \d+ KB, .+, \d+ components, no JS/);
+    const out = path.join(dir, 'otra.html');
+    expect(run(input, '-o', out, '--lang', 'en', '--pieces', pieces).status).toBe(0);
+    expect(readFileSync(out, 'utf8')).toContain('<html lang="en">');
+  });
+
+  it('refuses to overwrite its input and exits 2', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'charla.html');
+    writeFileSync(input, STATIC_TALK);
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(2);
+    expect(stderr).toContain('the output would overwrite');
+    expect(readFileSync(input, 'utf8')).toBe(STATIC_TALK);
+  });
+
+  it('prints only the message of a rejected talk, writes nothing and exits 1', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'mala.rev.html');
+    writeFileSync(input, '<rev-metirc value="1"></rev-metirc>');
+    const { status, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(1);
+    expect(stderr).toContain('unknown tag <rev-metirc>');
+    expect(stderr).not.toMatch(/\n\s+at /);
+    expect(existsSync(path.join(dir, 'mala.html'))).toBe(false);
+  });
+
+  it('lets any other error escape uncaught: a missing talk ends with exit 1 and a stack trace', () => {
+    const dir = tempDir();
+    const input = path.join(dir, 'falta.rev.html');
+    const { status, stdout, stderr } = run(input, '--pieces', pieces);
+    expect(status).toBe(1);
+    expect(stdout).toBe('');
+    expect(stderr).toContain('ENOENT');
+    expect(stderr).toMatch(/\n\s+at /);
+    expect(existsSync(path.join(dir, 'falta.html'))).toBe(false);
+  });
+});
+
+describe('540-ds-render output through a pipe', () => {
+  const cli = path.join(root, 'scripts/render/cli.mjs');
+  const run = (...args: string[]) => spawnSync(process.execPath, [cli, ...args, '--pieces', pieces], { encoding: 'utf8' });
+
+  // Only macOS can catch a regression here: on Linux, Node writes to pipes synchronously
+  it('prints the whole contract and the props of every tag', () => {
+    const contract = run('--contract');
+    expect(contract.status).toBe(0);
+    expect(contract.stdout).toBe(readFileSync(path.join(root, 'scripts/render/CONTRATO.md'), 'utf8'));
+    const tags = run('--tags');
+    expect(tags.status).toBe(0);
+    expect(JSON.parse(tags.stdout)).toEqual(JSON.parse(readFileSync(path.join(pieces, 'manifest.json'), 'utf8')).tags);
+  });
+
+  it('ends quietly when the reader closes early', async () => {
+    const child = spawn(process.execPath, [cli, '--tags', '--pieces', pieces], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stderr = '';
+    child.stderr.on('data', (chunk) => (stderr += chunk));
+    child.stdout.destroy();
+    const [code] = await once(child, 'close');
+    expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
   });
 });

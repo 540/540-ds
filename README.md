@@ -35,6 +35,29 @@ Otros comandos útiles:
 
 Cada PR pasa en CI (`.github/workflows/pr.yml`) tipos, lint, `test:ssr` y las pruebas de Storybook. La accesibilidad falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`): una historia con una violación rompe el CI. Las que aún fallan llevan `parameters: { a11y: { test: 'todo' } }` y un comentario `// TODO a11y: <regla>`; esa es la lista de toleradas (`grep -rn "TODO a11y" src`) y solo puede encoger: al arreglar un componente se quita su excepción, y no se añaden nuevas.
 
+## Editarlo con Redy Studio (solo equipo de 540)
+
+[Redy Studio](https://github.com/540/redy-studio) pinta los componentes reales del sistema desde sus historias y deja a diseño cambiar tokens y componentes y llevarlos a una PR, sin abrir el código. Es privado: no es una dependencia del sistema y se instala aparte, sin guardarlo en `package.json`.
+
+1. Crea un token de GitHub con `read:packages` y acceso a la organización `540`, y guárdalo en tu `~/.npmrc` (no en el del repo):
+
+   ```ini
+   //npm.pkg.github.com/:_authToken=<tu token>
+   ```
+
+   El `.npmrc` del repo ya dice que el scope `@540` vive en GitHub Packages.
+
+2. Instálalo y arráncalo:
+
+   ```bash
+   npm install --no-save @540/redy-studio
+   npm run studio
+   ```
+
+   Se abre en `http://localhost:6010`. Lo configuran `redy.config.ts` y `redy.preview.tsx`; los datos del estudio (componentes pendientes, flujos) van en `.redy/`, que se versiona: así los borradores de diseño se comparten con el resto del equipo. Necesita Node 26, `gh` autenticado y Claude Code para los cambios con Claude y para «Crear PR».
+
+Como no está en `package.json`, cada `npm install` o `npm ci` lo quita: vuelve a instalarlo con el paso 2.
+
 ## Cómo está organizado
 
 ```
@@ -100,6 +123,18 @@ Lo mismo vale para un tamaño de espacio o de letra: primitivo, semántico y man
 
 Están en `src/docs/normas-charlas.md` y se leen en Storybook en **Introducción / Normas para charlas**. Son obligatorias para cualquier presentación hecha con el sistema, la monte una persona o un agente: estructura, fotos de bloque, texto, márgenes, dónde puede ir el amarillo, efectos y la lista final de comprobación. El `CLAUDE.md` del proyecto obliga a leerlas antes de montar una charla con Claude.
 
+## Cómo pedir un cambio de diseño
+
+Abre Claude Code en la carpeta del proyecto y pide el cambio con tus palabras: «cambia el Card para que…», «quiero un componente nuevo de…», «sube el tamaño del título del Cover». La skill `cambio-ds` se encarga del resto: crea una rama, hace el cambio con sus historias y su ficha, pasa todas las comprobaciones, te enseña el resultado en Storybook para que lo valides y abre la PR explicada en lenguaje de diseño. Si algo técnico falla, lo arregla Claude; tú solo decides cómo se tiene que ver.
+
+**Puedes tocar libremente** componentes, tokens, fundamentos, fichas, plantillas, normas e imágenes. Esas PR no necesitan la revisión de un técnico, pero sí que alguien del equipo la apruebe: las comprobaciones automáticas protegen el resto. Si subes algo después de la aprobación, hace falta aprobarla otra vez.
+
+**Infraestructura** es lo que publica, despliega o construye el sistema y lo que define las comprobaciones: `mcp/`, `.github/`, `firebase/`, `scripts/`, `package.json`, las configuraciones de Vite, TypeScript, Storybook (`main.ts` y `preview.tsx`) y el lint, los tests de la raíz de `src/`, `.claude/` y `CLAUDE.md` (la lista está en `.github/CODEOWNERS`). Si tu cambio la necesita, Claude para, te lo explica y redacta una issue para el equipo técnico. Si hace falta instalar una librería, la PR pedirá además la revisión de un técnico; es normal.
+
+No hace falta hacer `pull`: al abrir Claude Code, el proyecto se actualiza solo con lo último de GitHub y, si alguien añadió una librería, la instala (`.claude/hooks/sync.mjs`). Si la rama en la que estabas ya se mergeó o se quedó atrás, Claude lo arregla al pedirle el siguiente cambio.
+
+Claude Code no puede publicar en npm, desplegar, crear versiones ni subir a `main`: un hook (`.claude/hooks/guardrails.mjs`) lo bloquea y te dice qué hacer. Todo entra por una PR. Los técnicos apagan los dos hooks con `"env": { "DS_INFRA": "1" }` en su `.claude/settings.local.json`. Sus pruebas se pasan con `node --test '.claude/hooks/*.test.mjs'`.
+
 ## Cómo pedir un componente nuevo
 
 Abre Claude Code en la carpeta del proyecto y pídeselo con estos datos:
@@ -141,13 +176,13 @@ Deja en `pieces/` lo que la skill necesita para montar un HTML autocontenido sin
 | --- | --- |
 | `server/` | Un módulo ESM por componente, con Preact (a través de `preact/compat`) dentro, para pre-renderizar en Node. `runtime.js` trae `renderIsland`, `renderStatic` y `registryOf`, y mantiene `renderToString` y `renderToStaticMarkup` para las charlas que ya los usaban. |
 | `css/` | `base.css` (tokens, reset y DM Sans) y una hoja por componente. |
-| `islands/` | `runtime.js` (Preact + hidratación) y un script por cada uno de los 14 componentes interactivos. |
+| `islands/` | `runtime.js` (Preact + hidratación) un script por cada componente interactivo y uno para `Grid` y otro para `Stack`, que solo se cargan cuando llevan pasos de `Steps` dentro. |
 | `fonts/` | DM Sans variable, subconjunto latino, con su licencia SIL OFL. |
-| `manifest.json` | Versión, la de Preact (`preact`; antes `react`), y por componente: su módulo, sus hojas en orden de carga su isla, si la tiene, y si lee los pasos de `Steps` (`readsSteps`). También el contrato de etiquetas: `tags`, `phrasing` y `svg`. |
+| `manifest.json` | Versión, la de Preact (`preact`; antes `react`), y por componente: su módulo, sus hojas en orden de carga su isla, si la tiene, si lee los pasos de `Steps` (`readsSteps`) y si los deja pasar sin ser isla (`carriesSteps`). También el contrato de etiquetas: `tags`, `phrasing` y `svg`. |
 | `render/` | El render de charlas: convierte un documento con etiquetas `<rev-…>` en un `.html` autocontenido. Corre con `node`, sin instalar nada ni red. `core.mjs` es la parte que no usa Node (validar y pintar), compartida con el runtime. |
 | `runtime/` | El runtime del navegador: `runtime.js` pinta en la página una charla escrita con etiquetas, con las mismas comprobaciones y el mismo HTML que el render. El manifiesto y cada hoja de estilo (con DM Sans dentro) van como módulos JS, porque un artifact de claude.ai solo carga scripts de un CDN. |
 
-Cómo funciona una isla (el contrato está en `src/runtime/islands.ts`): el componente se pinta en el servidor dentro de `<ds-island>` con sus props en JSON; en el navegador, `runtime.js` lo hidrata. El contenido estático que recibe como hijo va en `<ds-slot>` y Preact no lo toca, así que las islas que hay dentro se hidratan solas; si un slot se vuelve a montar en el cliente, el runtime hidrata las islas nuevas que trae. Lo que lee el contexto de `Steps` (`Step`, `Count`, `Bars`, `Sheet`, `Schema`, `Share`) entra en el árbol de la isla de `Steps` en vez de ir como slot. `Dialog` no es isla: se abre y se cierra con `open` y `onClose`, y una función no viaja en el JSON de las props; quien lo use desde una isla lo lleva dentro de su script. `check:pieces` monta una charla con Deck, Steps, Count, Carousel y Statements y comprueba en jsdom que todo hidrata sin errores.
+Cómo funciona una isla (el contrato está en `src/runtime/islands.ts`): el componente se pinta en el servidor dentro de `<ds-island>` con sus props en JSON; en el navegador, `runtime.js` lo hidrata. El contenido estático que recibe como hijo va en `<ds-slot>` y Preact no lo toca, así que las islas que hay dentro se hidratan solas; si un slot se vuelve a montar en el cliente, el runtime hidrata las islas nuevas que trae. Lo que lee el contexto de `Steps` (`Step`, `Count`, `Bars`, `Sheet`, `Schema`, `Share`) entra en el árbol de la isla de `Steps` en vez de ir como slot, y con ello `Grid` y `Stack` si lo llevan dentro: tienen script (`carriesSteps` en el manifiesto) solo para dejar pasar los pasos, y nunca son isla por sí solos. `Dialog` no es isla: se abre y se cierra con `open` y `onClose`, y una función no viaja en el JSON de las props; quien lo use desde una isla lo lleva dentro de su script. `check:pieces` monta una charla con Deck, Steps, Count, Carousel y Statements y comprueba en jsdom que todo hidrata sin errores.
 
 ### Render de charlas
 

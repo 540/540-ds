@@ -39,16 +39,24 @@
   .span-12 { grid-column: span 12; }
 }
 
-/* Five equal columns */
-.five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+/* Five: one per row on mobile, half a row on tablet, five equal columns from 1024 px */
+@media (min-width: 600px) {
+  .five > .item {
+    grid-column: span 6;
+  }
 }
 
-.five > .item {
-  grid-column: auto;
+@media (min-width: 1024px) {
+  .five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .five > .item {
+    grid-column: auto;
+  }
 }
 
-/* Five: three on top, two centered below (from 1024 px) */
+/* Five centered: three on top, two centered below (from 1024 px); below, the spans of twelve */
 @media (min-width: 1024px) {
   .fiveCentered > .item:nth-child(4) {
     grid-column: 3 / span 4;

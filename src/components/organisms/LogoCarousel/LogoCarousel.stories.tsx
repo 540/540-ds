@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, fireEvent, waitFor } from 'storybook/test';
 import { LogoCarousel } from './LogoCarousel';
 import { LOGO_CAROUSEL_DEFAULTS } from './types';
 import doc from './_docs/LogoCarousel.md?raw';
@@ -56,8 +56,11 @@ const centerHolds = (slots: number): Story['play'] => async ({ canvasElement, st
   await step(`${slots} huecos`, () => expect(getComputedStyle(carousel).getPropertyValue('--slots').trim()).toBe(String(slots)));
   await step('el del medio, resaltado', expectCentered);
   await step('tras un paso, sigue el del medio', async () => {
-    await userEvent.unhover(carousel);
+    // Shut out the real cursor first, then leave and blur explicitly: userEvent.unhover only
+    // moves its own virtual pointer, so it can't undo a pause from a native hover or focus
     carousel.style.pointerEvents = 'none';
+    fireEvent.mouseOut(carousel, { relatedTarget: carousel.ownerDocument.body });
+    carousel.blur();
     const first = carousel.querySelector('[data-pos="0"]');
     await waitFor(() => expect(carousel.querySelector('[data-pos="0"]')).not.toBe(first), { timeout: 3000 });
     await expectCentered();

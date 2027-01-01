@@ -20,7 +20,7 @@
   max-inline-size: 62ch;
 }
 
-/* The notes under a row of metrics stay at the web body-s (14 px) in projection too */
+/* The notes under a row of metrics or a chart stay at the web body-s (14 px) in projection too */
 .note {
   --text-body-s-size: var(--540-font-size-14);
   margin-block-start: var(--space-l);

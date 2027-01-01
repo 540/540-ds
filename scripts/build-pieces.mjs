@@ -20,6 +20,10 @@ const commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().
 
 const ISLANDS = ['Deck', 'Carousel', 'Count', 'Marquee', 'Steps', 'Timeline', 'Bars', 'Spotlight', 'Statements', 'Sheet', 'Schema', 'Share', 'NavMobile', 'LogoCarousel', 'LineChart', 'BarSeries', 'Dumbbell', 'Funnel', 'ProgressRing', 'Waffle', 'Heatmap', 'Scatter'];
 
+// Layout components with no behaviour of their own: they get a client script only so that, inside a Steps block,
+// they can carry its steps down to the Step pieces they hold. They are never an island by themselves.
+const CARRIERS = ['Grid', 'Stack'];
+
 const SHARED = {
   react: '__ds540.React',
   'react/jsx-runtime': '__ds540.jsxRuntime',
@@ -67,7 +71,7 @@ async function findComponents() {
     }
   }
   const names = list.map((c) => c.name);
-  const missing = ISLANDS.filter((n) => !names.includes(n));
+  const missing = [...ISLANDS, ...CARRIERS].filter((n) => !names.includes(n));
   if (missing.length) throw new Error(`Islands with no component: ${missing.join(', ')}`);
   return list;
 }
@@ -208,7 +212,7 @@ async function writeManifest(components, graph, islands) {
       components.map((c) => {
         const file = byEntry[c.name];
         const island = islands[c.name];
-        return [c.name, { group: c.group, server: `server/${file}`, exports: graph[file].exports.filter((e) => /^[A-Z][a-z]/.test(e)), css: [...new Set(cssOf(file))], island: island?.file ?? null, readsSteps: island?.readsSteps ?? false }];
+        return [c.name, { group: c.group, server: `server/${file}`, exports: graph[file].exports.filter((e) => /^[A-Z][a-z]/.test(e)), css: [...new Set(cssOf(file))], island: island?.file ?? null, readsSteps: island?.readsSteps ?? false, carriesSteps: CARRIERS.includes(c.name) }];
       }),
     ),
     tags: await tagsOf(components),
@@ -279,10 +283,10 @@ const components = await findComponents();
 await rm(out, { recursive: true, force: true });
 const graph = await buildServer(components);
 await buildRuntime();
-const islandComponents = components.filter((c) => ISLANDS.includes(c.name));
+const islandComponents = components.filter((c) => ISLANDS.includes(c.name) || CARRIERS.includes(c.name));
 const islands = Object.fromEntries(await Promise.all(islandComponents.map(async (c) => [c.name, await buildIsland(c)])));
 await buildBase();
 const manifest = await writeManifest(components, graph, islands);
 await copyRenderer();
 await buildTalkRuntime(manifest);
-console.log(`pieces ${manifest.version}: ${components.length} components, ${Object.keys(islands).length} islands → ${path.relative(root, out)}/`);
+console.log(`pieces ${manifest.version}: ${components.length} components, ${Object.keys(islands).length - CARRIERS.length} islands, ${CARRIERS.length} step carriers → ${path.relative(root, out)}/`);

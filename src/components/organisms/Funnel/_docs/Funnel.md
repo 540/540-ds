@@ -57,6 +57,7 @@ Centradas, las barras dibujan la forma del embudo. Las cifras van fuera de la ba
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - De 3 a 6 pasos, en el orden del proceso.
 - Nombres de paso cortos («Carrito», «Pago»).
 - Contar en la parada, con un `Metric` o el título, el paso donde más se pierde.

@@ -3,6 +3,12 @@ import remarkGfm from 'remark-gfm';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  // Sidebar order: top-level sections first, then alphabetical inside each
+  storySorts: [
+    {
+      order: ['Introducción', ['Bienvenida', 'Normas para charlas'], 'Fundamentos', ['Color', 'Tipografía', 'Espaciado', 'Tamaños', 'Radios', 'Anchos de pantalla', 'Biblioteca de imágenes'], 'Átomos', 'Moléculas', 'Organismos', 'Plantillas'],
+    },
+  ],
   addons: [
     {
       name: '@storybook/addon-docs', // Documentation pages (MDX) and autodocs

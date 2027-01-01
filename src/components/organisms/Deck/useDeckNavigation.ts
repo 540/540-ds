@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
+import type { DeckWheel } from './types';
+import { DECK_STEP_EVENT, createWheelGesture, ownsWheel, wheelDelta } from './wheel';
+import type { DeckStepDetail } from './wheel';
+import { keyTarget } from '../../../utils/keyTarget';
 
 const WRAPPERS = new Set(['DS-SLOT', 'DS-ISLAND']);
 
@@ -26,9 +30,10 @@ function photoAfter(el: Element): HTMLElement | null {
  * The journey of a talk, ported from the talks' navegacion-540.js (without GSAP):
  * - stops are the Slides inside <main> (at any depth), split by their outermost [data-stop] descendants, plus the footer;
  * - the keyboard moves between stops (and pages inside a stop taller than the window);
+ * - with wheel="stops", one wheel gesture moves like one arrow (a Steps block on screen takes it first);
  * - the current stop is the one holding the center of the window.
  */
-export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footerRef: RefObject<HTMLElement | null>) {
+export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footerRef: RefObject<HTMLElement | null>, wheel: DeckWheel = 'free') {
   const [stops, setStops] = useState<HTMLElement[]>([]);
   const [current, setCurrent] = useState(0);
   const rangesRef = useRef<Array<[number, number]>>([]);
@@ -174,22 +179,19 @@ export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footer
     };
   }, [stops, measure, currentIndex]);
 
-  // Keyboard: arrows, space, page keys, Home and End. Not while typing or with a dialog open.
+  // Keyboard: arrows, space, page keys, Home and End. Not in a field or with a dialog open; Space not on a control.
   useEffect(() => {
-    const editing = (t: EventTarget | null) => {
-      const el = t as HTMLElement | null;
-      if (!el || !el.tagName) return false;
-      return el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
       if (document.querySelector('dialog[open]')) return;
-      if (editing(e.target)) return;
+      const target = keyTarget(e.target);
+      if (target === 'field') return;
       const k = e.key;
       if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') {
         e.preventDefault();
         next();
       } else if (k === ' ' || k === 'Spacebar') {
+        if (target === 'control') return;
         e.preventDefault();
         if (e.shiftKey) prev();
         else next();
@@ -207,6 +209,28 @@ export function useDeckNavigation(mainRef: RefObject<HTMLElement | null>, footer
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [next, prev, goTo, stops.length]);
+
+  // Wheel: one gesture, one arrow. Not with Ctrl (zoom) or Shift, not sideways, not with a dialog
+  // open, not over something that scrolls on its own. A Steps block on screen cancels the step event.
+  useEffect(() => {
+    if (wheel !== 'stops') return;
+    const gesture = createWheelGesture();
+    const onWheel = (e: WheelEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (document.querySelector('dialog[open]')) return;
+      if (ownsWheel(e.target)) return;
+      e.preventDefault();
+      const direction = gesture(wheelDelta(e, window.innerHeight), performance.now());
+      if (!direction) return;
+      const step = new CustomEvent<DeckStepDetail>(DECK_STEP_EVENT, { cancelable: true, detail: { direction } });
+      if (!document.dispatchEvent(step)) return;
+      if (direction > 0) next();
+      else prev();
+    };
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [wheel, next, prev]);
 
   const nameOf = (el: HTMLElement, i: number) => {
     const t = el.querySelector('h1,h2,h3') ?? el.querySelector('p');

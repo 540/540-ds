@@ -7,7 +7,7 @@ export const GRID_ALIGNS = ['stretch', 'center'] as const;
 export type GridAlign = (typeof GRID_ALIGNS)[number];
 
 export type GridProps = {
-  /** twelve: the 12-column grid with spans. five: five equal columns. fiveCentered: three on top, two centered below. */
+  /** twelve: the 12-column grid with spans. five: five equal columns from 1024 px; below, one per row (mobile) or two (tablet). fiveCentered: three on top, two centered below from 1024 px. */
   layout?: GridLayout;
   /** Compact density: smaller text and padding inside. */
   compact?: boolean;

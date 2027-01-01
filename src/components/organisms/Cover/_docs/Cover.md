@@ -6,8 +6,8 @@ La portada de una charla: **el titular en statement, la pregunta, la entrada, la
 2. **Pregunta** en `body-m` secundario, a media retícula, con las líneas equilibradas.
 3. **Entrada** en `body-m` secundario, a media retícula, sin palabra suelta al final.
 4. **Ficha** del evento («Open space 2026») en `body-s`.
-5. **Logotipo del cliente** a 94 px (`--size-logo-client`), con un archivo para claro y otro para oscuro.
-6. **Foto** a sangre (ancho de la ventana), 2:1, `loading="eager"`, pegada al borde inferior de la parada.
+5. **Logotipo del cliente** a 94 px (`--size-logo-client`), con un archivo para claro y otro para oscuro. Si la charla no va de un cliente, o falta el permiso para usar su logo, va el de 540, como en la plantilla.
+6. **Foto** a sangre (ancho de la ventana), recortada a 2:1 por el centro, `loading="eager"`, pegada al borde inferior de la parada.
 
 Bloque en rejilla con 48 px entre piezas; texto en rejilla con 32 px. Relleno superior: el de la sección más dos veces 24 más los 24 del control de la barra, para que la barra fija no tape el titular.
 
@@ -58,7 +58,7 @@ No se puede recolorear un logotipo ajeno: se guardan los dos y el tema enseña u
 **Don't**
 
 - Antetítulos, etiquetas o degradados sobre el titular.
-- Una foto que no sea 2:1.
+- Una foto vertical: el recorte a 2:1 se queda con una franja del centro.
 
 ## Equivalencias
 

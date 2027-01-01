@@ -5,6 +5,9 @@ import type { DeckFooterProps } from '../DeckFooter';
 export const DECK_THEMES = ['dark', 'light'] as const;
 export type DeckTheme = (typeof DECK_THEMES)[number];
 
+export const DECK_WHEEL_MODES = ['stops', 'free'] as const;
+export type DeckWheel = (typeof DECK_WHEEL_MODES)[number];
+
 export type DeckProps = {
   /** The destinations of the top bar: the main stops of the talk. */
   items: MenuDestination[];
@@ -26,6 +29,12 @@ export type DeckProps = {
   homeHref?: string;
   /** Accessible name of the logo link. */
   homeLabel?: string;
+  /**
+   * What the mouse wheel (and the trackpad) does. `stops`: one gesture moves like one arrow, to the
+   * next or previous stop, through the pages of a tall stop and the steps of a Steps block.
+   * `free`: plain scroll; only the keyboard moves between stops and steps.
+   */
+  wheel?: DeckWheel;
   className?: string;
 };
 
@@ -37,4 +46,5 @@ export const DECK_DEFAULTS = {
   blobs: true,
   homeHref: '#portada',
   homeLabel: '540, ir al inicio',
-} as const satisfies Required<Pick<DeckProps, 'defaultTheme' | 'storageKey' | 'navLabel' | 'indexLabel' | 'blobs' | 'homeHref' | 'homeLabel'>>;
+  wheel: 'stops',
+} as const satisfies Required<Pick<DeckProps, 'defaultTheme' | 'storageKey' | 'navLabel' | 'indexLabel' | 'blobs' | 'homeHref' | 'homeLabel' | 'wheel'>>;

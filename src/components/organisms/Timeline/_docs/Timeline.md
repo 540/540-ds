@@ -1,4 +1,4 @@
-La línea de tiempo: **un eje vertical a media retícula con un punto y un título por paso, unidos por una línea continua.** Cada paso es una parada.
+La línea de tiempo: **un eje vertical a media retícula con un punto y un título por paso, unidos por una línea continua.** La flecha se detiene en cada paso; para contar las paradas de la charla, la cronología entera es una.
 
 ## Anatomía
 
@@ -6,9 +6,11 @@ La línea de tiempo: **un eje vertical a media retícula con un punto y un títu
 2. **Lista ordenada** a media retícula (588 px), 48 px por debajo de la cabecera.
 3. **Cada paso:** un punto de 16 px en tinta primaria, el título en `title-s` y el cuerpo en `body-m` secundario, centrados, con 24 px entre piezas. Entre pasos, 72 px, y en ese hueco el eje de 2 px en `--color-border-strong`.
 
-Cada paso puede llevar además un **antetítulo** (`kicker`, una fecha, «Zoom · marzo») en `body-s` secundario encima del título, y un **extra** debajo del cuerpo: un Flow con la pieza del mes, o una Sheet dentro de un Step para ampliar un hito.
+Cada paso puede llevar además un **antetítulo** (`kicker`, una fecha, «Zoom · marzo») en `body-s` secundario encima del título, y un **extra** debajo del cuerpo: un Flow con la pieza del mes, o una Sheet dentro de un Step para ampliar un hito. En una charla escrita con etiquetas (`rev-timeline`) el extra solo admite texto: para ampliar un hito, pon el zoom en la parada siguiente, con `Steps` y `Sheet`, como hace la plantilla.
 
-Cada paso lleva `data-stop`: Deck lo cuenta como parada.
+Cada paso lleva `data-stop`: la flecha se detiene en él y tiene su raya en el índice. Para la extensión de la charla y la norma del 30 %, el `Timeline` entero es **una parada** (normas de charlas, 1).
+
+Una cifra medida dentro de un paso lleva su fuente en el propio texto («47 grises distintos en la auditoría de marzo»), no en una `MetricNote`. Si la cifra es lo importante, va en la parada siguiente, en un `Metric` con su nota.
 
 ## Cuándo usarlo
 
@@ -36,7 +38,7 @@ El eje se dibuja de arriba abajo y el punto aparece cuando el paso entra en pant
 
 En la primera versión cada paso tenía un trazo corto; en la v2 el eje es una sola línea de 2 px que une los puntos: una cronología es un recorrido, no una lista.
 
-### Una parada por paso
+### La flecha se detiene en cada paso
 
 Un mes se lee entero antes de pasar al siguiente. El índice lateral tiene una raya por mes.
 

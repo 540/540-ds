@@ -50,7 +50,10 @@ run('Generando la metadata del MCP', 'npm', ['run', 'build-mcp-metadata', '--', 
 // Outside the repo, so the session does not read the repo's CLAUDE.md: it must know only what the MCP tells it.
 
 const work = mkdtempSync(path.join(os.tmpdir(), 'prueba-540-ds-'));
-cpSync(path.join(repo, 'src/assets/samples'), path.join(work, 'muestras'), { recursive: true });
+// Only stand-ins for what the person would bring (a screenshot, a portrait, a client logo) and the 540 logo of the cover. No sample photos: the
+// rules forbid them in a talk, and photos come from the image library, as in a real piece.
+mkdirSync(path.join(work, 'muestras'));
+for (const f of ['captura.svg', 'retrato.svg', 'logo-cliente.svg', 'logo-540-portada-claro.svg', 'logo-540-portada-oscuro.svg']) cpSync(path.join(repo, 'src/assets/samples', f), path.join(work, 'muestras', f));
 
 const mcpConfig = path.join(work, 'mcp.json');
 writeFileSync(
@@ -69,7 +72,7 @@ How:
 - Your only source for the design system is the 540-ds-local MCP. Follow its instructions exactly as it gives them. Do not rely on anything you remember about 540.
 - Write the piece as pieza.rev.html in the current folder, with <rev-…> tags. The tag contract: \`${render} --contract\`. The props of the tags you use: \`${render} --tags <Component> …\`.
 - Render it with \`${render} pieza.rev.html\`. If it exits with errors or warnings, fix pieza.rev.html (never pieza.html) and render again, until it exits with 0.
-- Images: there are no real photos. Use the samples in ./muestras with relative paths (muestras/textura-degradado-naranja.webp…).
+- Images: every photo comes from the image library, as the MCP says. ./muestras only has stand-ins for what the person would bring: a screenshot (muestras/captura.svg), a portrait (muestras/retrato.svg) and a client logo (muestras/logo-cliente.svg), plus the 540 logo for a cover without a client (muestras/logo-540-portada-claro.svg and muestras/logo-540-portada-oscuro.svg). Use them with relative paths, only if the piece needs them, as if they were real and with permission; do not report them as a gap.
 - If something you need has no component, or the docs, rules or guide are unclear, missing or contradict each other, do not work around it: note it.
 
 At the end, write informe.md in Spanish, for the designer who maintains the system (not technical), with these sections:
@@ -141,7 +144,7 @@ writeFileSync(path.join(out, 'sesion.jsonl'), `${lines.join('\n')}\n`);
 for (const f of ['pieza.rev.html', 'pieza.html', 'informe.md']) {
   if (existsSync(path.join(work, f))) cpSync(path.join(work, f), path.join(out, f));
 }
-// pieza.rev.html points to the samples by relative path: keep them next to it so it can be rendered again.
+// pieza.rev.html may point to the stand-ins by relative path: keep them next to it so it can be rendered again.
 if (existsSync(path.join(out, 'pieza.rev.html'))) cpSync(path.join(work, 'muestras'), path.join(out, 'muestras'), { recursive: true });
 
 const has = (f) => existsSync(path.join(out, f));

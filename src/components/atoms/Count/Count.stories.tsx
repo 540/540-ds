@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor } from 'storybook/test';
 import { Grid, GridItem } from '../../molecules/Grid';
 import { Metric, MetricNote } from '../../molecules/Metric';
 import { Stack } from '../../molecules/Stack';
@@ -54,4 +55,37 @@ export const EnUnaFilaDeDatos: Story = {
       <MetricNote>De dónde salen las cifras: qué se midió, cuándo y cómo.</MetricNote>
     </Stack>
   ),
+};
+
+export const ConMovimientoReducido: Story = {
+  name: 'Con movimiento reducido',
+  tags: ['dev', '!autodocs'],
+  parameters: { docs: { description: { story: 'Con `prefers-reduced-motion` emulado, la cifra aparece ya hecha, sin pasar por valores intermedios.' } } },
+  args: { value: 68415 },
+  beforeEach: () => {
+    const original = window.matchMedia;
+    window.matchMedia = (media: string) => {
+      if (media !== '(prefers-reduced-motion: reduce)') return original.call(window, media);
+      return { matches: true, media, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false } as MediaQueryList;
+    };
+    return () => {
+      window.matchMedia = original;
+    };
+  },
+  render: (args) => (
+    <Text variant="statement" align="center">
+      <Count {...args} />
+    </Text>
+  ),
+  play: async ({ canvasElement }) => {
+    const figure = canvasElement.querySelector('[aria-hidden="true"]');
+    const seen = new Set<string>();
+    const observer = new MutationObserver(() => seen.add(figure?.textContent ?? ''));
+    if (figure) observer.observe(figure, { childList: true, characterData: true, subtree: true });
+    await waitFor(() => expect(figure).toHaveTextContent('68.415'), { timeout: 200 });
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    observer.disconnect();
+    await expect(figure).toHaveTextContent('68.415');
+    await expect([...seen].filter((text) => text !== '68.415')).toEqual([]);
+  },
 };

@@ -25,8 +25,8 @@ const meta = {
     question: { control: 'text', description: 'La pregunta, a media retícula.', table: { type: { summary: 'ReactNode' } } },
     lead: { control: 'text', description: 'La entrada, a media retícula.', table: { type: { summary: 'ReactNode' } } },
     event: { control: 'text', description: 'La ficha del evento.', table: { type: { summary: 'ReactNode' } } },
-    client: { control: false, description: 'Logotipo del cliente, con archivo claro y oscuro.', table: { type: { summary: '{ light, dark, alt }' } } },
-    photo: { control: false, description: 'La foto a sangre, 2:1.', table: { type: { summary: '{ src, alt }' } } },
+    client: { control: false, description: 'Logotipo del cliente, o el de 540 si la charla no va de un cliente, con archivo claro y oscuro.', table: { type: { summary: '{ light, dark, alt }' } } },
+    photo: { control: false, description: 'La foto a sangre, horizontal: se recorta a 2:1.', table: { type: { summary: '{ src, alt }' } } },
     className: { control: false, table: { disable: true } },
   },
 } satisfies Meta<typeof Cover>;

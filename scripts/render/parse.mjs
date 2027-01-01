@@ -6,7 +6,11 @@ export class TagError extends Error {}
 
 export function decode(text, where) {
   return text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, ref) => {
-    if (ref[0] === '#') return String.fromCodePoint(ref[1] === 'x' || ref[1] === 'X' ? parseInt(ref.slice(2), 16) : Number(ref.slice(1)));
+    if (ref[0] === '#') {
+      const code = ref[1] === 'x' || ref[1] === 'X' ? parseInt(ref.slice(2), 16) : Number(ref.slice(1));
+      if (code > 0x10ffff) throw new TagError(`${where}: invalid character reference ${whole}`);
+      return String.fromCodePoint(code);
+    }
     if (Object.hasOwn(ENTITIES, ref)) return ENTITIES[ref];
     throw new TagError(`${where}: unknown entity ${whole}`);
   });
@@ -46,6 +50,7 @@ export function parse(source, origin = 'document') {
       if (/^<!doctype/i.test(source.slice(i, i + 9))) throw new TagError(`${where()}: a tag document is a fragment; the renderer writes the page shell`);
       const start = i;
       const nameMatch = /^<([a-zA-Z][\w-]*)/.exec(source.slice(i));
+      if (!nameMatch) throw new TagError(`${where()}: malformed tag; only a comment (<!-- … -->) starts with <!`);
       const element = { type: 'element', name: nameMatch[1].toLowerCase(), attrs: [], children: [], at: where(start) };
       i += nameMatch[0].length;
       let closed = false;

@@ -59,6 +59,7 @@ La diferencia se escribe con signo y en la unidad de las cifras: si las cifras s
 
 **Do**
 
+- La fuente de las cifras (qué se midió, cuándo y cómo) debajo, en una `MetricNote` dentro del mismo `Stack gap="s"`: la gráfica no tiene opción propia para ella.
 - De 3 a 8 filas, ordenadas por el después o por el cambio.
 - Nombres cortos para los dos momentos («2025», «Antes»).
 - `min` y `max` fijos cuando dos gráficas se comparan.
