@@ -6,6 +6,7 @@ import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { TagError, renderTalk } from '../scripts/render/index.mjs';
+import { checkSpelling } from '../scripts/render/spelling.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const pieces = path.join(root, 'pieces');
@@ -560,5 +561,39 @@ describe('540-ds-render output through a pipe', () => {
     child.stdout.destroy();
     const [code] = await once(child, 'close');
     expect({ code, stderr }).toEqual({ code: 0, stderr: '' });
+  });
+});
+
+describe('checkSpelling', () => {
+  const words = (lines: string) => {
+    const file = path.join(mkdtempSync(path.join(tmpdir(), 'words-')), 'words.txt');
+    writeFileSync(file, lines);
+    return file;
+  };
+  const noWords = path.join(tmpdir(), 'no-such-words-file.txt');
+
+  it('reports each unknown word once, where it first appears, with how many times and suggestions', async () => {
+    const warnings = await checkSpelling('<p>el proyceto\n<b>otro proyceto</b></p>', { origin: 'doc', wordsFile: noWords });
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0]).toMatch(/^doc 1:1: "proyceto" is not in the Spanish or English dictionary, 2 times \(did you mean "proyecto"/);
+    expect(warnings[0]).toMatch(/; fix it, or add it to render\/palabras-540\.txt if it is right$/);
+  });
+
+  it('skips short, capitalized, acronym and code-like words, code elements and words of either dictionary', async () => {
+    const source = '<p>xq Zubiarte NPMX mainQueue card sorting casa <code>rendr</code></p>';
+    expect(await checkSpelling(source, { wordsFile: noWords })).toEqual([]);
+  });
+
+  it('checks copy attributes and JSON strings, but not code attributes or JSON keys for paths and options', async () => {
+    const skipped = `<x id="chalra" src="chalra" items='[{"src":"chalra","label":"bien"}]'></x>`;
+    expect(await checkSpelling(skipped, { wordsFile: noWords })).toEqual([]);
+    const checked = await checkSpelling(`<x title="una chalra" items='[{"label":"otra frase","note":"proyceto"}]'></x>`, { wordsFile: noWords });
+    expect(checked.map((w) => w.match(/"([^"]+)"/)?.[1])).toEqual(['chalra', 'proyceto']);
+  });
+
+  it('takes the words of the 540 list, lowercased, ignoring comments', async () => {
+    const file = words('# a comment\nChalra # ours\n\n');
+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: file })).toEqual([]);
+    expect(await checkSpelling('<p>una chalra</p>', { wordsFile: noWords })).toHaveLength(1);
   });
 });
