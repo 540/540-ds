@@ -123,20 +123,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2027-01-01T23:26:01.579Z",
-  "updatedAt": "2027-01-01T23:27:25.429Z",
+  "notices": [
+    {
+      "at": "2027-01-01T23:27:40.920Z",
+      "text": "Alert #90: fromJson throws are validation TagErrors caught by the caller; reporting false positive"
+    }
+  ],
   "steps": [
     {
       "at": "2027-01-01T23:27:15.838Z",
@@ -158,6 +150,77 @@
       "detail": "cd …/work/540-ds/540-ds; sed -n 270,300p scripts/render/core.mj…",
       "tool": "toolu_017ZbL4U5rvM6NMTeUC3tMGM",
       "description": "Find how TagErrors from attribute coercion are caught"
+    },
+    {
+      "at": "2027-01-01T23:27:25.291Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 40,80p scripts/render/core.mjs;…",
+      "tool": "toolu_01NzL6xRb8h6TBf9kGifSYav",
+      "description": "Read the public entry point and attribute-level catch"
+    },
+    {
+      "at": "2027-01-01T23:27:37.795Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P agent n…",
+      "tool": "toolu_01616bVcGeSJ7jQrF2mMZ4xH",
+      "description": "Notify, then write an anonymised minimal reproduction and run its test"
+    },
+    {
+      "at": "2027-01-01T23:27:40.920Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"fromJson\" .predictable-code/…",
+      "tool": "toolu_01JcDWohLoqZ774o1KRAHRSs",
+      "description": "Look up the finding's descriptor in the defect store"
+    },
+    {
+      "at": "2027-01-01T23:27:44.038Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 -c \"",
+      "tool": "toolu_01Pm3p1CnBCnKBT973bESayJ",
+      "description": "Extract the fromJson finding from the sync output",
+      "failed": true
+    },
+    {
+      "at": "2027-01-01T23:27:47.146Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -o '.\\{0,200\\}core.fromJson.\\{0,4…",
+      "tool": "toolu_01LQMt7ZV7jqfTQFULcX3obp",
+      "description": "Grep the sync output for the fromJson finding"
+    },
+    {
+      "at": "2027-01-01T23:27:50.263Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01183EAeEnx3CBQArjaRHYXh",
+      "description": "Print the context around the fromJson finding"
+    },
+    {
+      "at": "2027-01-01T23:27:53.400Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01ECbcKfiC9PqrGuLvuoJvEj",
+      "description": "Locate the fromJson defect record and its descriptor"
+    },
+    {
+      "at": "2027-01-01T23:27:56.529Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -rl \"fromJson\" .predictable-code …",
+      "tool": "toolu_01X2sLHfMZyfUfbuwzR7ErPn",
+      "description": "Search the state directory and sync output for the defect descriptor"
+    },
+    {
+      "at": "2027-01-01T23:27:59.652Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; python3 - <<'EOF'",
+      "tool": "toolu_01MCG1znsnMg6jK5Zrkx3wVa",
+      "description": "Print the fromJson defect records from the defect store"
+    },
+    {
+      "at": "2027-01-01T23:28:05.911Z",
+      "verb": "Ran",
+      "detail": "P='…/predictable-runtime-installed/bin/predictable'; $P report …",
+      "tool": "toolu_01BxGruczm5tAasjFNoR2Xf2",
+      "description": "Read the report command's help and the defect key record"
     }
   ],
   "commands": [
@@ -255,5 +318,18 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2027-01-01T23:26:01.579Z",
+  "updatedAt": "2027-01-01T23:28:10.432Z"
 }
