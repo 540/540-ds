@@ -123,7 +123,49 @@
       ]
     }
   ],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2027-01-01T23:27:04.957Z",
+      "text": "Alert #92: fromJson throws only TagErrors its caller catches; checking as a false positive"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2027-01-01T23:26:49.311Z",
+      "verb": "Ran",
+      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
+      "tool": "toolu_019ZVDUjaFcMns4HMeSVr9ec",
+      "description": "Start background sync and fetch the code scanning alert details"
+    },
+    {
+      "at": "2027-01-01T23:26:52.473Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 320,420p scripts/render/core.mj…",
+      "tool": "toolu_01W6Mhsz7HFNN47rLThAcfCR",
+      "description": "Read the flagged fromJson function and its callers"
+    },
+    {
+      "at": "2027-01-01T23:26:55.600Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 295,322p scripts/render/core.mj…",
+      "tool": "toolu_01X6U3amVDRiFv4mJFsN5jND",
+      "description": "Inspect the caller of fromJson and how TagErrors are caught"
+    },
+    {
+      "at": "2027-01-01T23:26:58.722Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; sed -n 40,60p scripts/render/core.mjs;…",
+      "tool": "toolu_013cbwJ3UCtynu97d65m8ruM",
+      "description": "Check the try/catch around fromAttr and the spec's treatment of throws"
+    },
+    {
+      "at": "2027-01-01T23:27:04.957Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
+      "tool": "toolu_01NB7hvK3vjduekAVmkwesnC",
+      "description": "Notify the person, then look for the finding's descriptor in the analysis output"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -232,42 +274,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:39.841Z",
-  "updatedAt": "2027-01-01T23:27:16.200Z",
-  "steps": [
-    {
-      "at": "2027-01-01T23:26:49.311Z",
-      "verb": "Ran",
-      "detail": "…/predictable-plugin/bin/predictable sync --json > tmp/sync.jso…",
-      "tool": "toolu_019ZVDUjaFcMns4HMeSVr9ec",
-      "description": "Start background sync and fetch the code scanning alert details"
-    },
-    {
-      "at": "2027-01-01T23:26:52.473Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; sed -n 320,420p scripts/render/core.mj…",
-      "tool": "toolu_01W6Mhsz7HFNN47rLThAcfCR",
-      "description": "Read the flagged fromJson function and its callers"
-    },
-    {
-      "at": "2027-01-01T23:26:55.600Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; sed -n 295,322p scripts/render/core.mj…",
-      "tool": "toolu_01X6U3amVDRiFv4mJFsN5jND",
-      "description": "Inspect the caller of fromJson and how TagErrors are caught"
-    },
-    {
-      "at": "2027-01-01T23:26:58.722Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; sed -n 40,60p scripts/render/core.mjs;…",
-      "tool": "toolu_013cbwJ3UCtynu97d65m8ruM",
-      "description": "Check the try/catch around fromAttr and the spec's treatment of throws"
-    },
-    {
-      "at": "2027-01-01T23:27:04.957Z",
-      "verb": "Ran",
-      "detail": "cd …/work/540-ds/540-ds; P=…/predictable-runtime-installed/bin/…",
-      "tool": "toolu_01NB7hvK3vjduekAVmkwesnC",
-      "description": "Notify the person, then look for the finding's descriptor in the analysis output"
-    }
-  ]
+  "updatedAt": "2027-01-01T23:27:18.505Z"
 }
