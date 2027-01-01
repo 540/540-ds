@@ -132,21 +132,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2027-01-01T23:31:45.764Z",
-  "updatedAt": "2027-01-01T23:32:50.996Z",
-  "steps": [],
+  "notices": [
+    {
+      "at": "2027-01-01T23:32:56.749Z",
+      "text": "#146 conflicts with main on specs/mcp/skills.ts.spec.md; merging main in"
+    }
+  ],
   "commands": [
     "cambio-ds",
     "prueba-540-ds",
@@ -205,9 +196,25 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2027-01-01T23:32:47.286Z",
+    "at": "2027-01-01T23:32:56.749Z",
     "base": "2cd4f5f48b241b0633eb3a0fd837c3da10c264a7",
     "files": [
+      {
+        "filename": "specs/mcp/skills.ts.spec.md",
+        "status": "modified",
+        "additions": 10,
+        "deletions": 0,
+        "patch": "@@ -6,7 +6,14 @@ predictable: spec\n - **Name:** mcp/skills.ts\n \n ### Description\n+<<<<<<< HEAD\n `skills.ts` — Skills. Called from `server.createServer`, and possibly from places the call graph cannot see. Checks: “`registerSkills` throws `McpError` unless `skill` is not null.” and 1 more. 2 requirements: 2 verified.\n+=======\n+<!-- predictable:module-summary=This module implements the Agent Skills MCP extension, exposing each skill's files as resources and serving a skills/list and skills/get catalog for agents that query the design system. -->\n+**Areas:** MCP Metadata\n+\n+`skills.ts` — Skills. Checks: “`registerSkills` throws `McpError` unless `skill` is not null.” and 1 more. 2 requirements: 2 verified.\n+>>>>>>> origin/main\n \n ### Declarations\n \n@@ -33,6 +40,7 @@ Tags: `[implemented, verified]` — the operation checks this and refuses when i\n \n On the cards: `internal` — nothing outside this file can reach the operation (a `private` member, or a declaration the module does not export), so a requirement here is not addressed to anybody outside it. `no requirement inferred` — no requirement on this page is about the operation. Either nothing was decided about it, or what was decided is not addressed to a caller (see `internal`); neither means nothing is needed. Where the analysis could not finish, the description above says so by name. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n \n+<<<<<<< HEAD\n ### Requirements\n \n #### REQ-0001 [implemented, tested]\n@@ -56,6 +64,8 @@ Every file of every skill is served as a resource at skill://<skill>/<path> whos\n \n <!-- predictable:test={\"codeDigest\":\"15737820464802172625\",\"language\":\"typescript\",\"name\":\"serves every file of every skill as a resource, with the size skills/list gives\",\"outcome\":\"passed\",\"path\":\"mcp/server.test.ts\",\"reaches\":[\"mcp.skills.registerSkills\"],\"requirementDigest\":\"15271582991654820266\",\"testDigest\":\"7223078201132110160\"} -->\n \n+=======\n+>>>>>>> origin/main\n ### Analysis\n \n #### skills.registerSkills <!-- predictable:group -->",
+        "patchTruncated": false
+      },
+      {
+        "filename": "specs/mcp/tools/get-skill.ts.spec.md",
+        "status": "added",
+        "additions": 59,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,59 @@\n+---\n+predictable: spec\n+---\n+## Specification Details\n+- **ID:** SPEC-1390\n+- **Name:** mcp/tools/get-skill.ts\n+\n+### Description\n+<!-- predictable:module-summary=Defines an MCP tool that returns the raw content of a skill file, such as SKILL.md of the 540-ds skill, for clients that cannot read the server's skill:// resources directly. -->\n+**Areas:** MCP Tools\n+\n+`get-skill.ts` — Get-skill. 2 requirements: 2 verified.\n+\n+### Types\n+\n+`getSkill` — Declares 1 operation: `handler`(`_pa0`, `metadata`).\n+\n+### Notation\n+\n+A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.\n+\n+`implemented` — the operation exists in the code; every machine-written row carries it.\n+\n+Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.\n+`[verified]` on the card above and `[implemented, verified]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.\n+\n+### Analysis\n+\n+#### get-skill.getSkill <!-- predictable:group -->\n+\n+##### ANL-0069 [implemented, verified]\n+`skill` must not be null where this function reads through it.\n+\n+<!-- predictable:analysis -->\n+\n+<!-- predictable:subject=get-skill.getSkill -->\n+\n+<!-- predictable:vc=il1.null-dereference -->\n+\n+<!-- predictable:sibling-vcs=il2.null-dereference il3.null-dereference il4.null-dereference -->\n+\n+- **Code locations:** [mcp/tools/get-skill.ts:5-26](../../../mcp/tools/get-skill.ts#L5-L26)\n+\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-1390/ANL-0069.md -->\n+\n+##### ANL-0070 [implemented, verified]\n+`file` must not be null where this function reads through it.\n+\n+<!-- predictable:analysis -->\n+\n+<!-- predictable:subject=get-skill.getSkill -->\n+\n+<!-- predictable:vc=il5.null-dereference -->\n+\n+<!-- predictable:sibling-vcs=il6.null-dereference -->\n+\n+- **Code locations:** [mcp/tools/get-skill.ts:5-26](../../../mcp/tools/get-skill.ts#L5-L26)\n+\n+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-1390/ANL-0070.md -->",
+        "patchTruncated": false
+      },
       {
         "filename": ".claude/settings.local.json",
         "status": "added",
@@ -218,5 +225,41 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2027-01-01T23:31:45.764Z",
+  "updatedAt": "2027-01-01T23:32:57.514Z",
+  "steps": [
+    {
+      "at": "2027-01-01T23:32:53.561Z",
+      "verb": "Ran",
+      "detail": "(…/predictable-plugin/bin/predictable sync --json > tmp/sync.lo…",
+      "tool": "toolu_01TyPMbgr4rqjFEQg4hTGecZ",
+      "description": "Start background sync, check time, fetch main and see what changed"
+    },
+    {
+      "at": "2027-01-01T23:32:56.748Z",
+      "verb": "Ran",
+      "detail": "'…/predictable-runtime-installed/bin/predictable' agent notify …",
+      "tool": "toolu_01BSKM4NaFzePkZgYzPmqxhw",
+      "description": "Notify and merge main into the branch, list conflicted files"
+    },
+    {
+      "at": "2027-01-01T23:32:56.749Z",
+      "verb": "Ran",
+      "detail": "cat specs/mcp/skills.ts.spec.md",
+      "tool": "toolu_01QypdngY4Sv1LtJ1NAUtAUw",
+      "description": "Show the conflicted spec file"
+    }
+  ]
 }
