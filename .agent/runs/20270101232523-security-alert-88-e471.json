@@ -123,7 +123,12 @@
       ]
     }
   ],
-  "notices": [],
+  "notices": [
+    {
+      "at": "2027-01-01T23:26:55.451Z",
+      "text": "Alert #88 (fromAttr throw) looks like a false positive: deliberate TagError caught by its only caller. Reporting it."
+    }
+  ],
   "steps": [
     {
       "at": "2027-01-01T23:26:32.812Z",
@@ -166,6 +171,20 @@
       "detail": "P=…/predictable-runtime-installed/bin/predictable; $P agent not…",
       "tool": "toolu_01DXkUpEVw4dzqdZD8oKaCi7",
       "description": "Tell the watcher what I'm doing and find the fromAttr finding's descriptor"
+    },
+    {
+      "at": "2027-01-01T23:26:55.451Z",
+      "verb": "Ran",
+      "detail": "grep -n -i 'descriptor' tmp/sync.json",
+      "tool": "toolu_01WdsXsPF16BScX6TnkFGUK1",
+      "description": "Look for the finding's descriptor in the analysis output"
+    },
+    {
+      "at": "2027-01-01T23:26:58.560Z",
+      "verb": "Ran",
+      "detail": "P=…/predictable-runtime-installed/bin/predictable; $P report --…",
+      "tool": "toolu_01FZjtBoZxgtMUCMZfHy1hWW",
+      "description": "Read report's help and locate the defects store"
     }
   ],
   "commands": [
@@ -276,5 +295,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:26.303Z",
-  "updatedAt": "2027-01-01T23:26:55.774Z"
+  "updatedAt": "2027-01-01T23:27:04.577Z"
 }
