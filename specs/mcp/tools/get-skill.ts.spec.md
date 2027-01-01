@@ -1,0 +1,59 @@
+---
+predictable: spec
+---
+## Specification Details
+- **ID:** SPEC-1390
+- **Name:** mcp/tools/get-skill.ts
+
+### Description
+<!-- predictable:module-summary=Defines an MCP tool that returns the raw content of a skill file, such as SKILL.md of the 540-ds skill, for clients that cannot read the server's skill:// resources directly. -->
+**Areas:** MCP Tools
+
+`get-skill.ts` — Get-skill. 2 requirements: 2 verified.
+
+### Types
+
+`getSkill` — Declares 1 operation: `handler`(`_pa0`, `metadata`).
+
+### Notation
+
+A requirement is a condition an operation needs in order not to fail in the way its own row names — an operation with several failures carries a row for each, and meeting one says nothing about the others. Some a caller supplies, others the operation establishes and checks itself. Nobody has checked the callers.
+
+`implemented` — the operation exists in the code; every machine-written row carries it.
+
+Tags: `[implemented, verified]` — the operation checks this and refuses when it fails.
+`[verified]` on the card above and `[implemented, verified]` on a row below are one state. Ids in the machine-managed sections below are assigned per run and are not stable references; cite the requirement's sentence.
+
+### Analysis
+
+#### get-skill.getSkill <!-- predictable:group -->
+
+##### ANL-0069 [implemented, verified]
+`skill` must not be null where this function reads through it.
+
+<!-- predictable:analysis -->
+
+<!-- predictable:subject=get-skill.getSkill -->
+
+<!-- predictable:vc=il1.null-dereference -->
+
+<!-- predictable:sibling-vcs=il2.null-dereference il3.null-dereference il4.null-dereference -->
+
+- **Code locations:** [mcp/tools/get-skill.ts:5-26](../../../mcp/tools/get-skill.ts#L5-L26)
+
+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-1390/ANL-0069.md -->
+
+##### ANL-0070 [implemented, verified]
+`file` must not be null where this function reads through it.
+
+<!-- predictable:analysis -->
+
+<!-- predictable:subject=get-skill.getSkill -->
+
+<!-- predictable:vc=il5.null-dereference -->
+
+<!-- predictable:sibling-vcs=il6.null-dereference -->
+
+- **Code locations:** [mcp/tools/get-skill.ts:5-26](../../../mcp/tools/get-skill.ts#L5-L26)
+
+<!-- predictable:code-locations=.predictable-code/specs/locations/SPEC-1390/ANL-0070.md -->
