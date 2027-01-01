@@ -1,5 +1,13 @@
 {"withoutAreas": [],
  "version": 1,
- "undescribed": [],
- "newlyUndescribed": [],
- "lastSyncUndescribed": []}
+ "undescribed":
+ [{"specId": "SPEC-1389",
+   "name": "mcp/skills.ts",
+   "key": "specs/mcp/skills.ts.spec.md"},
+  {"specId": "SPEC-1390",
+   "name": "mcp/tools/get-skill.ts",
+   "key": "specs/mcp/tools/get-skill.ts.spec.md"}],
+ "newlyUndescribed":
+ ["specs/mcp/skills.ts.spec.md", "specs/mcp/tools/get-skill.ts.spec.md"],
+ "lastSyncUndescribed":
+ ["specs/mcp/skills.ts.spec.md", "specs/mcp/tools/get-skill.ts.spec.md"]}

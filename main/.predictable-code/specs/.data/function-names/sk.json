@@ -1,1 +1,1 @@
-[{"fqn":"Code.mcp.skills.SKILLS_EXTENSION","label":"skills.SKILLS_EXTENSION","module":""},{"fqn":"Code.mcp.skills.skillUri","label":"skills.skillUri","module":""}]
+[{"fqn":"Code.mcp.skills.SKILLS_EXTENSION","label":"skills.SKILLS_EXTENSION","module":"mcp.skills"},{"fqn":"Code.mcp.skills.skillUri","label":"skills.skillUri","module":"mcp.skills"}]

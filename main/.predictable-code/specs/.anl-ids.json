@@ -162,5 +162,13 @@
   {"key": "scripts/render/parse.mjs|parse.parse|il16.null-dereference",
    "id": "ANL-0065"},
   {"key": "src/utils/keyTarget.ts|keyTarget.keyTarget|il1.null-dereference",
-   "id": "ANL-0066"}],
- "next": 67}
+   "id": "ANL-0066"},
+  {"key": "mcp/skills.ts|skills.registerSkills|il1.domain-guard",
+   "id": "ANL-0067"},
+  {"key": "mcp/skills.ts|registerSkills.lambda_60_57|il1.domain-guard",
+   "id": "ANL-0068"},
+  {"key": "mcp/tools/get-skill.ts|get-skill.getSkill|il1.null-dereference",
+   "id": "ANL-0069"},
+  {"key": "mcp/tools/get-skill.ts|get-skill.getSkill|il5.null-dereference",
+   "id": "ANL-0070"}],
+ "next": 71}
