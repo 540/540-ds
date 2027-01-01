@@ -123,20 +123,12 @@
       ]
     }
   ],
-  "notices": [],
-  "messages": [],
-  "actions": [],
-  "title": null,
-  "summary": null,
-  "runUrl": null,
-  "reportMistakes": true,
-  "ranAs": {
-    "id": "maintainer",
-    "name": "Maintainer",
-    "model": null
-  },
-  "startedAt": "2027-01-01T23:25:12.843Z",
-  "updatedAt": "2027-01-01T23:26:29.715Z",
+  "notices": [
+    {
+      "at": "2027-01-01T23:26:29.036Z",
+      "text": "Triaging code-scanning alert #89 (fromAttr throw in render core)"
+    }
+  ],
   "steps": [
     {
       "at": "2027-01-01T23:26:29.034Z",
@@ -327,5 +319,18 @@
       }
     ],
     "truncated": false
-  }
+  },
+  "messages": [],
+  "actions": [],
+  "title": null,
+  "summary": null,
+  "runUrl": null,
+  "reportMistakes": true,
+  "ranAs": {
+    "id": "maintainer",
+    "name": "Maintainer",
+    "model": null
+  },
+  "startedAt": "2027-01-01T23:25:12.843Z",
+  "updatedAt": "2027-01-01T23:26:32.233Z"
 }
