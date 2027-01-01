@@ -19,7 +19,13 @@ export const SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';
 /** The skills change only on a deploy: hosts may keep an entry for five minutes. */
 const CACHE = { ttlMs: 300_000, cacheScope: 'public' } as const;
 
-export const skillUri = (skill: SkillMeta, file: Pick<SkillFile, 'path'> = { path: 'SKILL.md' }) => `skill://${skill.name}/${file.path}`;
+/**
+ * The uri of a skill file, each segment percent-encoded: the SDK looks a resource up by `new URL(uri).toString()`,
+ * which encodes spaces and non-ASCII characters, so a raw `skill://540-ds/guia rapida.md` would be listed but
+ * never found.
+ */
+export const skillUri = (skill: SkillMeta, file: Pick<SkillFile, 'path'> = { path: 'SKILL.md' }) =>
+  `skill://${encodeURIComponent(skill.name)}/${file.path.split('/').map(encodeURIComponent).join('/')}`;
 
 const entry = (skill: SkillMeta) => ({
   uri: skillUri(skill),
