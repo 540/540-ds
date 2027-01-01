@@ -178,6 +178,42 @@
       "detail": "D=$(mktemp -d); echo $D > /tmp/fpdir; cd $D && cat > package.js…",
       "tool": "toolu_012jwLbDoCFWc8FuY39waJrf",
       "description": "Write an anonymised minimal reproduction and run its test"
+    },
+    {
+      "at": "2027-01-01T23:28:03.884Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01S1K5QRpViFbZTziV64QcA9",
+      "description": "Report the finding as a false positive to Predictable"
+    },
+    {
+      "at": "2027-01-01T23:28:07.046Z",
+      "verb": "Ran",
+      "detail": "…/predictable-runtime-installed/bin/predictable report --kind f…",
+      "tool": "toolu_01RcF7d6MAyJFvZh3JhDCY59",
+      "description": "Report the false positive again with the fqn|tag descriptor"
+    },
+    {
+      "at": "2027-01-01T23:28:07.047Z",
+      "verb": "Ran",
+      "detail": "tail -c 400 tmp/sync.json; echo; grep -rl \"fromJson\" .predictab…",
+      "tool": "toolu_01MWZrBbbC779nJ9PFWzMLev",
+      "description": "Look up the finding's exact descriptor in the analysis's defects"
+    },
+    {
+      "at": "2027-01-01T23:28:10.182Z",
+      "verb": "Ran",
+      "detail": "python3 -c \"",
+      "tool": "toolu_01R1AL6SKTU2NGBAKL3tmjhL",
+      "description": "Find the fromJson finding entries in the sync output",
+      "failed": true
+    },
+    {
+      "at": "2027-01-01T23:28:13.305Z",
+      "verb": "Ran",
+      "detail": "grep -n -B3 -A8 'core.fromJson\"' tmp/sync.json",
+      "tool": "toolu_01Gfe9wzkjLpob8V5kLN8Yt6",
+      "description": "Grep the sync output for the fromJson finding's fields"
     }
   ],
   "commands": [
@@ -288,5 +324,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:26:08.299Z",
-  "updatedAt": "2027-01-01T23:28:01.170Z"
+  "updatedAt": "2027-01-01T23:28:15.141Z"
 }
