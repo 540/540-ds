@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:27:24.024Z",
       "text": "Alert #86: throw in skills/get handler looks intentional (SDK turns it into -32602); checking as false positive"
+    },
+    {
+      "at": "2027-01-01T23:28:25.260Z",
+      "text": "Alert #86 is a false positive: the current engine no longer reports it, so the report was refused. No code changed"
     }
   ],
   "steps": [
@@ -367,5 +371,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:48.217Z",
-  "updatedAt": "2027-01-01T23:29:01.275Z"
+  "updatedAt": "2027-01-01T23:29:03.404Z"
 }
