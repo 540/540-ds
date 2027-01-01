@@ -127,6 +127,10 @@
     {
       "at": "2027-01-01T23:26:29.036Z",
       "text": "Triaging code-scanning alert #89 (fromAttr throw in render core)"
+    },
+    {
+      "at": "2027-01-01T23:27:30.000Z",
+      "text": "Alert #89 is a false positive (TagError caught by sole caller, core.mjs:248-252) and the current analysis no longer reports it; no change"
     }
   ],
   "steps": [
@@ -359,5 +363,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:25:12.843Z",
-  "updatedAt": "2027-01-01T23:27:27.664Z"
+  "updatedAt": "2027-01-01T23:27:49.814Z"
 }
