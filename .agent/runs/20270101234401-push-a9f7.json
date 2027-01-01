@@ -265,6 +265,27 @@
       "verb": "Listed",
       "detail": "src/docs/skills/**/*",
       "tool": "toolu_018mnHUPeMGvvePjsq1i3Rx4"
+    },
+    {
+      "at": "2027-01-01T23:47:01.079Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; date -u; grep -n \"skill\\",
+      "tool": "toolu_01Kguk3biNzfC9RkoiAX5Afr",
+      "description": "See how server tests connect a client and read skills"
+    },
+    {
+      "at": "2027-01-01T23:47:04.203Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; grep -n \"test:mcp\\",
+      "tool": "toolu_01S82Hr9Q1HcLZfmUx8th6h4",
+      "description": "Find how the MCP tests are run"
+    },
+    {
+      "at": "2027-01-01T23:47:13.553Z",
+      "verb": "Ran",
+      "detail": "cd …/work/540-ds/540-ds; cat > mcp/skills-uri.test.ts <<'EOF'",
+      "tool": "toolu_018LdJw7ecn3ztUiXwcAtDuV",
+      "description": "Write the two URI tests and run them expecting red"
     }
   ],
   "commands": [
@@ -325,7 +346,7 @@
     "team-onboarding"
   ],
   "changes": {
-    "at": "2027-01-01T23:45:24.266Z",
+    "at": "2027-01-01T23:47:16.693Z",
     "base": "539d5076e2e923cc2839f052371d437bf7b34b32",
     "files": [
       {
@@ -334,6 +355,14 @@
         "additions": 8,
         "deletions": 0,
         "patch": "@@ -0,0 +1,8 @@\n+{\n+  \"statusLine\": {\n+    \"type\": \"command\",\n+    \"command\": \"/home/runner/work/_temp/predictable-plugin/scripts/statusline.sh\",\n+    \"refreshInterval\": 2,\n+    \"padding\": 0\n+  }\n+}",
+        "patchTruncated": false
+      },
+      {
+        "filename": "mcp/skills-uri.test.ts",
+        "status": "added",
+        "additions": 47,
+        "deletions": 0,
+        "patch": "@@ -0,0 +1,47 @@\n+import { createHash } from 'node:crypto';\n+import { Client } from '@modelcontextprotocol/sdk/client/index.js';\n+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';\n+import { z } from 'zod';\n+import { describe, expect, it } from 'vitest';\n+import { buildMetadata } from '../scripts/build-mcp-metadata.js';\n+import { createServer } from './server.js';\n+import type { Metadata, SkillFile } from './types.js';\n+\n+const base = buildMetadata();\n+\n+function fileAt(path: string, content: string): SkillFile {\n+  const bytes = Buffer.from(content, 'utf-8');\n+  return { path, mimeType: 'text/markdown', content, digest: `sha256:${createHash('sha256').update(bytes).digest('hex')}`, size: bytes.length };\n+}\n+\n+async function connectWith(path: string, content: string): Promise<Client> {\n+  const skill = base.skills[0];\n+  const metadata: Metadata = { ...base, skills: [{ ...skill, files: [...skill.files, fileAt(path, content)] }] };\n+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();\n+  await createServer(metadata).connect(serverTransport);\n+  const client = new Client({ name: 'test', version: '0.0.0' });\n+  await client.connect(clientTransport);\n+  return client;\n+}\n+\n+const SkillsResult = z.object({ skills: z.array(z.object({ resources: z.array(z.object({ uri: z.string() })) }).passthrough()) }).passthrough();\n+\n+describe('skill files with characters a URL encodes', () => {\n+  it('a listed resource whose path has non-ASCII characters can be read', async () => {\n+    const client = await connectWith('referencias/diseño.md', '# Diseño');\n+    const { resources } = await client.listResources();\n+    const listed = resources.find((r) => r.uri.includes('dise'));\n+    expect(listed).toBeDefined();\n+    const read = await client.readResource({ uri: listed!.uri });\n+    expect(read.contents[0]).toMatchObject({ text: '# Diseño' });\n+  });\n+\n+  it('the uri skills/list gives for a file whose path has a space can be read', async () => {\n+    const client = await connectWith('guia rapida.md', '# Guía');\n+    const result = await client.request({ method: 'skills/list' } as never, SkillsResult);\n+    const uri = result.skills[0].resources.map((r) => r.uri).find((u) => u.includes('guia'));\n+    expect(uri).toBeDefined();\n+    const read = await client.readResource({ uri: uri! });\n+    expect(read.contents[0]).toMatchObject({ text: '# Guía' });\n+  });\n+});",
         "patchTruncated": false
       },
       {
@@ -360,5 +389,5 @@
     "model": null
   },
   "startedAt": "2027-01-01T23:44:06.102Z",
-  "updatedAt": "2027-01-01T23:46:58.747Z"
+  "updatedAt": "2027-01-01T23:47:17.398Z"
 }
